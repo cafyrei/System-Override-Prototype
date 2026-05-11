@@ -1,0 +1,30 @@
+using UnityEngine;
+
+public class DashAbility : ActiveAbility
+{
+    public float dashForce = 10f;
+    private PlayerMovement playerMovement;
+
+    private void Start()
+    {
+        playerMovement = GetComponentInParent<PlayerMovement>();
+
+        if (playerMovement == null)
+            Debug.LogError("PlayerMovement not found!");
+    }
+
+    public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
+    {
+        if (input.Ability1Tap && CanUse())
+        {
+            Vector3 dashDir = playerMovement.GetMoveDirection();
+
+            dashDir.y = 0f;
+            dashDir.Normalize();
+
+            playerMovement.AddExternalVelocity(dashDir * dashForce);
+
+            Debug.Log("Dash Activated");
+        }
+    }
+}

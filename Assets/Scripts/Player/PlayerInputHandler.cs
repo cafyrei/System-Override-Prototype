@@ -1,0 +1,282 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerInputHandler : MonoBehaviour
+{
+    public Vector2 Move { get; private set; }
+    public Vector2 Look { get; private set; }
+
+    public bool Jump { get; private set; }
+    public bool Sprint { get; private set; }
+    public bool Attack { get; private set; }
+
+    public bool InteractTap { get; private set; }
+    public bool InteractHold { get; private set; }
+
+    // Ability 1
+    public bool Ability1Tap { get; private set; }
+    public bool Ability1Held { get; private set; }
+    public bool Ability1HoldReleased { get; private set; }
+
+    // Ability 2
+    public bool Ability2Tap { get; private set; }
+    public bool Ability2Held { get; private set; }
+    public bool Ability2HoldReleased { get; private set; }
+
+    // Extra Ability
+    public bool ExtraAbility3Tap { get; private set; }
+    public bool ExtraAbility3Held { get; private set; }
+    public bool ExtraAbilityHoldReleased { get; private set; }
+
+    // Menu
+    public bool MenuTap { get; private set; }
+    public bool MenuHeld { get; private set; }
+    public bool MenuReleased { get; private set; }
+
+    [SerializeField] private InputActionAsset inputAction;
+
+    private InputAction moveAction;
+    private InputAction lookAction;
+    private InputAction jumpAction;
+    private InputAction sprintAction;
+    private InputAction attackAction;
+    private InputAction interactAction;
+
+    private InputAction ability1Action;
+    private InputAction ability2Action;
+    private InputAction extraAbilityAction;
+    private InputAction menuAction;
+
+    // timing
+    private float ability1StartTime;
+    private float ability2StartTime;
+    private float extraAbilityStartTime;
+
+    private float menuStartTime;
+
+    private const float tapThreshold = 0.2f;
+
+    private void Awake()
+    {
+        var map = inputAction.FindActionMap("Player");
+
+        moveAction = map.FindAction("Move");
+        lookAction = map.FindAction("Look");
+        jumpAction = map.FindAction("Jump");
+        sprintAction = map.FindAction("Sprint");
+        attackAction = map.FindAction("Attack");
+        interactAction = map.FindAction("Interact");
+
+        ability1Action = map.FindAction("Ability1");
+        ability2Action = map.FindAction("Ability2");
+        extraAbilityAction = map.FindAction("ExtraAbility");
+
+        menuAction = map.FindAction("TabMenu");
+
+        // Movement
+        moveAction.performed += ctx => Move = ctx.ReadValue<Vector2>();
+        moveAction.canceled += ctx => Move = Vector2.zero;
+
+        lookAction.performed += ctx => Look = ctx.ReadValue<Vector2>();
+        lookAction.canceled += ctx => Look = Vector2.zero;
+
+        // Simple actions
+        jumpAction.performed += _ => Jump = true;
+
+        sprintAction.performed += _ => Sprint = true;
+        sprintAction.canceled += _ => Sprint = false;
+
+        attackAction.performed += _ => Attack = true;
+
+        // Interact
+        interactAction.performed += ctx =>
+        {
+            InteractHold = true;
+        };
+
+        interactAction.canceled += ctx =>
+        {
+            InteractHold = false;
+        };
+
+        // =========================
+        // ABILITY 1
+        // =========================
+        ability1Action.started += _ =>
+        {
+            ability1StartTime = Time.time;
+            Ability1Held = true;
+
+            Debug.Log("Ability1 STARTED (hold began)");
+        };
+
+        ability1Action.canceled += _ =>
+        {
+            Ability1Held = false;
+
+            float heldTime = Time.time - ability1StartTime;
+
+            if (heldTime < tapThreshold)
+            {
+                Ability1Tap = true;
+                Debug.Log("Ability1 TAP triggered (" + heldTime + "s)");
+            }
+            else
+            {
+                Ability1HoldReleased = true;
+                Debug.Log("Ability1 HOLD released (" + heldTime + "s)");
+            }
+        };
+
+        // =========================
+        // ABILITY 2
+        // =========================
+        ability2Action.started += _ =>
+        {
+            ability2StartTime = Time.time;
+            Ability2Held = true;
+
+        };
+
+        ability2Action.canceled += _ =>
+        {
+            Ability2Held = false;
+
+            float heldTime = Time.time - ability2StartTime;
+
+            if (heldTime < tapThreshold)
+            {
+                Ability2Tap = true;
+                Debug.Log("Ability2 TAP triggered (" + heldTime + "s)");
+            }
+            else
+            {
+                Ability2HoldReleased = true;
+                Debug.Log("Ability2 HOLD released (" + heldTime + "s)");
+            }
+        };
+
+        // =========================
+        // EXTRA ABILITY
+        // =========================
+        extraAbilityAction.started += _ =>
+        {
+            extraAbilityStartTime = Time.time;
+            ExtraAbility3Held = true;
+
+            Debug.Log("Extra Ability STARTED (hold began)");
+        };
+
+        extraAbilityAction.canceled += _ =>
+        {
+            ExtraAbility3Held = false;
+
+            float heldTime = Time.time - extraAbilityStartTime;
+
+            if (heldTime < tapThreshold)
+            {
+                ExtraAbility3Tap = true;
+                Debug.Log("Extra Ability TAP triggered (" + heldTime + "s)");
+            }
+            else
+            {
+                ExtraAbilityHoldReleased = true;
+                Debug.Log("Extra Ability HOLD released (" + heldTime + "s)");
+            }
+        };
+
+        // =========================
+        // MENU
+        // =========================
+        menuAction.started += _ =>
+        {
+            menuStartTime = Time.time;
+            MenuHeld = true;
+        };
+
+        menuAction.canceled += _ =>
+        {
+            MenuHeld = false;
+
+            float heldTime = Time.time - menuStartTime;
+
+            if (heldTime < tapThreshold)
+            {
+                MenuTap = true;
+                Debug.Log("Menu TAP");
+            }
+            else
+            {
+                MenuReleased = true;
+                Debug.Log("Menu HOLD released");
+            }
+        };
+    }
+
+    private void OnEnable()
+    {
+        moveAction.Enable();
+        lookAction.Enable();
+        jumpAction.Enable();
+        sprintAction.Enable();
+        attackAction.Enable();
+        interactAction.Enable();
+
+        ability1Action.Enable();
+        ability2Action.Enable();
+        extraAbilityAction.Enable();
+
+        menuAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        moveAction.Disable();
+        lookAction.Disable();
+        jumpAction.Disable();
+        sprintAction.Disable();
+        attackAction.Disable();
+        interactAction.Disable();
+
+        ability1Action.Disable();
+        ability2Action.Disable();
+        extraAbilityAction.Disable();
+
+        menuAction.Disable();
+    }
+
+    private void LateUpdate()
+    {
+        Jump = false;
+        Attack = false;
+
+        InteractTap = false;
+
+        Ability1Tap = false;
+        Ability1HoldReleased = false;
+
+        Ability2Tap = false;
+        Ability2HoldReleased = false;
+
+        ExtraAbility3Tap = false;
+        ExtraAbilityHoldReleased = false;
+
+        MenuTap = false;
+        MenuReleased = false;
+    }
+
+    private void ValidateActions()
+    {
+        if (moveAction == null) Debug.LogError("Move action missing");
+        if (lookAction == null) Debug.LogError("Look action missing");
+        if (jumpAction == null) Debug.LogError("Jump action missing");
+        if (sprintAction == null) Debug.LogError("Sprint action missing");
+        if (attackAction == null) Debug.LogError("Attack action missing");
+        if (interactAction == null) Debug.LogError("Interact action missing");
+
+        if (ability1Action == null) Debug.LogError("Ability1 missing");
+        if (ability2Action == null) Debug.LogError("Ability2 missing");
+        if (extraAbilityAction == null) Debug.LogError("ExtraAbility missing");
+        if (menuAction == null) Debug.LogError("Menu missing");
+    }
+}

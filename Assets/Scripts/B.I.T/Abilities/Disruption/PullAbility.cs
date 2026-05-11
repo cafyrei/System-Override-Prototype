@@ -1,0 +1,64 @@
+using System.Collections;
+using UnityEngine;
+
+public class PullAbility : ActiveAbility
+{
+    public float radius = 5f;
+    public float force = 10f;
+    public float delay = 0.5f;
+    [SerializeField] private LayerMask enemyLayer;
+    private Collider[] lastDetectedEnemies;
+    private Transform player;
+
+public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
+{
+    player = movement.transform;
+
+    if (input.Ability1Tap && CanUse())
+    {
+        StartCoroutine(PullWithDelay(movement));
+    }
+}
+
+    private IEnumerator PullWithDelay(PlayerMovement movement)
+    {
+        yield return new WaitForSeconds(delay);
+
+        Vector3 center = movement.transform.position;
+
+        Collider[] enemies = Physics.OverlapSphere(center, radius, enemyLayer);
+
+        foreach (var enemy in enemies)
+        {
+            Rigidbody rb = enemy.GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                Vector3 dir = (center - enemy.transform.position).normalized;
+                rb.AddForce(dir * force, ForceMode.Impulse);
+            }
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        if(player == null) return;
+
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(player.position, radius);
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawSphere(player.position, 0.2f);
+
+        if (lastDetectedEnemies != null)
+        {
+            Gizmos.color = Color.red;
+            foreach (var enemy in lastDetectedEnemies)
+            {
+                if (enemy != null)
+                {
+                    Gizmos.DrawLine(player.position, enemy.transform.position);
+                }
+            }
+        }
+    }
+}
