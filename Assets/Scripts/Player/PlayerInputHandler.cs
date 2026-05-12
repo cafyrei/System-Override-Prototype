@@ -99,6 +99,17 @@ public class PlayerInputHandler : MonoBehaviour
             InteractHold = false;
         };
 
+
+        interactAction.performed += ctx =>
+        {
+            InteractTap = true;
+        };
+
+        interactAction.canceled += ctx =>
+        {
+            InteractTap = false;
+        };
+
         // =========================
         // ABILITY 1
         // =========================

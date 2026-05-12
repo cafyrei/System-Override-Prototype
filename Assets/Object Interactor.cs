@@ -8,3 +8,4 @@ public class ObjectInteractor : MonoBehaviour, IInteractable
         Debug.Log(Random.Range(0,100));
     }
 }
+

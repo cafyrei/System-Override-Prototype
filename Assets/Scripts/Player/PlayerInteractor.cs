@@ -28,6 +28,11 @@ public class PlayerInteractor : MonoBehaviour
 
         DetectInteractable();
 
+        if (input.InteractTap)
+        {
+            Debug.Log("Tapped");
+        }
+
         if (input.InteractTap && currentTarget != null)
         {
             currentTarget.Interact();
