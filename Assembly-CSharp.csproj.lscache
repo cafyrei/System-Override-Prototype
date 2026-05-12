@@ -50,78 +50,92 @@ TemporaryDependencyNodeTargetIdentifier=netstandard2.1
 /warnaserror+:NU1605
 
 [sourceFiles]
-Assets/
+Assets/Scripts/B.I.T/Abilities/Base/
+ Ability.cs
+ ActiveAbility.cs
+ PassiveAbility.cs
+Assets/Scripts/B.I.T/Abilities/Defense/
+ ReflectPassive.cs
+ ShieldFade.cs
+ ShieldPassive.cs
+Assets/Scripts/B.I.T/Abilities/Disruption/
+ CarryAbility.cs
+ KnockUp.cs
+ PullAbility.cs
+Assets/Scripts/B.I.T/Abilities/Support/
+ AttackSpeedPassive.cs
+ DashAbility.cs
+Assets/Scripts/B.I.T/
+ AbilityController.cs
+ BitManager.cs
+ CompanionRoam.cs
+ Module.cs
+ ModuleType.cs
+Assets/Scripts/Debug Override/
+ DebugManager.cs
+ DebugProblem.cs
+ Puzzle Validator.cs
+ Timer.cs
+Assets/Scripts/
+ Enemy Interactor.cs
+ Enemy Scripts/
+  DistanceUI.cs
+  LookAtPlayerUI.cs
+ InteractionUIManager.cs
+ Menu Scripts/Pie Wheel/ModuleWheelUI.cs
+ Mini Games/Pattern Recognition/EnemyPatrol.cs
+ MouseState.cs
  Object Interactor.cs
- Scripts/B.I.T/Abilities/Base/
-  Ability.cs
-  ActiveAbility.cs
-  PassiveAbility.cs
- Scripts/B.I.T/Abilities/Defense/
-  ReflectPassive.cs
-  ShieldFade.cs
-  ShieldPassive.cs
- Scripts/B.I.T/Abilities/Disruption/
-  CarryAbility.cs
-  KnockUp.cs
-  PullAbility.cs
- Scripts/B.I.T/Abilities/Support/
-  AttackSpeedPassive.cs
-  DashAbility.cs
- Scripts/B.I.T/
-  AbilityController.cs
-  BitManager.cs
-  CompanionRoam.cs
-  Module.cs
-  ModuleType.cs
- Scripts/
-  Menu Scripts/Pie Wheel/ModuleWheelUI.cs
-  Player/
-   Camera/PlayerCamera.cs
-   Combat/
-    Bullet.cs
-    FuturisticPistol.cs
-    PlayerCombat.cs
-   PlayerHealth.cs
-   PlayerInputHandler.cs
-   PlayerInteractor.cs
-   PlayerMovement.cs
-  Test Scripts/ButtonTest.cs
- TextMesh Pro/Examples & Extras/Scripts/
-  Benchmark01.cs
-  Benchmark01_UGUI.cs
-  Benchmark02.cs
-  Benchmark03.cs
-  Benchmark04.cs
-  CameraController.cs
-  ChatController.cs
-  DropdownSample.cs
-  EnvMapAnimator.cs
-  ObjectSpin.cs
-  ShaderPropAnimator.cs
-  SimpleScript.cs
-  SkewTextExample.cs
-  TeleType.cs
-  TextConsoleSimulator.cs
-  TextMeshProFloatingText.cs
-  TextMeshSpawner.cs
-  TMPro_InstructionOverlay.cs
-  TMP_DigitValidator.cs
-  TMP_ExampleScript_01.cs
-  TMP_FrameRateCounter.cs
-  TMP_PhoneNumberValidator.cs
-  TMP_TextEventCheck.cs
-  TMP_TextEventHandler.cs
-  TMP_TextInfoDebugTool.cs
-  TMP_TextSelector_A.cs
-  TMP_TextSelector_B.cs
-  TMP_UiFrameRateCounter.cs
-  VertexColorCycler.cs
-  VertexJitter.cs
-  VertexShakeA.cs
-  VertexShakeB.cs
-  VertexZoom.cs
-  WarpTextExample.cs
- TutorialInfo/Scripts/Readme.cs
+ Player/
+  Camera/PlayerCamera.cs
+  Combat/
+   Bullet.cs
+   FuturisticPistol.cs
+   PlayerCombat.cs
+  PlayerHealth.cs
+  PlayerInputHandler.cs
+  PlayerInteractor.cs
+  PlayerMovement.cs
+ Test Scripts/
+  ButtonTest.cs
+  Interactor.cs
+ Time Manipulator.cs
+Assets/TextMesh Pro/Examples & Extras/Scripts/
+ Benchmark01.cs
+ Benchmark01_UGUI.cs
+ Benchmark02.cs
+ Benchmark03.cs
+ Benchmark04.cs
+ CameraController.cs
+ ChatController.cs
+ DropdownSample.cs
+ EnvMapAnimator.cs
+ ObjectSpin.cs
+ ShaderPropAnimator.cs
+ SimpleScript.cs
+ SkewTextExample.cs
+ TeleType.cs
+ TextConsoleSimulator.cs
+ TextMeshProFloatingText.cs
+ TextMeshSpawner.cs
+ TMPro_InstructionOverlay.cs
+ TMP_DigitValidator.cs
+ TMP_ExampleScript_01.cs
+ TMP_FrameRateCounter.cs
+ TMP_PhoneNumberValidator.cs
+ TMP_TextEventCheck.cs
+ TMP_TextEventHandler.cs
+ TMP_TextInfoDebugTool.cs
+ TMP_TextSelector_A.cs
+ TMP_TextSelector_B.cs
+ TMP_UiFrameRateCounter.cs
+ VertexColorCycler.cs
+ VertexJitter.cs
+ VertexShakeA.cs
+ VertexShakeB.cs
+ VertexZoom.cs
+ WarpTextExample.cs
+Assets/TutorialInfo/Scripts/Readme.cs
 Temp/obj/Assembly-CSharp/.NETStandard,Version=v2.1.AssemblyAttributes.cs
 
 [metadataReferences]
@@ -417,7 +431,6 @@ Library/ScriptAssemblies/
  Unity.Multiplayer.Center.Editor.dll
  Unity.PathTracing.Editor.dll
  Unity.PathTracing.Runtime.dll
- Unity.PlasticSCM.Editor.dll
  Unity.Rendering.LightTransport.Editor.dll
  Unity.RenderPipeline.Universal.ShaderLibrary.dll
  Unity.RenderPipelines.Core.Editor.dll
@@ -454,6 +467,9 @@ Library/ScriptAssemblies/
  UnityEditor.UI.Analytics.dll
  UnityEditor.UI.dll
  UnityEngine.UI.dll
+Temp/bin/Debug/
+ NavMeshPlus.dll
+ NavMeshPlusEditor.dll
 
 [analyzerReferences]
 C:/Program Files/Unity/Hub/Editor/6000.4.1f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/
