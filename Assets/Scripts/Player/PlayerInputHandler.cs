@@ -5,6 +5,7 @@ public class PlayerInputHandler : MonoBehaviour
 {
     public Vector2 Move { get; private set; }
     public Vector2 Look { get; private set; }
+    public bool LeftClick { get; private set; }
 
     public bool Jump { get; private set; }
     public bool Sprint { get; private set; }
@@ -46,6 +47,7 @@ public class PlayerInputHandler : MonoBehaviour
     private InputAction ability2Action;
     private InputAction extraAbilityAction;
     private InputAction menuAction;
+    private InputAction leftClickAction;
 
     // timing
     private float ability1StartTime;
@@ -72,6 +74,8 @@ public class PlayerInputHandler : MonoBehaviour
         extraAbilityAction = map.FindAction("ExtraAbility");
 
         menuAction = map.FindAction("TabMenu");
+
+        leftClickAction = map.FindAction("Mouse_Click");
 
         // Movement
         moveAction.performed += ctx => Move = ctx.ReadValue<Vector2>();
@@ -100,6 +104,12 @@ public class PlayerInputHandler : MonoBehaviour
             InteractTap = false;
             InteractHold = false;
         };
+
+        // ============================
+        // LEFT MOUSE CLICK
+        // ============================
+
+        leftClickAction.performed += _ => LeftClick = true;
 
         // =========================
         // ABILITY 1
@@ -213,6 +223,7 @@ public class PlayerInputHandler : MonoBehaviour
                 Debug.Log("Menu HOLD released");
             }
         };
+
     }
 
     private void OnEnable()
@@ -222,6 +233,7 @@ public class PlayerInputHandler : MonoBehaviour
         jumpAction.Enable();
         sprintAction.Enable();
         attackAction.Enable();
+        leftClickAction.Enable();
         interactAction.Enable();
 
         ability1Action.Enable();
@@ -239,6 +251,7 @@ public class PlayerInputHandler : MonoBehaviour
         sprintAction.Disable();
         attackAction.Disable();
         interactAction.Disable();
+        leftClickAction.Disable();
 
         ability1Action.Disable();
         ability2Action.Disable();
@@ -274,6 +287,7 @@ public class PlayerInputHandler : MonoBehaviour
         if (jumpAction == null) Debug.LogError("Jump action missing");
         if (sprintAction == null) Debug.LogError("Sprint action missing");
         if (attackAction == null) Debug.LogError("Attack action missing");
+        if (leftClickAction == null) Debug.LogError("Left Click Action action missing");
         if (interactAction == null) Debug.LogError("Interact action missing");
 
         if (ability1Action == null) Debug.LogError("Ability1 missing");
