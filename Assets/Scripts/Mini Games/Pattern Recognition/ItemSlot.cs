@@ -3,12 +3,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEditor.Search;
+using System;
 
 public class ItemSlot : MonoBehaviour, IDropHandler
 {
     public bool IsOccupied => transform.childCount > 0;
     private DragDrop dragScript;
     [SerializeField] private RawImage placeholderImage;
+    [SerializeField] private string correctAnswer;
 
     private void Awake()
     {
@@ -20,29 +22,46 @@ public class ItemSlot : MonoBehaviour, IDropHandler
 
     public void OnDrop(PointerEventData eventData)
     {
-        GameObject droppedItem = eventData.pointerDrag;
-        DragDrop dragScript = droppedItem.GetComponent<DragDrop>();
+        if (eventData.pointerDrag == null) return;
 
-        if (IsOccupied)
+        DragDrop dragScript = eventData.pointerDrag.GetComponent<DragDrop>();
+        if (dragScript == null) return;
+
+        if (transform.childCount > 0)
         {
-            Transform currentItem = transform.GetChild(0);
-            placeholderImage.enabled = false;
+            Transform oldItem = transform.GetChild(0);
+
+            oldItem.SetParent(dragScript.defaultHomePanel);
+
+            Debug.Log("Slot occupied: Moving " + oldItem.name + " back to home.");
         }
+
+        dragScript.SetInSlot(transform);
 
         if (placeholderImage != null)
         {
             placeholderImage.enabled = false;
         }
-
-
-        dragScript.SetInSlot(transform);
     }
-
     public void ResetSlot()
     {
         if (placeholderImage != null)
         {
             placeholderImage.enabled = true;
         }
+    }
+
+    public bool IsCorrect()
+    {
+        if (transform.childCount == 0) return false;
+
+        ItemData itemData = transform.GetChild(0).GetComponent<ItemData>();
+
+        if (itemData != null)
+        {
+            return itemData.value == correctAnswer;
+        }
+
+        return false;
     }
 }

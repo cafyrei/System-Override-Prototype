@@ -29,7 +29,6 @@ public class DragDrop : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
             currentSlot.ResetSlot();
         }
 
-
         transform.SetParent(canvas.transform, true);
 
         canvasGroup.alpha = 0.5f;
