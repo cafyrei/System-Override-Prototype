@@ -55,10 +55,16 @@ public class PlayerMovement : MonoBehaviour
 
         // Check if moving backward or forward
         bool isMovingBackward = move.y < 0f;
-        bool isMovingForward = move.y > 0f;
+        // bool isMovingForward = move.y > 0f;
 
-        animator.SetBool("Walk Forward", isMovingForward);
-        animator.SetBool("Walk Backward", isMovingBackward);
+        // Check if moving sidewards
+        // bool isMovingRight = move.x > 0f;
+        // bool isMovingLeft = move.x < 0f;
+        // animator.SetBool("Walk Forward", isMovingForward);
+        // animator.SetBool("Walk Backward", isMovingBackward);
+
+        animator.SetFloat("Vertical", move.y);
+        animator.SetFloat("Horizontal", move.x);
 
         // Ground check
         if (controller.isGrounded && verticalVelocity < 0)
@@ -90,7 +96,6 @@ public class PlayerMovement : MonoBehaviour
             acceleration * Time.deltaTime
         );
 
-        animator.SetFloat("Walk", direction.magnitude);
 
         // Gravity
         verticalVelocity += gravity * Time.deltaTime;
