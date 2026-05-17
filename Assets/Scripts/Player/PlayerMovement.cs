@@ -63,8 +63,8 @@ public class PlayerMovement : MonoBehaviour
         // animator.SetBool("Walk Forward", isMovingForward);
         // animator.SetBool("Walk Backward", isMovingBackward);
 
-        animator.SetFloat("Vertical", move.y);
-        animator.SetFloat("Horizontal", move.x);
+        animator.SetFloat("Vertical", move.y, 0.1f, Time.deltaTime);
+        animator.SetFloat("Horizontal", move.x, 0.1f, Time.deltaTime);
 
         // Ground check
         if (controller.isGrounded && verticalVelocity < 0)
