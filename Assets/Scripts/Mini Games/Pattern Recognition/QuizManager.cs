@@ -1,17 +1,17 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 using System.Collections.Generic;
-using UnityEngine.AI;
 
 public class QuizManager : MonoBehaviour
 {
     [Header("UI References")]
     public TextMeshProUGUI timerText;
-    public List<ItemSlot> allSlots;
+    private List<ItemSlot> activeSlots;
     public GameObject puzzlePanel;
     public GameObject player;
-    private GameObject currentEnemy;
 
+    private GameObject currentEnemy;
 
     [Header("Settings")]
     public float timeLimit = 30f;
@@ -41,18 +41,22 @@ public class QuizManager : MonoBehaviour
         {
             TimeIsUp();
         }
-
     }
 
-    public void StartPuzzle(GameObject enemyObject)
+    // Called by enemy
+    public void StartPuzzle(GameObject enemyObject, GameObject panel)
     {
         currentTime = timeLimit;
         currentEnemy = enemyObject;
+        puzzlePanel = panel;
+
+        PuzzleInstance instance =
+            panel.GetComponent<PuzzleInstance>();
+
+        activeSlots = instance.slots;
 
         isGameOver = false;
         timerStarted = true;
-
-        Debug.Log("Puzzle Started");
     }
 
     void TimeIsUp()
@@ -79,38 +83,42 @@ public class QuizManager : MonoBehaviour
     {
         int correctCount = 0;
 
-        foreach (ItemSlot slot in allSlots)
+        foreach (ItemSlot slot in activeSlots)
         {
             if (slot.IsCorrect())
-            {
                 correctCount++;
-            }
         }
-        return correctCount == allSlots.Count;
+
+        return correctCount == activeSlots.Count;
     }
 
     private void HandleResult(bool success)
     {
         Time.timeScale = 1f;
 
-        puzzlePanel.SetActive(false);
+        if (puzzlePanel != null)
+            puzzlePanel.SetActive(false);
 
         PlayerMovement2D movement =
             player.GetComponent<PlayerMovement2D>();
 
-        player.GetComponent<PlayerMovement2D>().enabled = true;
-
         if (movement != null)
-        {
             movement.enabled = true;
+
+        if (!success)
+        {
+            SceneManager.LoadScene(
+                SceneManager.GetActiveScene().buildIndex
+            );
+
+            return;
         }
 
-        if (success && currentEnemy != null)
+        if (currentEnemy != null)
         {
-            Destroy(currentEnemy);            
+            Destroy(currentEnemy);
         }
 
         currentEnemy = null;
     }
-
 }

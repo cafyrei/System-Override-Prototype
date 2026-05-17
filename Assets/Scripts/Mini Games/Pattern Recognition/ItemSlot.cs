@@ -57,6 +57,8 @@ public class ItemSlot : MonoBehaviour, IDropHandler
 
         ItemData itemData = transform.GetChild(0).GetComponent<ItemData>();
 
+        Debug.Log(itemData.value + " + " + correctAnswer);
+
         if (itemData != null)
         {
             return itemData.value == correctAnswer;

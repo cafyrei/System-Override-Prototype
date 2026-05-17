@@ -1,12 +1,9 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class EnemyPuzzleTrigger : MonoBehaviour
 {
-    [SerializeField] private GameObject puzzlePanel;
+    [SerializeField] private GameObject puzzlePanelPrefab;
     [SerializeField] private QuizManager quizManager;
-
-    public GameObject player;
 
     private bool triggered;
 
@@ -19,8 +16,6 @@ public class EnemyPuzzleTrigger : MonoBehaviour
             triggered = true;
 
             TriggerPuzzle(collision.gameObject);
-
-            player.GetComponent<PlayerMovement2D>().enabled = true;
         }
     }
 
@@ -30,17 +25,22 @@ public class EnemyPuzzleTrigger : MonoBehaviour
 
         Time.timeScale = 0.2f;
 
-        puzzlePanel.SetActive(true);
-        
-        quizManager.StartPuzzle(this.gameObject);
-        
+        GameObject panelInstance =
+            Instantiate(puzzlePanelPrefab);
+
+        panelInstance.transform.SetParent(
+            GameObject.Find("Canvas").transform,
+            false
+        );
+
+        panelInstance.SetActive(true);
+
+        quizManager.StartPuzzle(gameObject, panelInstance);
 
         PlayerMovement2D movement =
             player.GetComponent<PlayerMovement2D>();
 
         if (movement != null)
-        {
             movement.enabled = false;
-        }
     }
 }
