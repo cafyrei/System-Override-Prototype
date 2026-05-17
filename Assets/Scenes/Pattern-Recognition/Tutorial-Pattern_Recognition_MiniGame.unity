@@ -699,7 +699,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 13.59, y: 7.68}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -775,7 +775,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 13.59, y: 7.68}
-    newSize: {x: 1, y: 1}
+    newSize: {x: 13.59, y: 7.68}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -856,6 +856,8 @@ MonoBehaviour:
   timerText: {fileID: 986881342}
   allSlots:
   - {fileID: 919298323}
+  puzzlePanel: {fileID: 0}
+  player: {fileID: 0}
   timeLimit: 10
 --- !u!4 &341753376
 Transform:
@@ -2211,6 +2213,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPuzzleTrigger
   puzzlePanel: {fileID: 90016027}
+  quizManager: {fileID: 0}
+  player: {fileID: 0}
 --- !u!1 &1033871073
 GameObject:
   m_ObjectHideFlags: 0
@@ -2287,7 +2291,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 11.26, y: 11.32}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -4374,6 +4378,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPuzzleTrigger
   puzzlePanel: {fileID: 90016027}
+  quizManager: {fileID: 0}
+  player: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
