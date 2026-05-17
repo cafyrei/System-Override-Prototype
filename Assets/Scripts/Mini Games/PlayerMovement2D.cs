@@ -31,9 +31,6 @@ public class PlayerMovement2D : MonoBehaviour
     {
         if (inputHandler.LeftClick)
         {
-
-            Debug.Log("Left Clicked");
-
             Vector2 mousePos = Mouse.current.position.ReadValue();
             Vector2 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
 
@@ -41,11 +38,8 @@ public class PlayerMovement2D : MonoBehaviour
 
             if (hit.collider != null)
             {
-                Debug.Log("Raycast Inside Left Clicked");
-
                 if (NavMesh.SamplePosition(hit.point, out NavMeshHit navMeshHit, sampleDistance, NavMesh.AllAreas))
                 {
-                    Debug.Log("Move Player");
                     agent.SetDestination(navMeshHit.position);
 
                     OnGroundTouch?.Invoke(navMeshHit.position);

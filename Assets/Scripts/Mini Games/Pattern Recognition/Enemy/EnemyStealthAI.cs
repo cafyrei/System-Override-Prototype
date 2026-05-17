@@ -47,7 +47,7 @@ public class EnemyStealthAI : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
 
-        // IMPORTANT FOR 2D
+ 
         agent.updateRotation = false;
         agent.updateUpAxis = false;
 

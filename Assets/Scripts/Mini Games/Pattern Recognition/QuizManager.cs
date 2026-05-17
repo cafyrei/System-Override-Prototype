@@ -1,80 +1,116 @@
 using UnityEngine;
-using UnityEngine.UI;
-using System.Collections.Generic;
 using TMPro;
+using System.Collections.Generic;
+using UnityEngine.AI;
 
 public class QuizManager : MonoBehaviour
 {
     [Header("UI References")]
     public TextMeshProUGUI timerText;
     public List<ItemSlot> allSlots;
-    // public GameObject resultsPanel;
+    public GameObject puzzlePanel;
+    public GameObject player;
+    private GameObject currentEnemy;
+
 
     [Header("Settings")]
     public float timeLimit = 30f;
+
     private float currentTime;
+
     private bool isGameOver = false;
+    private bool timerStarted = false;
 
     void Start()
     {
-        currentTime = timeLimit;
+        timerText.text = "Time Left: " + timeLimit;
     }
 
     void Update()
     {
-        if (isGameOver) return;
+        if (!timerStarted || isGameOver) return;
 
         if (currentTime > 0)
         {
-            currentTime -= Time.deltaTime;
-            timerText.text = "Time Left: " + Mathf.Ceil(currentTime).ToString();
+            currentTime -= Time.unscaledDeltaTime;
+
+            timerText.text =
+                "Time Left: " + Mathf.Ceil(currentTime).ToString();
         }
         else
         {
             TimeIsUp();
         }
+
+    }
+
+    public void StartPuzzle(GameObject enemyObject)
+    {
+        currentTime = timeLimit;
+        currentEnemy = enemyObject;
+
+        isGameOver = false;
+        timerStarted = true;
+
+        Debug.Log("Puzzle Started");
     }
 
     void TimeIsUp()
     {
         isGameOver = true;
+        timerStarted = false;
+
         currentTime = 0;
         timerText.text = "TIME'S UP!";
 
-        // Trigger the check
-        EvaluateGame();
+        bool success = EvaluateGame();
+
+        HandleResult(success);
     }
 
     public void OnSubmitButtonPressed()
     {
         if (isGameOver) return;
 
-        Debug.Log("Player submitted answers early!");
-
         TimeIsUp();
     }
 
-    public void EvaluateGame()
+    public bool EvaluateGame()
     {
         int correctCount = 0;
 
         foreach (ItemSlot slot in allSlots)
         {
-            // Call that IsCorrect function we talked about!
             if (slot.IsCorrect())
             {
                 correctCount++;
-                // slot.ShowResult(true); // Turn slot Green
-                Debug.Log("Correct");
-            }
-            else
-            {
-                // slot.ShowResult(false); // Turn slot Red
-                Debug.Log("Wrong Answer");
             }
         }
-
-        Debug.Log("Game Over! Score: " + correctCount + "/" + allSlots.Count);
-        // resultsPanel.SetActive(true);
+        return correctCount == allSlots.Count;
     }
+
+    private void HandleResult(bool success)
+    {
+        Time.timeScale = 1f;
+
+        puzzlePanel.SetActive(false);
+
+        PlayerMovement2D movement =
+            player.GetComponent<PlayerMovement2D>();
+
+        player.GetComponent<PlayerMovement2D>().enabled = true;
+
+        if (movement != null)
+        {
+            movement.enabled = true;
+        }
+
+        if (success && currentEnemy != null)
+        {
+            Destroy(currentEnemy);            
+        }
+
+        currentEnemy = null;
+    }
+
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class G : MonoBehaviour
+public class GoalZone : MonoBehaviour
 {
     private void OnTriggerEnter2D(Collider2D collision)
     {
