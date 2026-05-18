@@ -9,6 +9,7 @@ public class FuturisticPistol : MonoBehaviour
 
     private PlayerInputHandler inputHandler;
     private PlayerCombat combat;
+    private Animator animator;
 
     private float nextFireTime;
 
@@ -16,6 +17,7 @@ public class FuturisticPistol : MonoBehaviour
     {
         inputHandler = GetComponentInParent<PlayerInputHandler>();
         combat = GetComponentInParent<PlayerCombat>();
+        animator = GetComponentInParent<Animator>();
     }
 
     void Update()
@@ -27,6 +29,7 @@ public class FuturisticPistol : MonoBehaviour
         {
 
             Debug.Log("Shoot with Bullet");
+            animator.SetTrigger("Shoot");
             Shoot();
 
             float finalFireRate = baseFireRate / combat.attackSpeed;

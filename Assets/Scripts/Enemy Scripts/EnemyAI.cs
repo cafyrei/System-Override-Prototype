@@ -9,6 +9,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] Transform playerTransform;
     [SerializeField] Transform attackPoint;
     [SerializeField] Animator animator;
+    [SerializeField] EnemyHealth enemyHealth;
 
     [Header("Layers")]
     [SerializeField] LayerMask terrainLayer;
@@ -55,6 +56,14 @@ public class EnemyAI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // If enemy is hazed, stops all movement
+        if (enemyHealth.isHazed)
+        {
+            navAgent.ResetPath();
+            return;
+        }
+        
+
         DetectPlayer();
         UpdateBehaviorState();
     }
