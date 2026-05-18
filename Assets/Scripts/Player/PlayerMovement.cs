@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -7,11 +6,15 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private PlayerAnimation playerAnimation;
     private Animator animator;
+    [SerializeField] Transform cameraTransform;
 
     // Movement
     [SerializeField] private float walkSpeed = 5f;
     [SerializeField] private float sprintMultiplier = 1.5f;
     [SerializeField] private float acceleration = 10f;
+
+    // Looking
+    bool faceForwardDirection = false;
 
     // Gravity and Jump
     [SerializeField] private float gravity = -30f;
@@ -48,20 +51,24 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         Vector2 move = input.Move;
-        Vector3 direction = transform.right * move.x + transform.forward * move.y;
+
+        Vector3 forward = cameraTransform.forward;
+        Vector3 right = cameraTransform.right;
+
+        forward.y = 0;
+        right.y = 0;
+        
+        Vector3 direction = right * move.x + forward * move.y;
 
         if (direction.sqrMagnitude > 0.01f)
+        {
             direction.Normalize();
-
+            Quaternion toRotation = Quaternion.LookRotation(direction, Vector3.up);
+            transform.rotation = Quaternion.Slerp(transform.rotation, toRotation, 10f * Time.deltaTime);
+        }
+            
         // Check if moving backward or forward
         bool isMovingBackward = move.y < 0f;
-        // bool isMovingForward = move.y > 0f;
-
-        // Check if moving sidewards
-        // bool isMovingRight = move.x > 0f;
-        // bool isMovingLeft = move.x < 0f;
-        // animator.SetBool("Walk Forward", isMovingForward);
-        // animator.SetBool("Walk Backward", isMovingBackward);
 
         animator.SetFloat("Vertical", move.y, 0.1f, Time.deltaTime);
         animator.SetFloat("Horizontal", move.x, 0.1f, Time.deltaTime);
@@ -95,7 +102,6 @@ public class PlayerMovement : MonoBehaviour
             targetSpeed,
             acceleration * Time.deltaTime
         );
-
 
         // Gravity
         verticalVelocity += gravity * Time.deltaTime;
