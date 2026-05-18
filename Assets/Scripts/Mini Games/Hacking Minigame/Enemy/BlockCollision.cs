@@ -24,8 +24,11 @@ public class BlockCollision : MonoBehaviour
         
         health--;
 
-        if (health <= 0)
+        if (health <= 0 && gameObject.CompareTag("Breakable"))
             Destroy(gameObject);
+            
+        if (health <= 0 && gameObject.CompareTag("Core"))
+            GetComponent<CoreScript>().DestroyCore();
     }
 
     private System.Collections.IEnumerator Flash()

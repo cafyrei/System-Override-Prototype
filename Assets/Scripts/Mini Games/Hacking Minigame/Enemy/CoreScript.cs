@@ -2,9 +2,14 @@ using UnityEngine;
 
 public class CoreScript : MonoBehaviour
 {
-    void DestroyCore()
+    void Start()
     {
-        HackGameManager.Instance.Win();
+        HackGameManager.Instance.RegisterCore();
+    }
+
+    public void DestroyCore()
+    {
+        HackGameManager.Instance.OnCoreDestroyed();
 
         Destroy(gameObject);
     }

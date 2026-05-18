@@ -17,13 +17,34 @@ public class HackGameManager : MonoBehaviour
 
     private bool gameEnded;
 
+    private int totalCores;
+    private int destroyedCores;
+
     private void Awake()
     {
         Instance = this;
     }
 
+    public void RegisterCore()
+    {
+        totalCores++;
+    }
+
+    public void OnCoreDestroyed()
+    {
+        destroyedCores++;
+
+        if (destroyedCores >= totalCores)
+        {
+            Win();
+        }
+    }
+
+
     private void Update()
     {
+        Debug.Log("Registered Cores: " + totalCores + " Destroyed Cores: " + destroyedCores);  
+
         if (gameEnded)
             return;
 
