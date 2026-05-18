@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BlockCollision : MonoBehaviour
@@ -17,7 +18,6 @@ public class BlockCollision : MonoBehaviour
 
         originalColor = rend.material.color;
     }
-
     public void Hit()
     {
         StartCoroutine(Flash());

@@ -11,6 +11,13 @@ public class BulletMiniGame : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+
+        if (other.CompareTag("Wall"))
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+
         other.GetComponent<BlockCollision>()?.Hit();
 
         Destroy(gameObject);
