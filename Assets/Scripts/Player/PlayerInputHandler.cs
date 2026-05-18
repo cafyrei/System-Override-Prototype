@@ -5,6 +5,7 @@ public class PlayerInputHandler : MonoBehaviour
 {
     public Vector2 Move { get; private set; }
     public Vector2 Look { get; private set; }
+    public Vector2 Zoom { get; set; }
     public bool LeftClick { get; private set; }
 
     public bool Jump { get; private set; }
@@ -49,6 +50,7 @@ public class PlayerInputHandler : MonoBehaviour
     private InputAction menuAction;
     private InputAction leftClickAction;
 
+    private InputAction zoomAction;
     // timing
     private float ability1StartTime;
     private float ability2StartTime;
@@ -56,11 +58,13 @@ public class PlayerInputHandler : MonoBehaviour
 
     private float menuStartTime;
 
+
     private const float tapThreshold = 0.2f;
 
     private void Awake()
     {
         var map = inputAction.FindActionMap("Player");
+        var cam = inputAction.FindActionMap("Camera");
 
         moveAction = map.FindAction("Move");
         lookAction = map.FindAction("Look");
@@ -77,9 +81,15 @@ public class PlayerInputHandler : MonoBehaviour
 
         leftClickAction = map.FindAction("Mouse_Click");
 
+        zoomAction = cam.FindAction("Zoom");
+
         // Movement
         moveAction.performed += ctx => Move = ctx.ReadValue<Vector2>();
         moveAction.canceled += ctx => Move = Vector2.zero;
+
+        // Canera movement
+        zoomAction.performed += ctx => Zoom = ctx.ReadValue<Vector2>();
+        zoomAction.canceled += ctx => Zoom = Vector2.zero;
 
         lookAction.performed += ctx => Look = ctx.ReadValue<Vector2>();
         lookAction.canceled += ctx => Look = Vector2.zero;
