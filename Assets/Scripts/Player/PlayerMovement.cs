@@ -70,13 +70,24 @@ public class PlayerMovement : MonoBehaviour
         // Check if moving backward or forward
         bool isMovingBackward = move.y < 0f;
 
-        animator.SetFloat("Vertical", move.y, 0.1f, Time.deltaTime);
-        animator.SetFloat("Horizontal", move.x, 0.1f, Time.deltaTime);
+        animator.SetFloat("Vertical", move.y, 0.4f, Time.deltaTime);
+        animator.SetFloat("Horizontal", move.x, 0.4f, Time.deltaTime);
 
         // Ground check
         if (controller.isGrounded && verticalVelocity < 0)
         {
             verticalVelocity = -2f;
+        }
+
+        // Sprint
+        float targetSpeed = input.Sprint ? walkSpeed * sprintMultiplier : walkSpeed;
+        animator.SetBool("Run", input.Sprint && !direction.Equals(Vector3.zero));
+
+        Debug.Log(targetSpeed);
+
+        if (isMovingBackward)
+        {
+            targetSpeed *= 0.5f; // Reduce speed when moving backward
         }
 
         // Jump
@@ -85,15 +96,6 @@ public class PlayerMovement : MonoBehaviour
             Debug.Log("jump pressed");
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
             animator.SetTrigger("Jump");
-        }
-
-        // Sprint
-        float targetSpeed = input.Sprint ? walkSpeed * sprintMultiplier : walkSpeed;
-        animator.SetBool("Run", input.Sprint);
-
-        if (isMovingBackward)
-        {
-            targetSpeed *= 0.5f; // Reduce speed when moving backward
         }
 
         // Smoothly transition to target speed
