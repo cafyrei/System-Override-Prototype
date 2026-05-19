@@ -29,7 +29,7 @@ public class ModuleWheelSelector : MonoBehaviour
     [SerializeField] private float selectorSmoothTime = 0.05f;
     [SerializeField] private float animationSpeed = 12f;
     [SerializeField] private float slowTimeScale = 0.2f;
-    [SerializeField] private float wheelSensitivity = 0.02f;
+    // [SerializeField] private float wheelSensitivity = 0.02f;
     [SerializeField] private float mouseSpeed = 8f;
     [SerializeField] private float deadzone = 0.01f;
 
@@ -214,15 +214,15 @@ public class ModuleWheelSelector : MonoBehaviour
             moduleIcons == null)
             return;
 
-        Debug.Log("Module Names Count : " + moduleNames.Length);
-        Debug.Log("Module Icons Count : " + moduleIcons.Length);
+        // Debug.Log("Module Names Count : " + moduleNames.Length);
+        // Debug.Log("Module Icons Count : " + moduleIcons.Length);
 
         if (index < 0 ||
             index >= moduleNames.Length ||
             index >= moduleIcons.Length)
             return;
 
-        Debug.Log("Preview Updated: " + moduleNames[index]);
+        // Debug.Log("Preview Updated: " + moduleNames[index]);
 
         if (previewText != null)
         {
@@ -262,6 +262,6 @@ public class ModuleWheelSelector : MonoBehaviour
 
         bitManager.SwitchModule(selectedModule);
 
-        Debug.Log("Selected Module: " + selectedModule);
+        // Debug.Log("Selected Module: " + selectedModule);
     }
 }

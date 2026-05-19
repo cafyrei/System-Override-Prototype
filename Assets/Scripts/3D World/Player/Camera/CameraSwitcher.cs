@@ -20,6 +20,7 @@ public class CameraSwitcher : MonoBehaviour
     {
         tPSShooterController = aimCam.GetComponent<TPSShooterController>();
         inputAxisController = freelookCam.GetComponent<CinemachineInputAxisController>();
+        crosshair.SetActive(false);
     }
 
     
@@ -44,6 +45,7 @@ public class CameraSwitcher : MonoBehaviour
         aimCam.Priority = 2;
         freelookCam.Priority = 1;
         inputAxisController.enabled = false;
+        crosshair.SetActive(true);
     }
 
     void ExitAimMode()
@@ -55,6 +57,7 @@ public class CameraSwitcher : MonoBehaviour
         aimCam.Priority = 1;
         freelookCam.Priority = 2;
         inputAxisController.enabled = true;
+        crosshair.SetActive(false);
     }
 
     void SnapAimCameraToPlayerForward()

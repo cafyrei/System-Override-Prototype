@@ -1,27 +1,34 @@
-using Unity.Cinemachine;
 using UnityEngine;
 
 public class WorldCrosshairController : MonoBehaviour
 {
-    [SerializeField] GameObject crosshair;
-    [SerializeField] CinemachineCamera aimCamera;
+    [SerializeField] Camera cam;
+    [SerializeField] RectTransform crosshair;
 
-    void Start()
-    {
-        crosshair.SetActive(false);
-    }
+    [SerializeField] Transform aimTarget;
 
-    // Update is called once per frame
+    [SerializeField] float maxDistance = 100f;
+
     void Update()
     {
-        
-        if (aimCamera.Priority == 2)
+        // Get screen position of crosshair
+        Vector2 screenPos = RectTransformUtility.WorldToScreenPoint(null, crosshair.position);
+
+        // Ray from camera through crosshair
+        Ray ray = cam.ScreenPointToRay(screenPos);
+
+        Vector3 targetPoint;
+
+        if (Physics.Raycast(ray, out RaycastHit hit, maxDistance))
         {
-            crosshair.SetActive(true);
+            targetPoint = hit.point;
         }
         else
         {
-            crosshair.SetActive(false);
+            targetPoint = ray.GetPoint(maxDistance);
         }
+
+        // Move invisible target object
+        aimTarget.position = targetPoint;
     }
 }

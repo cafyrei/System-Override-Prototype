@@ -7,6 +7,7 @@ public class PlayerAimController : MonoBehaviour
 
     [SerializeField] GameObject mainCamera;
     [SerializeField] GameObject aimCamera;
+    [SerializeField] GameObject crosshair;
 
     public bool isAiming;
     void Start()
@@ -33,11 +34,13 @@ public class PlayerAimController : MonoBehaviour
     {
         mainCamera.SetActive(true);
         aimCamera.SetActive(false);
+        crosshair.SetActive(false);
     }
 
     public void AimCamera()
     {
         mainCamera.SetActive(false);
         aimCamera.SetActive(true);
+        crosshair.SetActive(true);
     }
 }

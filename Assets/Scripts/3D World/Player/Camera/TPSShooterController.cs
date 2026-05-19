@@ -9,8 +9,8 @@ public class TPSShooterController : MonoBehaviour
     [SerializeField] PlayerInputHandler input;
     [SerializeField] float mouseSensitivity;
     [SerializeField] float sensitivity;
-    [SerializeField] float pitchMin = -40f;
-    [SerializeField] float pitchMax = 80f;
+    // [SerializeField] float pitchMin = -40f;
+    // [SerializeField] float pitchMax = 80f;
     [SerializeField] CinemachineThirdPersonFollow aimCam;
 
     float yaw;

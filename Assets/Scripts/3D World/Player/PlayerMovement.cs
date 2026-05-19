@@ -16,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float acceleration = 10f;
 
     // Looking
-    bool faceForwardDirection = false;
+    // bool faceForwardDirection = false;
 
 
     // Gravity and Jump
@@ -98,7 +98,6 @@ public class PlayerMovement : MonoBehaviour
             // Jump
             if (input.Jump && controller.isGrounded)
             {
-                Debug.Log("jump pressed");
                 verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
                 animator.SetTrigger("Jump");
             }
@@ -119,8 +118,6 @@ public class PlayerMovement : MonoBehaviour
         // Sprint
         float targetSpeed = input.Sprint ? walkSpeed * sprintMultiplier : walkSpeed;
         animator.SetBool("Run", input.Sprint && !direction.Equals(Vector3.zero));
-
-        Debug.Log(targetSpeed);
 
         if (isMovingBackward)
         {
