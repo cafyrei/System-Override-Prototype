@@ -38,7 +38,28 @@ public class TPSShooterController : MonoBehaviour
             look *= mouseSensitivity;
         }
 
-        yaw += look.x * sensitivity;
-        pitch += look.y * sensitivity;
+        yaw += 1f * (look.x * sensitivity);
+        pitch += 1f * (look.y * sensitivity);
+
+        yawTarget.rotation = Quaternion.Euler(0f, yaw, 0f);
+        pitchTarget.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+
+        aimCam.CameraSide = Mathf.Lerp(aimCam.CameraSide, targetCameraSide, Time.deltaTime);
+    }
+
+    public void SetYawPitchFromCameraForward (Transform cameraTransform)
+    {
+        Vector3 flatForward = cameraTransform.forward;
+        flatForward.y = 0;
+
+        if (flatForward.sqrMagnitude < 0.001f)
+        {
+            return;
+        }
+
+        yaw = Quaternion.LookRotation(flatForward).eulerAngles.y;
+
+        yawTarget.rotation = Quaternion.Euler(0f, yaw, 0f);
+        pitchTarget.localRotation = Quaternion.Euler(0f, 0f, 0f);
     }
 }

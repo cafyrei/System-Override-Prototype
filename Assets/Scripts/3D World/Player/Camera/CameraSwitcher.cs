@@ -1,0 +1,72 @@
+using Unity.Cinemachine;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class CameraSwitcher : MonoBehaviour
+{
+    [SerializeField] CinemachineCamera freelookCam;
+    [SerializeField] CinemachineCamera aimCam;
+    [SerializeField] CinemachineInputAxisController inputAxisController;
+    [SerializeField] Camera mainCamera;
+    [SerializeField] PlayerMovement player;
+    [SerializeField] GameObject crosshair;
+    [SerializeField] PlayerInputHandler input;
+    
+    Transform yawTarget;
+    Transform pitchTarget;
+    TPSShooterController tPSShooterController;
+    bool isAiming;
+    void Start()
+    {
+        tPSShooterController = aimCam.GetComponent<TPSShooterController>();
+        inputAxisController = freelookCam.GetComponent<CinemachineInputAxisController>();
+    }
+
+    
+    void Update()
+    {
+        if (input.AimHeld && !isAiming)
+        {
+            EnterAimMode();
+        }
+        else if (!input.AimHeld && isAiming)
+        {
+            ExitAimMode();
+        }
+    }
+
+    void EnterAimMode()
+    {
+        isAiming = true;
+
+        SnapAimCameraToPlayerForward();
+
+        aimCam.Priority = 2;
+        freelookCam.Priority = 1;
+        inputAxisController.enabled = false;
+    }
+
+    void ExitAimMode()
+    {
+        isAiming = false;
+
+        SnapFreeLookBehindPlayer();
+
+        aimCam.Priority = 1;
+        freelookCam.Priority = 2;
+        inputAxisController.enabled = true;
+    }
+
+    void SnapAimCameraToPlayerForward()
+    {
+        tPSShooterController.SetYawPitchFromCameraForward(freelookCam.transform);
+    }
+
+    void SnapFreeLookBehindPlayer()
+    {
+        CinemachineOrbitalFollow orbitalFollow = freelookCam.GetComponent<CinemachineOrbitalFollow>();
+        Vector3 forward = aimCam.transform.forward;
+        float angle = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
+        orbitalFollow.HorizontalAxis.Value = angle;
+    }
+}
