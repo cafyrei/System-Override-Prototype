@@ -3,8 +3,6 @@ using UnityEngine.InputSystem;
 public class MousePosition3D : MonoBehaviour
 {
     [SerializeField] Camera camera;
-    // [SerializeField] PlayerInputHandler input;
-    // [SerializeField] Transform cube;
     void Start()
     {
         
@@ -19,8 +17,5 @@ public class MousePosition3D : MonoBehaviour
         {
             transform.position = raycastHit.point;
         }
-
-        Debug.Log(transform.position);
-        // cube.position = transform.position;
     }
 }
