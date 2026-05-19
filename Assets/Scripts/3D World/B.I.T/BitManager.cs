@@ -53,6 +53,5 @@ public class BitManager : MonoBehaviour
             foreach (var passive in currentModule.passiveAbilities)
                 passive.Activate();
         }
-        Debug.Log("Switched to: " + type);
     }
 }

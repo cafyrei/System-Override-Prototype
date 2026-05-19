@@ -29,8 +29,6 @@ public class CarryAbility : ActiveAbility
     {
         player = movement.transform;
 
-        Debug.Log("Carry Input " + input.ExtraAbility3Held);
-
         if (input.ExtraAbility3Held)
         {
             HandleLift(movement);
@@ -99,7 +97,7 @@ public class CarryAbility : ActiveAbility
 
     private void Update()
     {
-        Debug.Log("Carry Ability Status : " + isHolding);
+        // Debug.Log("Carry Ability Status : " + isHolding);
     }
 
     private void SlamEnemies()

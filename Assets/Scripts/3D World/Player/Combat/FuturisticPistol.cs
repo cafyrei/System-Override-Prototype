@@ -22,13 +22,9 @@ public class FuturisticPistol : MonoBehaviour
 
     void Update()
     {
-        if(inputHandler.Attack)
-            Debug.Log("Shoot with No Bullet");
 
         if (inputHandler.Attack && Time.time >= nextFireTime)
         {
-
-            Debug.Log("Shoot with Bullet");
             animator.SetTrigger("Shoot");
             Shoot();
 

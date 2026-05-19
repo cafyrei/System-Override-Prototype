@@ -21,11 +21,6 @@ public class QuizManager : MonoBehaviour
     private bool isGameOver = false;
     private bool timerStarted = false;
 
-    void Start()
-    {
-        timerText.text = "Time Left: " + timeLimit;
-    }
-
     void Update()
     {
         if (!timerStarted || isGameOver) return;
@@ -42,8 +37,7 @@ public class QuizManager : MonoBehaviour
             TimeIsUp();
         }
     }
-
-    // Called by enemy
+    
     public void StartPuzzle(GameObject enemyObject, GameObject panel)
     {
         currentTime = timeLimit;
@@ -53,7 +47,18 @@ public class QuizManager : MonoBehaviour
         PuzzleInstance instance =
             panel.GetComponent<PuzzleInstance>();
 
+
+        timerText = panel.transform.Find("Timer").GetComponent<TextMeshProUGUI>();
+
+        timerText.text = "Time Left: " + timeLimit;
+
         activeSlots = instance.slots;
+
+        UnityEngine.UI.Button submitButton =
+    panel.transform.Find("execute").GetComponent<UnityEngine.UI.Button>();
+
+        submitButton.onClick.RemoveAllListeners();
+        submitButton.onClick.AddListener(OnSubmitButtonPressed);
 
         isGameOver = false;
         timerStarted = true;
@@ -99,21 +104,28 @@ public class QuizManager : MonoBehaviour
         if (puzzlePanel != null)
             puzzlePanel.SetActive(false);
 
-        PlayerMovement2D movement =
-            player.GetComponent<PlayerMovement2D>();
+        PlayerMovement2D movement = player.GetComponent<PlayerMovement2D>();
 
         if (movement != null)
             movement.enabled = true;
 
         if (!success)
         {
-            SceneManager.LoadScene(
-                SceneManager.GetActiveScene().buildIndex
-            );
+            string currentPuzzleSceneName = gameObject.scene.name;
+            Debug.Log($"[QuizManager] Player failed puzzle. Requesting safe reload for: {currentPuzzleSceneName}");
+
+            SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+            if (transition != null)
+            {
+                transition.RestartPuzzleScene(currentPuzzleSceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(currentPuzzleSceneName);
+            }
 
             return;
         }
-
         if (currentEnemy != null)
         {
             Destroy(currentEnemy);
