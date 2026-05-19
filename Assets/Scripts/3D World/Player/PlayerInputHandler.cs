@@ -1,3 +1,4 @@
+using TMPro.Examples;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,11 @@ public class PlayerInputHandler : MonoBehaviour
 
     public bool InteractTap { get; private set; }
     public bool InteractHold { get; private set; }
+
+    // Aiming
+    public bool AimHeld { get; private set; }
+    public bool AimTap { get; private set; }
+    public bool AimReleased { get; private set; }
 
     // Ability 1
     public bool Ability1Tap { get; private set; }
@@ -42,6 +48,8 @@ public class PlayerInputHandler : MonoBehaviour
     private InputAction jumpAction;
     private InputAction sprintAction;
     private InputAction attackAction;
+
+    private InputAction aimAction;
     private InputAction interactAction;
 
     private InputAction ability1Action;
@@ -58,6 +66,8 @@ public class PlayerInputHandler : MonoBehaviour
 
     private float menuStartTime;
 
+    private float aimStartTime;
+
 
     private const float tapThreshold = 0.2f;
 
@@ -71,6 +81,7 @@ public class PlayerInputHandler : MonoBehaviour
         jumpAction = map.FindAction("Jump");
         sprintAction = map.FindAction("Sprint");
         attackAction = map.FindAction("Attack");
+        aimAction = map.FindAction("Aim");
         interactAction = map.FindAction("Interact");
 
         ability1Action = map.FindAction("Ability1");
@@ -120,6 +131,35 @@ public class PlayerInputHandler : MonoBehaviour
         // ============================
 
         leftClickAction.performed += _ => LeftClick = true;
+
+        // ============================
+        // RIGHT MOUSE HOLD
+        // ============================
+        aimAction.started += _ =>
+        {
+            aimStartTime = Time.time;
+            AimHeld = true;
+
+            Debug.Log("Aim STARTED");
+        };
+
+        aimAction.canceled += _ =>
+        {
+            AimHeld = false;
+
+            float heldTime = Time.time - aimStartTime;
+
+            if (heldTime < tapThreshold)
+            {
+                AimTap = true;
+                Debug.Log("Aim TAP");
+            }
+            else
+            {
+                AimReleased = true;
+                Debug.Log("Aim HOLD released");
+            }
+        };
 
         // =========================
         // ABILITY 1
@@ -245,6 +285,7 @@ public class PlayerInputHandler : MonoBehaviour
         attackAction.Enable();
         leftClickAction.Enable();
         interactAction.Enable();
+        aimAction.Enable();
 
         ability1Action.Enable();
         ability2Action.Enable();
@@ -262,6 +303,7 @@ public class PlayerInputHandler : MonoBehaviour
         attackAction.Disable();
         interactAction.Disable();
         leftClickAction.Disable();
+        aimAction.Disable();
 
         ability1Action.Disable();
         ability2Action.Disable();
@@ -274,6 +316,8 @@ public class PlayerInputHandler : MonoBehaviour
     {
         Jump = false;
         Attack = false;
+        AimTap = false;
+        AimReleased = false;
 
         InteractTap = false;
 
