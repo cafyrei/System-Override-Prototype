@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 
 public class FuturisticPistol : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class FuturisticPistol : MonoBehaviour
 
     private float nextFireTime;
 
+    [SerializeField] Rig aimRig;
+
     void Start()
     {
         inputHandler = GetComponentInParent<PlayerInputHandler>();
@@ -24,6 +27,8 @@ public class FuturisticPistol : MonoBehaviour
     {
        
         animator.SetBool("Aim", inputHandler.AimHeld);
+
+        aimRig.weight = inputHandler.AimHeld ? 1f : 0f;
 
         if (inputHandler.AimHeld && Time.time >= nextFireTime && inputHandler.Attack)
         {

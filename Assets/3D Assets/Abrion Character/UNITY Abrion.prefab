@@ -741,6 +741,37 @@ Transform:
   - {fileID: 2542269209529369690}
   m_Father: {fileID: 1500768281625631535}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3061394358426968878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1833817949182920199}
+  m_Layer: 0
+  m_Name: pitchTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1833817949182920199
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3061394358426968878}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3371093550053665743}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3153620396520621822
 GameObject:
   m_ObjectHideFlags: 0
@@ -1077,7 +1108,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7067654863356624713
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1134,7 +1165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -1498,6 +1529,7 @@ GameObject:
   - component: {fileID: 7968684257224442527}
   - component: {fileID: 1208017631081955680}
   - component: {fileID: 4190113891973310889}
+  - component: {fileID: 8149266998558532588}
   m_Layer: 0
   m_Name: UNITY Abrion
   m_TagString: Untagged
@@ -1523,6 +1555,7 @@ Transform:
   - {fileID: 798288138945628461}
   - {fileID: 6441831174041175528}
   - {fileID: 7067654863356624713}
+  - {fileID: 3371093550053665743}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &4067662552474881996
@@ -1710,7 +1743,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c419d9769a97ef149bb7c9b1cea95f15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  cameraSwitcher: {fileID: 0}
   cameraTransform: {fileID: 0}
+  yawTarget: {fileID: 3371093550053665743}
   walkSpeed: 2.1
   sprintMultiplier: 2
   acceleration: 10
@@ -1745,6 +1780,20 @@ MonoBehaviour:
   mainCamera: {fileID: 0}
   aimCamera: {fileID: 0}
   isAiming: 0
+--- !u!114 &8149266998558532588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7005607491570569368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f354d413d391f9e4c92fb5879850510c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldCrosshairController
+  crosshair: {fileID: 5090757547969518612}
+  aimCamera: {fileID: 0}
 --- !u!1 &7180234436397983209
 GameObject:
   m_ObjectHideFlags: 0
@@ -1807,6 +1856,38 @@ Transform:
   m_Children:
   - {fileID: 6165569694515382722}
   m_Father: {fileID: 2542269209529369690}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8347794019391690285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3371093550053665743}
+  m_Layer: 0
+  m_Name: yawTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3371093550053665743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8347794019391690285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.02, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1833817949182920199}
+  m_Father: {fileID: 4775462704003060586}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8525095143989372203
 GameObject:
