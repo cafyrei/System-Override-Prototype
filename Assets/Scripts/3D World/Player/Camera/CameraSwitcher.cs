@@ -15,7 +15,7 @@ public class CameraSwitcher : MonoBehaviour
     Transform yawTarget;
     Transform pitchTarget;
     TPSShooterController tPSShooterController;
-    bool isAiming;
+    public bool isAiming;
     void Start()
     {
         tPSShooterController = aimCam.GetComponent<TPSShooterController>();

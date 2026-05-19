@@ -29,7 +29,6 @@ public class TPSShooterController : MonoBehaviour
         pitch = angles.x;
     }
 
-    // Update is called once per frame
     void Update()
     {
         Vector2 look = input.Look;
@@ -39,7 +38,7 @@ public class TPSShooterController : MonoBehaviour
         }
 
         yaw += 1f * (look.x * sensitivity);
-        pitch += 1f * (look.y * sensitivity);
+        pitch += -1f * (look.y * sensitivity);
 
         yawTarget.rotation = Quaternion.Euler(0f, yaw, 0f);
         pitchTarget.localRotation = Quaternion.Euler(pitch, 0f, 0f);
@@ -60,6 +59,7 @@ public class TPSShooterController : MonoBehaviour
         yaw = Quaternion.LookRotation(flatForward).eulerAngles.y;
 
         yawTarget.rotation = Quaternion.Euler(0f, yaw, 0f);
+
         pitchTarget.localRotation = Quaternion.Euler(0f, 0f, 0f);
     }
 }

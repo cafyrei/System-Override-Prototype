@@ -993,15 +993,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1805384671441165643, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
       propertyPath: PlayerIndex
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 1805384671441165643, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
       propertyPath: m_ControllerManager.Controllers.Array.data[2].Input.Gain
       value: -5
       objectReference: {fileID: 0}
     - target: {fileID: 1805384671441165643, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
+      propertyPath: m_ControllerManager.Controllers.Array.data[2].Driver.AccelTime
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1805384671441165643, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
       propertyPath: m_ControllerManager.Controllers.Array.data[2].Driver.DecelTime
       value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2979481772979819598, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
+      propertyPath: RadialAxis.Range.x
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2979481772979819598, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
+      propertyPath: RadialAxis.Range.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268654657208648310, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
+      propertyPath: Priority.m_Value
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5268654657208648310, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
       propertyPath: Target.TrackingTarget
@@ -1798,7 +1814,7 @@ MonoBehaviour:
     DefaultMode: 2
   DefaultBlend:
     Style: 1
-    Time: 0.5
+    Time: 0.15
     CustomCurve:
       serializedVersion: 2
       m_Curve: []
@@ -1917,8 +1933,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1709289549}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 2.86, z: -1}
+  m_LocalRotation: {x: 0.1521234, y: 0, z: 0, w: 0.98836154}
+  m_LocalPosition: {x: 0, y: 3.9214702, z: -3.3380094}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2014,7 +2030,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
     Enabled: 1
-    m_Value: 2
+    m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -2158,6 +2174,7 @@ MonoBehaviour:
   player: {fileID: 2075886171}
   crosshair: {fileID: 2021862768}
   input: {fileID: 2075886173}
+  isAiming: 0
 --- !u!4 &2075886168 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4775462704003060586, guid: 76b188930cd7f974ca8d32720f9d518f, type: 3}
@@ -2398,6 +2415,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: UNITY Abrion
       objectReference: {fileID: 0}
+    - target: {fileID: 7968684257224442527, guid: 76b188930cd7f974ca8d32720f9d518f, type: 3}
+      propertyPath: yawTarget
+      value: 
+      objectReference: {fileID: 908021504}
+    - target: {fileID: 7968684257224442527, guid: 76b188930cd7f974ca8d32720f9d518f, type: 3}
+      propertyPath: cameraSwitcher
+      value: 
+      objectReference: {fileID: 2052243143}
     - target: {fileID: 7968684257224442527, guid: 76b188930cd7f974ca8d32720f9d518f, type: 3}
       propertyPath: cameraTransform
       value: 

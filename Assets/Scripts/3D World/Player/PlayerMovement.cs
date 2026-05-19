@@ -6,7 +6,9 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private PlayerAnimation playerAnimation;
     private Animator animator;
+    [SerializeField] CameraSwitcher cameraSwitcher;
     [SerializeField] Transform cameraTransform;
+    [SerializeField] Transform yawTarget;
 
     // Movement
     [SerializeField] private float walkSpeed = 5f;
@@ -15,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
 
     // Looking
     bool faceForwardDirection = false;
+
 
     // Gravity and Jump
     [SerializeField] private float gravity = -30f;
@@ -54,19 +57,51 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector2 move = input.Move;
 
-        Vector3 forward = cameraTransform.forward;
-        Vector3 right = cameraTransform.right;
+        Vector3 direction = Vector3.zero;
 
-        forward.y = 0;
-        right.y = 0;
-        
-        Vector3 direction = right * move.x + forward * move.y;
+        if (cameraSwitcher.isAiming)
+        {
+            Vector3 forward = transform.forward;
+            Vector3 right = transform.right;
 
-        if (direction.sqrMagnitude > 0.01f)
+            forward.y = 0;
+            right.y = 0;
+            direction = right * move.x + forward * move.y;
+        }
+        else
+        {
+            Vector3 forward = cameraTransform.forward;
+            Vector3 right = cameraTransform.right;
+
+            forward.y = 0;
+            right.y = 0;
+            direction = right * move.x + forward * move.y;
+        }
+
+        if (cameraSwitcher.isAiming)
+        {
+            Vector3 lookDirection = yawTarget.forward;
+            lookDirection.y = 0;
+
+            if (lookDirection.sqrMagnitude > 0.001f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 10f);
+            }
+        }
+        else if (direction.sqrMagnitude > 0.001f)
         {
             direction.Normalize();
             Quaternion toRotation = Quaternion.LookRotation(direction, Vector3.up);
             transform.rotation = Quaternion.Slerp(transform.rotation, toRotation, 10f * Time.deltaTime);
+
+            // Jump
+            if (input.Jump && controller.isGrounded)
+            {
+                Debug.Log("jump pressed");
+                verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+                animator.SetTrigger("Jump");
+            }
         }
             
         // Check if moving backward or forward
@@ -92,13 +127,7 @@ public class PlayerMovement : MonoBehaviour
             targetSpeed *= 0.5f; // Reduce speed when moving backward
         }
 
-        // Jump
-        if (input.Jump && controller.isGrounded)
-        {
-            Debug.Log("jump pressed");
-            verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-            animator.SetTrigger("Jump");
-        }
+
 
         // Smoothly transition to target speed
         currentSpeed = Mathf.MoveTowards(
