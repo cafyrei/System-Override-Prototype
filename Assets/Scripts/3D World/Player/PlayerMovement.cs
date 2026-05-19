@@ -36,7 +36,7 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
 
         Cursor.lockState = CursorLockMode.Locked;
-
+        
         if (input == null)
             Debug.LogError("PlayerInputHandler not found!");
 

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7317146050514343972}
   - component: {fileID: 5268654657208648310}
-  - component: {fileID: 4566223668866993548}
+  - component: {fileID: 2979481772979819598}
   - component: {fileID: 6503366599737414395}
   - component: {fileID: 1805384671441165643}
   - component: {fileID: 5114457608738905334}
@@ -29,13 +29,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8179627351358560085}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.15212342, y: -4.3971301e-16, z: -1.296456e-16, w: 0.98836154}
+  m_LocalRotation: {x: 0.15212336, y: 0, z: 0, w: 0.98836154}
   m_LocalPosition: {x: 0, y: 3.3924704, z: -3.3380094}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 17.5, y: 0, z: 0}
 --- !u!114 &5268654657208648310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49,8 +49,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
-    m_Value: 0
+    Enabled: 1
+    m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -79,7 +79,7 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
---- !u!114 &4566223668866993548
+--- !u!114 &2979481772979819598
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -102,16 +102,16 @@ MonoBehaviour:
   Radius: 3.5
   Orbits:
     Top:
-      Radius: 9
-      Height: 3
+      Radius: 2
+      Height: 5
     Center:
-      Radius: 7
-      Height: 2
+      Radius: 4
+      Height: 2.25
     Bottom:
-      Radius: 3
-      Height: 1
+      Radius: 2.5
+      Height: 0.1
     SplineCurvature: 0.5
-  RecenteringTarget: 0
+  RecenteringTarget: 2
   HorizontalAxis:
     Value: 0
     Center: 0
@@ -135,7 +135,7 @@ MonoBehaviour:
   RadialAxis:
     Value: 1
     Center: 1
-    Range: {x: 1, y: 1}
+    Range: {x: 0.25, y: 2.5}
     Wrap: 0
     Recentering:
       Enabled: 0
@@ -189,7 +189,7 @@ MonoBehaviour:
   m_ControllerManager:
     Controllers:
     - Name: Look Orbit X
-      Owner: {fileID: 4566223668866993548}
+      Owner: {fileID: 2979481772979819598}
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 1d6e640e716dc4ff6989b73d02023f2b, type: 3}
@@ -200,7 +200,7 @@ MonoBehaviour:
         AccelTime: 0.2
         DecelTime: 0.2
     - Name: Look Orbit Y
-      Owner: {fileID: 4566223668866993548}
+      Owner: {fileID: 2979481772979819598}
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 1d6e640e716dc4ff6989b73d02023f2b, type: 3}
@@ -211,7 +211,7 @@ MonoBehaviour:
         AccelTime: 0.2
         DecelTime: 0.2
     - Name: Orbit Scale
-      Owner: {fileID: 4566223668866993548}
+      Owner: {fileID: 2979481772979819598}
       Enabled: 1
       Input:
         InputAction: {fileID: 5082991133974614888, guid: 1d6e640e716dc4ff6989b73d02023f2b, type: 3}
@@ -230,7 +230,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8179627351358560085}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 295e96aa035982744ae94a638ccf97bb, type: 3}
   m_Name: 

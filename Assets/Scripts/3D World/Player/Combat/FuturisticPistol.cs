@@ -24,7 +24,6 @@ public class FuturisticPistol : MonoBehaviour
     {
        
         animator.SetBool("Aim", inputHandler.AimHeld);
-        Debug.Log($"Aiming: {inputHandler.AimHeld}");
 
         if (inputHandler.AimHeld && Time.time >= nextFireTime && inputHandler.Attack)
         {
