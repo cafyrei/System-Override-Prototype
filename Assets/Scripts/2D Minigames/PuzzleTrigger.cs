@@ -29,7 +29,7 @@ public class EnemyPuzzleTrigger : MonoBehaviour
             Instantiate(puzzlePanelPrefab);
 
         panelInstance.transform.SetParent(
-            GameObject.Find("Canvas").transform,
+            GameObject.Find("Pattern-Recognition-Canvas").transform,
             false
         );
 

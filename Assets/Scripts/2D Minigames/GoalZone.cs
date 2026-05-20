@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GoalZone : MonoBehaviour
 {
@@ -6,7 +7,15 @@ public class GoalZone : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            Debug.Log("WIINNNN");
+            PuzzleStatus.IsPuzzleCleared = true;
+
+            SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+            
+            if (transition != null)
+            {
+                string currentSceneName = gameObject.scene.name; 
+                transition.UnloadScene(currentSceneName);
+            }
         }
     }
 }

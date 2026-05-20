@@ -32,7 +32,6 @@ public class FuturisticPistol : MonoBehaviour
 
         if (inputHandler.AimHeld && Time.time >= nextFireTime && inputHandler.Attack)
         {
-
             animator.SetTrigger("Shoot");
             Shoot();
 

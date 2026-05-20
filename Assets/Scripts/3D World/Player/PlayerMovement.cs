@@ -161,4 +161,25 @@ public class PlayerMovement : MonoBehaviour
 
         return dir.sqrMagnitude > 0.01f ? dir.normalized : transform.forward;
     }
+
+    public void SetMovementState(bool canMove)
+    {
+        this.enabled = canMove;
+
+        Debug.Log($"Player movement enabled: {canMove}");
+
+        if (!canMove)
+        {
+            currentSpeed = 0f;
+            externalVelocity = Vector3.zero;
+            verticalVelocity = controller.isGrounded ? -2f : 0f;
+        }
+
+        if(animator != null)
+        {
+            animator.SetFloat("Vertical", 0f);
+            animator.SetFloat("Horizontal", 0f);
+            animator.SetBool("Run", false);
+        }
+    }
 }
