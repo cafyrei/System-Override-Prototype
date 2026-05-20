@@ -11,6 +11,7 @@ public class PlayerHealth : MonoBehaviour
     public float currentHealth = 100f;
     public float displayedHealth;
     public float lerpSpeed = 10f;
+    public float redBarValue = 16f;
 
     public bool isShielded;
 
@@ -24,13 +25,15 @@ public class PlayerHealth : MonoBehaviour
     {
         if (hit)
         {
-            TakeDamage(5f);
+            TakeDamage(2f);
             hit = false;
         }
 
         displayedHealth = Mathf.Lerp(displayedHealth, currentHealth, Time.deltaTime * lerpSpeed);
         healthBar.fillAmount = displayedHealth / maxHealth;
         healthText.text = Mathf.CeilToInt(currentHealth).ToString();
+
+        if (currentHealth <= redBarValue) { healthText.color = Color.red;}
     }
     void TakeDamage(float damage)
     {
