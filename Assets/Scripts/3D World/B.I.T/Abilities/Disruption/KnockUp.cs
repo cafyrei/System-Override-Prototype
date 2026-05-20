@@ -18,10 +18,15 @@ public class KnockbackAoEAbility : ActiveAbility
 
     private Transform player;
 
+    void Awake()
+    {
+        cooldown = 15f;
+    }
     public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
     {
-        if (input.Ability2Tap) 
-            Debug.Log("Tapped Ability 2 Outside");
+        
+        if (input.Ability2Tap)
+            Debug.Log("Knockup Ability Casted");
 
         if (!input.Ability2Tap) return;
 

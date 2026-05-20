@@ -6,7 +6,7 @@ public class ShieldPassive : PassiveAbility
     PlayerInputHandler input;
 
     [Header("Shield Settings")]
-    public float triggerThreshold = 0.3f;
+    // public float triggerThreshold = 0.3f;
     public float shieldDuration = 3f;
 
     [Header("Dome Visual")]
@@ -61,17 +61,12 @@ public class ShieldPassive : PassiveAbility
 
         if (isOnCooldown || isShieldActive || health.isShielded) return;
 
-        float hpPercent = (float)health.currentHealth / health.maxHealth;
+        float triggerThreshold = health.redBarValue;
+        float currHealth = health.currentHealth;
 
         // Passive trigger
-        if (hpPercent <= triggerThreshold)
+        if (currHealth <= triggerThreshold)
         {
-            StartCoroutine(ShieldRoutine());
-        }
-
-        if (input.ExtraAbility3Tap)
-        {
-            Debug.Log("Deploying Shield");
             StartCoroutine(ShieldRoutine());
         }
     }

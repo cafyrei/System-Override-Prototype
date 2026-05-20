@@ -1,9 +1,15 @@
+using System.Collections;
 using UnityEngine;
 
 public class DashAbility : ActiveAbility
 {
     public float dashForce = 10f;
     private PlayerMovement playerMovement;
+
+    void Awake()
+    {
+        cooldown = 5f;
+    }
 
     private void Start()
     {
@@ -25,6 +31,7 @@ public class DashAbility : ActiveAbility
             playerMovement.AddExternalVelocity(dashDir * dashForce);
 
             Debug.Log("Dash Activated");
+            Execute();
         }
     }
 }

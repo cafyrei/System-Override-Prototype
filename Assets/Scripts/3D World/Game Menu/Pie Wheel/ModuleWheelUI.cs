@@ -139,9 +139,9 @@ public class ModuleWheelSelector : MonoBehaviour
             angle += 360f;
 
         // SLICE SIZE
-        float sliceSize = 360f / moduleTypes.Length;
+        float sliceSize = 120f / moduleTypes.Length;
 
-        float adjustedAngle = angle - 90f;
+        float adjustedAngle = angle + 90f;
 
         if (adjustedAngle >= 360f)
             adjustedAngle -= 360f;

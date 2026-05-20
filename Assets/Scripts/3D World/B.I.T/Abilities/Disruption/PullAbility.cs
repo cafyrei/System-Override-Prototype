@@ -5,10 +5,15 @@ public class PullAbility : ActiveAbility
 {
     public float radius = 5f;
     public float force = 10f;
-    public float delay = 0.5f;
+    public float delay = 0.1f;
     [SerializeField] private LayerMask enemyLayer;
     private Collider[] lastDetectedEnemies;
     private Transform player;
+
+    void Awake()
+    {
+        cooldown = 12f;
+    }
 
 public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
 {
@@ -16,6 +21,7 @@ public override void TryExecute(PlayerInputHandler input, PlayerMovement movemen
 
     if (input.Ability1Tap && CanUse())
     {
+        Debug.Log("Pull Ability Casted");
         StartCoroutine(PullWithDelay(movement));
     }
 }
