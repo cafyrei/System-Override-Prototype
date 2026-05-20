@@ -39,13 +39,13 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
 
         Cursor.lockState = CursorLockMode.Locked;
-        
+
         if (input == null)
             Debug.LogError("PlayerInputHandler not found!");
 
         if (controller == null)
             Debug.LogError("CharacterController not found!");
-        
+
         if (playerAnimation == null)
             Debug.LogError("PlayerAnimation not found!");
 
@@ -95,14 +95,16 @@ public class PlayerMovement : MonoBehaviour
             Quaternion toRotation = Quaternion.LookRotation(direction, Vector3.up);
             transform.rotation = Quaternion.Slerp(transform.rotation, toRotation, 10f * Time.deltaTime);
 
-            // Jump
-            if (input.Jump && controller.isGrounded)
-            {
-                verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-                animator.SetTrigger("Jump");
-            }
-        }
             
+        }
+
+        // Jumping
+        if (input.Jump && controller.isGrounded)
+        {
+            verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            animator.SetTrigger("Jump");
+        }
+        
         // Check if moving backward or forward
         bool isMovingBackward = move.y < 0f;
 
@@ -175,7 +177,7 @@ public class PlayerMovement : MonoBehaviour
             verticalVelocity = controller.isGrounded ? -2f : 0f;
         }
 
-        if(animator != null)
+        if (animator != null)
         {
             animator.SetFloat("Vertical", 0f);
             animator.SetFloat("Horizontal", 0f);

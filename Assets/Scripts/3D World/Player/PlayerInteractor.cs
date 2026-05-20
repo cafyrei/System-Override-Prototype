@@ -9,7 +9,7 @@ public interface IInteractable
 public class PlayerInteractor : MonoBehaviour
 {
     PlayerInputHandler input;
-    public Transform InteractorSource;
+    [SerializeField] private Transform interactorSource;
     public float interactionRange = 2f;
     private IInteractable currentTarget;
 
@@ -24,7 +24,7 @@ public class PlayerInteractor : MonoBehaviour
 
     void Update()
     {
-        if (InteractorSource == null) return;
+        if (interactorSource == null || input == null) return;
 
         DetectInteractable();
 
@@ -33,12 +33,12 @@ public class PlayerInteractor : MonoBehaviour
             currentTarget.Interact();
         }
 
-        Debug.DrawRay(InteractorSource.position, InteractorSource.forward * interactionRange, Color.red);
+        Debug.DrawRay(interactorSource.position, interactorSource.forward * interactionRange, Color.red);
     }
 
     void DetectInteractable()
     {
-        Ray ray = new Ray(InteractorSource.position, InteractorSource.forward);
+        Ray ray = new Ray(interactorSource.position, interactorSource.forward);
 
         if (Physics.Raycast(ray, out RaycastHit hit, interactionRange))
         {
