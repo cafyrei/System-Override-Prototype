@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -9,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] CameraSwitcher cameraSwitcher;
     [SerializeField] Transform cameraTransform;
     [SerializeField] Transform yawTarget;
+    [SerializeField] CinemachineInputAxisController inputAxisController;
 
     // Movement
     [SerializeField] private float walkSpeed = 5f;
@@ -95,7 +97,7 @@ public class PlayerMovement : MonoBehaviour
             Quaternion toRotation = Quaternion.LookRotation(direction, Vector3.up);
             transform.rotation = Quaternion.Slerp(transform.rotation, toRotation, 10f * Time.deltaTime);
 
-            
+
         }
 
         // Jumping
@@ -104,7 +106,7 @@ public class PlayerMovement : MonoBehaviour
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
             animator.SetTrigger("Jump");
         }
-        
+
         // Check if moving backward or forward
         bool isMovingBackward = move.y < 0f;
 
@@ -168,7 +170,14 @@ public class PlayerMovement : MonoBehaviour
     {
         this.enabled = canMove;
 
-        Debug.Log($"Player movement enabled: {canMove}");
+        if (inputAxisController != null)
+        {
+            inputAxisController.enabled = canMove;
+        }
+
+        Cursor.visible = !canMove;
+        
+        Cursor.lockState = canMove ? CursorLockMode.Locked : CursorLockMode.None;
 
         if (!canMove)
         {

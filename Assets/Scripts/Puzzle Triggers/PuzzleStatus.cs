@@ -1,6 +1,7 @@
-using UnityEngine;
+using System.Collections.Generic;
 
-public class PuzzleStatus : MonoBehaviour
+public static class PuzzleStatus
 {
-    public static bool IsPuzzleCleared { get; set; } = false;
+    public static string CurrentBuildingID;
+    public static HashSet<string> ClearedPuzzles = new();
 }

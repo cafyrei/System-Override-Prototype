@@ -13,7 +13,5 @@ public class DuplicateEventSystemCleaner : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
-        Debug.Log("[EventSystem] Active EventSystem is valid.");
     }
 }

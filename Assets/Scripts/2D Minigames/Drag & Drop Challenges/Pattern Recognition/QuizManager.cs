@@ -37,7 +37,7 @@ public class QuizManager : MonoBehaviour
             TimeIsUp();
         }
     }
-    
+
     public void StartPuzzle(GameObject enemyObject, GameObject panel)
     {
         currentTime = timeLimit;
@@ -54,8 +54,7 @@ public class QuizManager : MonoBehaviour
 
         activeSlots = instance.slots;
 
-        UnityEngine.UI.Button submitButton =
-    panel.transform.Find("execute").GetComponent<UnityEngine.UI.Button>();
+        UnityEngine.UI.Button submitButton = panel.transform.Find("execute").GetComponent<UnityEngine.UI.Button>();
 
         submitButton.onClick.RemoveAllListeners();
         submitButton.onClick.AddListener(OnSubmitButtonPressed);

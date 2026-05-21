@@ -4,8 +4,11 @@ using UnityEngine.SceneManagement;
 public class EnterBuilding : MonoBehaviour
 {
     private bool isLoading = false;
+    [Header("Settings")]
     [SerializeField] private string puzzleSceneName = "Tutorial-Pattern_Recognition_MiniGame";
+    [SerializeField] private string buildingID = "Building1";
 
+    private static string activeBuildingID;
     PlayerMovement playerMovement;
 
     private void OnEnable()
@@ -19,6 +22,7 @@ public class EnterBuilding : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
+
         if (!other.CompareTag("Player") || isLoading) return;
 
         isLoading = true;
@@ -42,38 +46,36 @@ public class EnterBuilding : MonoBehaviour
             return;
         }
 
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
-
-        PuzzleStatus.IsPuzzleCleared = false;
+        activeBuildingID = buildingID;
 
         transition.LoadScene(puzzleSceneName);
     }
 
     private void OnSceneUnloaded(Scene unloadedScene)
     {
-        if (unloadedScene.name == puzzleSceneName)
+        if (unloadedScene.name != puzzleSceneName)
+            return;
+
+        if (buildingID != activeBuildingID)
+            return;
+
+
+        if (PuzzleStatus.ClearedPuzzles.Contains(buildingID))
         {
-            if (PuzzleStatus.IsPuzzleCleared)
-            {
-                Debug.Log("Challenge completed! Player can now enter the building.");
+            Debug.Log("Challenge completed! Player can now enter the building.");
 
-                PlayerMovement playerMovement = FindAnyObjectByType<PlayerMovement>();
-                if (playerMovement != null)
-                {
-                    playerMovement.SetMovementState(true);
-                    Cursor.visible = false;
-                    Cursor.lockState = CursorLockMode.Locked;
-                }
+            PlayerMovement playerMovement = FindAnyObjectByType<PlayerMovement>();
+            if (playerMovement != null)
+                playerMovement.SetMovementState(true);
 
-                this.enabled = false;
-                GetComponent<Collider>().enabled = false;
-            }
-            else
-            {
-                Debug.Log("Challenge not completed. Player can try again.");
-                isLoading = false;
-            }
+            this.enabled = false;
+            GetComponent<Collider>().enabled = false;
+        }
+        else
+        {
+            Debug.Log("Challenge not completed. Player can try again.");
+            isLoading = false;
         }
     }
+
 }

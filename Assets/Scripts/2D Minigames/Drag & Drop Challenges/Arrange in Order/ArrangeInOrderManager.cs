@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
+using UnityEngine.UI;
 
 public class ArrangeInOrderManager : MonoBehaviour
 {
@@ -11,53 +12,119 @@ public class ArrangeInOrderManager : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] private float timeLimit = 30f;
+    private PlayerMovement player;
 
+    private readonly List<ItemSlotPuzzle1> slots = new();
 
+    private float currentTime;
     private bool isRunning;
-    private List<ItemSlotPuzzle1> slots = new List<ItemSlotPuzzle1>();
 
     private void Awake()
     {
+
+        timerText = puzzlePanel.transform.Find("Timer").GetComponent<TextMeshProUGUI>();
         if (timerText == null)
-            Debug.LogError("Timer TextMeshProUGUI reference is missing.");
+        {
+            Debug.LogError("[ArrangeInOrderManager] TimerText reference is missing.");
+        }
 
         if (puzzlePanel == null)
-            Debug.LogError("Puzzle Panel reference is missing.");
-
-        if (slots == null || slots.Count == 0)
-            Debug.LogError("No ItemSlotPuzzle1 references assigned in the inspector.");
+        {
+            Debug.LogError("[ArrangeInOrderManager] PuzzlePanel reference is missing.");
+        }
     }
 
-    private float currentTime;
-    void Update()
+    private void Start()
     {
-        if (!isRunning) return;
+        player = FindAnyObjectByType<PlayerMovement>();
+        StartPuzzle();
+    }
+
+    private void Update()
+    {
+        if (!isRunning)
+            return;
 
         currentTime -= Time.unscaledDeltaTime;
 
-        timerText.text = "Time Left: " + Mathf.Ceil(currentTime);
+        if (currentTime < 0)
+            currentTime = 0;
+
+        if (timerText != null)
+        {
+            timerText.text = "Time Left: " + Mathf.Ceil(currentTime);
+        }
 
         if (currentTime <= 0)
+        {
             EndPuzzle(false);
+        }
     }
 
-    public void StartPuzzle(GameObject enemy = null)
+    public void StartPuzzle()
     {
+        if (puzzlePanel == null)
+        {
+            Debug.LogError("[ArrangeInOrderManager] Cannot start puzzle. PuzzlePanel is missing.");
+            return;
+        }
+
         currentTime = timeLimit;
         isRunning = true;
 
         Time.timeScale = 1f;
 
-        if (puzzlePanel != null)
-            puzzlePanel.SetActive(true);
+        puzzlePanel.SetActive(true);
 
-        slots = new List<ItemSlotPuzzle1>(puzzlePanel.GetComponentsInChildren<ItemSlotPuzzle1>());
+        SetupSubmitButton();
+        FetchSlots();
+    }
+
+    private void SetupSubmitButton()
+    {
+        Transform buttonTransform = puzzlePanel.transform.Find("Execute");
+
+        if (buttonTransform == null)
+        {
+            Debug.LogError("[ArrangeInOrderManager] Execute button not found.");
+            return;
+        }
+
+        Button submitButton = buttonTransform.GetComponent<Button>();
+
+        if (submitButton == null)
+        {
+            Debug.LogError("[ArrangeInOrderManager] Button component missing on execute object.");
+            return;
+        }
+
+        submitButton.onClick.RemoveAllListeners();
+        submitButton.onClick.AddListener(SubmitPuzzle);
+    }
+
+    private void FetchSlots()
+    {
+        slots.Clear();
+
+        ItemSlotPuzzle1[] foundSlots =
+            puzzlePanel.GetComponentsInChildren<ItemSlotPuzzle1>(true);
+
+        slots.AddRange(foundSlots);
+
+        if (slots.Count == 0)
+        {
+            Debug.LogWarning("[ArrangeInOrderManager] No ItemSlotPuzzle1 components found.");
+        }
     }
 
     public void SubmitPuzzle()
     {
-        bool result = CheckWinCondition();
-        EndPuzzle(result);
+        if (!isRunning)
+            return;
+
+        bool success = CheckWinCondition();
+
+        EndPuzzle(success);
     }
 
     private bool CheckWinCondition()
@@ -65,7 +132,9 @@ public class ArrangeInOrderManager : MonoBehaviour
         foreach (ItemSlotPuzzle1 slot in slots)
         {
             if (!slot.IsCorrect())
+            {
                 return false;
+            }
         }
 
         return true;
@@ -73,25 +142,36 @@ public class ArrangeInOrderManager : MonoBehaviour
 
     private void EndPuzzle(bool success)
     {
+        isRunning = false;
 
         if (puzzlePanel != null)
+        {
             puzzlePanel.SetActive(false);
+        }
 
         if (!success)
         {
-            // string sceneName = SceneManager.GetActiveScene().name;
+            Debug.Log("[ArrangeInOrderManager] Player failed puzzle.");
+            string currentPuzzleSceneName = gameObject.scene.name;
+            Debug.Log($"[QuizManager] Player failed puzzle. Requesting safe reload for: {currentPuzzleSceneName}");
 
-            // SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+            SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+            if (transition != null)
+            {
+                transition.RestartPuzzleScene(currentPuzzleSceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(currentPuzzleSceneName);
+            }
 
-            // if (transition != null)
-            //     transition.RestartPuzzleScene(sceneName);
-            // else
-            //     SceneManager.LoadScene(sceneName);
-
-            Debug.Log("[ArrangeInOrderManager] Player failed puzzle. Requesting safe reload for current scene.");
-            
-            isRunning = false;
             return;
+
         }
+
+        player.SetMovementState(true);
+
+        Debug.Log("[ArrangeInOrderManager] Puzzle completed successfully.");
+
     }
 }
