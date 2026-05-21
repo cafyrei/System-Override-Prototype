@@ -142,6 +142,8 @@ public class ArrangeInOrderManager : MonoBehaviour
 
     private void EndPuzzle(bool success)
     {
+        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+
         isRunning = false;
 
         if (puzzlePanel != null)
@@ -155,7 +157,6 @@ public class ArrangeInOrderManager : MonoBehaviour
             string currentPuzzleSceneName = gameObject.scene.name;
             Debug.Log($"[QuizManager] Player failed puzzle. Requesting safe reload for: {currentPuzzleSceneName}");
 
-            SceneTransition transition = FindAnyObjectByType<SceneTransition>();
             if (transition != null)
             {
                 transition.RestartPuzzleScene(currentPuzzleSceneName);
@@ -166,7 +167,12 @@ public class ArrangeInOrderManager : MonoBehaviour
             }
 
             return;
+        }
 
+        if (transition != null)
+        {
+            string currentSceneName = gameObject.scene.name;
+            transition.UnloadScene(currentSceneName);
         }
 
         player.SetMovementState(true);
