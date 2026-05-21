@@ -29,7 +29,7 @@ public class PlayerHealth : MonoBehaviour
             TakeDamage(2f);
             hit = false;
         }
-        // |||||||||||||||||||||||| 
+        // ||||||||||||||||||||||||
         displayedHealth = Mathf.Lerp(displayedHealth, currentHealth, Time.deltaTime * lerpSpeed);
         healthBar.fillAmount = displayedHealth / maxHealth;
         healthText.text = Mathf.CeilToInt(currentHealth).ToString();

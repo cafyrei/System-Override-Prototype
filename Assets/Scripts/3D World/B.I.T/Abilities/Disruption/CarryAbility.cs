@@ -25,6 +25,12 @@ public class CarryAbility : ActiveAbility
 
     private List<Rigidbody> liftedEnemies = new List<Rigidbody>();
 
+    void Awake()
+    {
+        cooldown = 5f;
+    }
+
+    
     public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
     {
         player = movement.transform;
@@ -33,6 +39,7 @@ public class CarryAbility : ActiveAbility
 
         if (input.ExtraAbility3Held)
         {
+            Debug.Log("Carry Ability Casted");
             HandleLift(movement);
         }
 

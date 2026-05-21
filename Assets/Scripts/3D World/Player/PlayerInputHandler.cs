@@ -140,7 +140,7 @@ public class PlayerInputHandler : MonoBehaviour
             aimStartTime = Time.time;
             AimHeld = true;
 
-            Debug.Log("Aim STARTED");
+            // Debug.Log("Aim STARTED");
         };
 
         aimAction.canceled += _ =>
@@ -152,12 +152,12 @@ public class PlayerInputHandler : MonoBehaviour
             if (heldTime < tapThreshold)
             {
                 AimTap = true;
-                Debug.Log("Aim TAP");
+                // Debug.Log("Aim TAP");
             }
             else
             {
                 AimReleased = true;
-                Debug.Log("Aim HOLD released");
+                // Debug.Log("Aim HOLD released");
             }
         };
 
@@ -169,7 +169,7 @@ public class PlayerInputHandler : MonoBehaviour
             ability1StartTime = Time.time;
             Ability1Held = true;
 
-            Debug.Log("Ability1 STARTED (hold began)");
+            // Debug.Log("Ability1 STARTED (hold began)");
         };
 
         ability1Action.canceled += _ =>
@@ -181,12 +181,12 @@ public class PlayerInputHandler : MonoBehaviour
             if (heldTime < tapThreshold)
             {
                 Ability1Tap = true;
-                Debug.Log("Ability1 TAP triggered (" + heldTime + "s)");
+                // Debug.Log("Ability1 TAP triggered (" + heldTime + "s)");
             }
             else
             {
                 Ability1HoldReleased = true;
-                Debug.Log("Ability1 HOLD released (" + heldTime + "s)");
+                // Debug.Log("Ability1 HOLD released (" + heldTime + "s)");
             }
         };
 
@@ -209,12 +209,12 @@ public class PlayerInputHandler : MonoBehaviour
             if (heldTime < tapThreshold)
             {
                 Ability2Tap = true;
-                Debug.Log("Ability2 TAP triggered (" + heldTime + "s)");
+                // Debug.Log("Ability2 TAP triggered (" + heldTime + "s)");
             }
             else
             {
                 Ability2HoldReleased = true;
-                Debug.Log("Ability2 HOLD released (" + heldTime + "s)");
+                // Debug.Log("Ability2 HOLD released (" + heldTime + "s)");
             }
         };
 
@@ -226,7 +226,7 @@ public class PlayerInputHandler : MonoBehaviour
             extraAbilityStartTime = Time.time;
             ExtraAbility3Held = true;
 
-            Debug.Log("Extra Ability STARTED (hold began)");
+            // Debug.Log("Extra Ability STARTED (hold began)");
         };
 
         extraAbilityAction.canceled += _ =>
@@ -238,12 +238,12 @@ public class PlayerInputHandler : MonoBehaviour
             if (heldTime < tapThreshold)
             {
                 ExtraAbility3Tap = true;
-                Debug.Log("Extra Ability TAP triggered (" + heldTime + "s)");
+                // Debug.Log("Extra Ability TAP triggered (" + heldTime + "s)");
             }
             else
             {
                 ExtraAbilityHoldReleased = true;
-                Debug.Log("Extra Ability HOLD released (" + heldTime + "s)");
+                // Debug.Log("Extra Ability HOLD released (" + heldTime + "s)");
             }
         };
 
@@ -265,12 +265,12 @@ public class PlayerInputHandler : MonoBehaviour
             if (heldTime < tapThreshold)
             {
                 MenuTap = true;
-                Debug.Log("Menu TAP");
+                // Debug.Log("Menu TAP");
             }
             else
             {
                 MenuReleased = true;
-                Debug.Log("Menu HOLD released");
+                // Debug.Log("Menu HOLD released");
             }
         };
 
