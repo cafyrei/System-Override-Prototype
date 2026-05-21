@@ -5,6 +5,16 @@ public class DragDropPuzzleArrange : MonoBehaviour, IBeginDragHandler, IDragHand
 {
     [SerializeField] private Canvas canvas;
 
+    [Header("Cursor Settings")]
+    [Tooltip("The texture used when holding/dragging this item (e.g., a gripping hand)")]
+    [SerializeField] private Texture2D draggingCursor;
+    
+    [Tooltip("The normal cursor texture to revert back to. (Leave empty for system default)")]
+    [SerializeField] private Texture2D defaultCursor;
+
+    [Tooltip("The clickable point inside your texture. Top-left is (0,0). For center click points on a 32x32 image, use (16,16).")]
+    [SerializeField] private Vector2 cursorHotspot = Vector2.zero;
+
     public Transform OriginalParent { get; private set; }
 
     private RectTransform rectTransform;
@@ -41,6 +51,12 @@ public class DragDropPuzzleArrange : MonoBehaviour, IBeginDragHandler, IDragHand
 
         transform.SetParent(canvas.transform, true);
 
+        // --- NEW: Change cursor to clicking/dragging texture ---
+        if (draggingCursor != null)
+        {
+            Cursor.SetCursor(draggingCursor, cursorHotspot, CursorMode.Auto);
+        }
+
         canvasGroup.alpha = 0.5f;
         canvasGroup.blocksRaycasts = false;
     }
@@ -54,6 +70,8 @@ public class DragDropPuzzleArrange : MonoBehaviour, IBeginDragHandler, IDragHand
     {
         canvasGroup.alpha = 1f;
         canvasGroup.blocksRaycasts = true;
+
+        Cursor.SetCursor(defaultCursor, cursorHotspot, CursorMode.Auto);
 
         if (transform.parent == canvas.transform)
         {
@@ -74,5 +92,13 @@ public class DragDropPuzzleArrange : MonoBehaviour, IBeginDragHandler, IDragHand
         rectTransform.anchoredPosition = Vector2.zero;
 
         rectTransform.localScale = originalScale;
+    }
+
+    private void OnDisable()
+    {
+        // --- NEW: Safety Reset ---
+        // If the puzzle gets closed or this item is hidden mid-drag, 
+        // make sure the cursor texture resets so it's not stuck on screen.
+        Cursor.SetCursor(defaultCursor, cursorHotspot, CursorMode.Auto);
     }
 }

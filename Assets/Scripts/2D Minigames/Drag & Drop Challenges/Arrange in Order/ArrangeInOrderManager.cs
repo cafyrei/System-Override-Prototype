@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;  
 
 public class ArrangeInOrderManager : MonoBehaviour
 {
@@ -21,16 +22,20 @@ public class ArrangeInOrderManager : MonoBehaviour
 
     private void Awake()
     {
-
-        timerText = puzzlePanel.transform.Find("Timer").GetComponent<TextMeshProUGUI>();
-        if (timerText == null)
-        {
-            Debug.LogError("[ArrangeInOrderManager] TimerText reference is missing.");
-        }
-
         if (puzzlePanel == null)
         {
-            Debug.LogError("[ArrangeInOrderManager] PuzzlePanel reference is missing.");
+            Debug.LogError("[ArrangeInOrderManager] PuzzlePanel reference is missing in the Inspector!");
+            return; 
+        }
+
+        Transform timerTransform = puzzlePanel.transform.Find("Timer");
+        if (timerTransform != null)
+        {
+            timerText = timerTransform.GetComponent<TextMeshProUGUI>();
+        }
+        else
+        {
+            Debug.LogError("[ArrangeInOrderManager] 'Timer' child object not found under puzzlePanel.");
         }
     }
 
@@ -57,7 +62,7 @@ public class ArrangeInOrderManager : MonoBehaviour
 
         if (currentTime <= 0)
         {
-            EndPuzzle(false);
+            StartCoroutine(EndPuzzleRoutine(false));
         }
     }
 
@@ -106,9 +111,7 @@ public class ArrangeInOrderManager : MonoBehaviour
     {
         slots.Clear();
 
-        ItemSlotPuzzle1[] foundSlots =
-            puzzlePanel.GetComponentsInChildren<ItemSlotPuzzle1>(true);
-
+        ItemSlotPuzzle1[] foundSlots = puzzlePanel.GetComponentsInChildren<ItemSlotPuzzle1>(true);
         slots.AddRange(foundSlots);
 
         if (slots.Count == 0)
@@ -123,61 +126,66 @@ public class ArrangeInOrderManager : MonoBehaviour
             return;
 
         bool success = CheckWinCondition();
-
-        EndPuzzle(success);
+        StartCoroutine(EndPuzzleRoutine(success));
     }
 
     private bool CheckWinCondition()
     {
+        bool allCorrect = true;
+
         foreach (ItemSlotPuzzle1 slot in slots)
         {
+            slot.EvaluateSlot();
+
             if (!slot.IsCorrect())
             {
-                return false;
+                allCorrect = false;
             }
         }
 
-        return true;
+        return allCorrect;
     }
 
-    private void EndPuzzle(bool success)
+    private IEnumerator EndPuzzleRoutine(bool success)
     {
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
-
         isRunning = false;
-
-        if (puzzlePanel != null)
-        {
-            puzzlePanel.SetActive(false);
-        }
 
         if (!success)
         {
             Debug.Log("[ArrangeInOrderManager] Player failed puzzle.");
-            string currentPuzzleSceneName = gameObject.scene.name;
-            Debug.Log($"[QuizManager] Player failed puzzle. Requesting safe reload for: {currentPuzzleSceneName}");
+            string sceneName = gameObject.scene.name;
+
+            yield return new WaitForSecondsRealtime(1.2f); // Dito adjust time para sa preshow
+
+            if (puzzlePanel != null) puzzlePanel.SetActive(false);
 
             if (transition != null)
             {
-                transition.RestartPuzzleScene(currentPuzzleSceneName);
+                transition.RestartPuzzleScene(sceneName);
             }
             else
             {
-                SceneManager.LoadScene(currentPuzzleSceneName);
+                SceneManager.LoadScene(sceneName);
             }
 
-            return;
+            yield break;
         }
+
+        Debug.Log("[ArrangeInOrderManager] Puzzle completed successfully.");
+        yield return new WaitForSecondsRealtime(0.8f);
+
+        if (puzzlePanel != null) puzzlePanel.SetActive(false);
 
         if (transition != null)
         {
-            string currentSceneName = gameObject.scene.name;
-            transition.UnloadScene(currentSceneName);
+            string sceneName = gameObject.scene.name;
+            transition.UnloadScene(sceneName);
         }
 
-        player.SetMovementState(true);
-
-        Debug.Log("[ArrangeInOrderManager] Puzzle completed successfully.");
-
+        if (player != null)
+        {
+            player.SetMovementState(true);
+        }
     }
 }

@@ -4,78 +4,121 @@ using UnityEngine.EventSystems;
 
 public class ItemSlotPuzzle1 : MonoBehaviour, IDropHandler
 {
+    [Header("UI")]
     [SerializeField] private RawImage placeholderImage;
+    [SerializeField] private Image answerEvaluationImage;
+
+    [Header("Answer")]
     [SerializeField] private string correctAnswer;
 
-    public bool IsOccupied => transform.childCount > 0;
+    [Header("Evaluation Colors")]
+    [SerializeField] private Color correctColor = Color.green;
+    [SerializeField] private Color wrongColor = Color.red;
+    [SerializeField] private Color defaultColor = Color.white;
+
+    public bool IsOccupied =>
+        GetComponentInChildren<DragDropPuzzleArrange>() != null;
 
     private void Awake()
     {
         if (placeholderImage == null)
+        {
             placeholderImage = GetComponent<RawImage>();
+        }
+
+        if (answerEvaluationImage == null)
+        {
+            Image[] images = GetComponentsInChildren<Image>(true);
+
+            foreach (Image img in images)
+            {
+                if (img.gameObject != gameObject)
+                {
+                    answerEvaluationImage = img;
+                    break;
+                }
+            }
+        }
+
+        ResetEvaluation();
     }
 
     public void OnDrop(PointerEventData eventData)
     {
-        if (eventData.pointerDrag == null) return;
+        if (eventData.pointerDrag == null)
+            return;
 
         DragDropPuzzleArrange draggedItem =
             eventData.pointerDrag.GetComponent<DragDropPuzzleArrange>();
 
-        if (draggedItem == null) return;
+        if (draggedItem == null)
+            return;
 
         Transform incoming = draggedItem.transform;
 
-        // Prevent dropping into same slot
         if (draggedItem.OriginalParent == transform)
         {
             draggedItem.SetInSlot(transform);
             return;
         }
 
-        // If slot has item → swap
-        if (transform.childCount > 0)
+        DragDropPuzzleArrange existingItem =
+            GetComponentInChildren<DragDropPuzzleArrange>();
+
+        if (existingItem != null &&
+            existingItem.transform != incoming)
         {
-            Transform existingItem = transform.GetChild(0);
-
-            DragDropPuzzleArrange existingDrag =
-                existingItem.GetComponent<DragDropPuzzleArrange>();
-
-            if (existingDrag != null)
-            {
-                existingDrag.SetInSlot(draggedItem.OriginalParent);
-            }
-            else
-            {
-                existingItem.SetParent(draggedItem.OriginalParent, false);
-
-                RectTransform rt = existingItem.GetComponent<RectTransform>();
-                if (rt != null)
-                {
-                    rt.anchoredPosition = Vector2.zero;
-                }
-            }
+            existingItem.SetInSlot(draggedItem.OriginalParent);
         }
 
-        // Place dragged item
         draggedItem.SetInSlot(transform);
 
         if (placeholderImage != null)
+        {
             placeholderImage.enabled = false;
+        }
+
+        ResetEvaluation();
     }
 
     public void ResetSlot()
     {
         if (placeholderImage != null)
+        {
             placeholderImage.enabled = true;
+        }
+
+        ResetEvaluation();
     }
 
     public bool IsCorrect()
     {
-        if (transform.childCount == 0) return false;
+        DragDropPuzzleArrange dragItem =
+            GetComponentInChildren<DragDropPuzzleArrange>();
 
-        ItemData data = transform.GetChild(0).GetComponent<ItemData>();
+        if (dragItem == null)
+            return false;
 
-        return data != null && data.value == correctAnswer;
+        ItemData data = dragItem.GetComponent<ItemData>();
+
+        return data != null &&
+               data.value == correctAnswer;
+    }
+
+    public void EvaluateSlot()
+    {
+        if (answerEvaluationImage == null)
+            return;
+
+        answerEvaluationImage.color =
+            IsCorrect() ? correctColor : wrongColor;
+    }
+
+    public void ResetEvaluation()
+    {
+        if (answerEvaluationImage == null)
+            return;
+
+        answerEvaluationImage.color = defaultColor;
     }
 }
