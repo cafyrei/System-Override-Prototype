@@ -4,6 +4,9 @@ public class Dialogue : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI textComponent;
     [SerializeField] string[] lines;
+
+    [SerializeField] GameObject PlayerUI;
+    [SerializeField] GameObject ObjectiveUI;
     PlayerInputHandler input;
     PlayerMovement playerMovement;
     int index;
@@ -14,6 +17,8 @@ public class Dialogue : MonoBehaviour
         playerMovement = FindAnyObjectByType<PlayerMovement>();
 
         playerMovement.SetMovementState(false);
+        PlayerUI.SetActive(false);
+        ObjectiveUI.SetActive(false);
     }
 
     // Update is called once per frame
@@ -42,6 +47,9 @@ public class Dialogue : MonoBehaviour
         {
             gameObject.SetActive(false);
             playerMovement.SetMovementState(true);
+            PlayerUI.SetActive(true);
+            ObjectiveUI.SetActive(true);
+
         }
     }
 }
