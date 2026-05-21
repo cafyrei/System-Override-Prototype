@@ -3294,7 +3294,7 @@ GameObject:
   - component: {fileID: 8457967890224631418}
   - component: {fileID: 261810232832459060}
   m_Layer: 13
-  m_Name: Rig 1
+  m_Name: AimConstraint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3675,6 +3675,7 @@ GameObject:
   - component: {fileID: 1469478382097189617}
   - component: {fileID: 2968911718619550905}
   - component: {fileID: 4226625203227825151}
+  - component: {fileID: 7745849003871053761}
   m_Layer: 13
   m_Name: Abrion PREFAB
   m_TagString: Player
@@ -3708,6 +3709,7 @@ Transform:
   - {fileID: 6100265964573159100}
   - {fileID: 3737858872106099362}
   - {fileID: 7437069639316549230}
+  - {fileID: 1657278286891010787}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &4067662552474881996
@@ -3887,7 +3889,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dfb2bf5dc074b443a52861b62b615fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
-  interactorSource: {fileID: 0}
+  interactorSource: {fileID: 1657278286891010787}
   interactionRange: 2
 --- !u!114 &7968684257224442527
 MonoBehaviour:
@@ -3904,7 +3906,7 @@ MonoBehaviour:
   cameraSwitcher: {fileID: 8081156753865692125}
   cameraTransform: {fileID: 1793669482943915473}
   yawTarget: {fileID: 3371093550053665743}
-  inputAxisController: {fileID: 0}
+  inputAxisController: {fileID: 7233307390768341182}
   walkSpeed: 2.1
   sprintMultiplier: 2
   acceleration: 10
@@ -3991,6 +3993,43 @@ MonoBehaviour:
   - {fileID: 3187381606140504409}
   - {fileID: 7687143358223110282}
 --- !u!114 &4226625203227825151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7005607491570569368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49c588436a58de24791a583021ea4f55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModuleWheelSelector
+  inputHandler: {fileID: 2829621530303817905}
+  bitManager: {fileID: 6682477459591285232}
+  wheelPanel: {fileID: 0}
+  selector: {fileID: 0}
+  sliceImages:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  previewText: {fileID: 0}
+  previewImage: {fileID: 0}
+  moduleTypes: 010000000000000002000000
+  moduleNames:
+  - Defense
+  - Disruption
+  - Support
+  moduleIcons:
+  - {fileID: 21300000, guid: 064e0c575909f67479119c5ce0188897, type: 3}
+  - {fileID: 21300000, guid: 3e81cdd034544694998d66728e40bef4, type: 3}
+  - {fileID: 21300000, guid: 14a5c7a61d06398428c70b6f66403ac1, type: 3}
+  selectorDistance: 200
+  selectorSmoothTime: 0.05
+  animationSpeed: 12
+  slowTimeScale: 0.2
+  mouseSpeed: 8
+  deadzone: 0.01
+--- !u!114 &7745849003871053761
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4406,7 +4445,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3371093550053665743}
   m_Layer: 13
-  m_Name: yawTarget
+  m_Name: YawTarget
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4608,6 +4647,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinimapScript
   player: {fileID: 7005607491570569368}
+--- !u!1 &8394846465966026696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1657278286891010787}
+  m_Layer: 13
+  m_Name: InteractorPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1657278286891010787
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8394846465966026696}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.51, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4775462704003060586}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8525095143989372203
 GameObject:
   m_ObjectHideFlags: 0
