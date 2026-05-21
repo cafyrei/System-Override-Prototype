@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class DashAbility : ActiveAbility
 {
-    public float dashForce = 10f;
+    public float dashForce = 50f;
     private PlayerMovement playerMovement;
 
     void Awake()

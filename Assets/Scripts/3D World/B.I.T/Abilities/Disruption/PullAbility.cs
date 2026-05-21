@@ -23,6 +23,7 @@ public override void TryExecute(PlayerInputHandler input, PlayerMovement movemen
     {
         Debug.Log("Pull Ability Casted");
         StartCoroutine(PullWithDelay(movement));
+        Execute();
     }
 }
 

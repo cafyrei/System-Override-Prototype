@@ -26,7 +26,10 @@ public class KnockbackAoEAbility : ActiveAbility
     {
         
         if (input.Ability2Tap)
+        {
             Debug.Log("Knockup Ability Casted");
+            Execute();
+        }
 
         if (!input.Ability2Tap) return;
 

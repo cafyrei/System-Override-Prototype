@@ -107,6 +107,7 @@ public class ShieldPassive : PassiveAbility
 
         Debug.Log("Shield Ended");
 
+        Execute();
         // Cooldown
         yield return new WaitForSeconds(cooldown);
 

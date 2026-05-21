@@ -13,8 +13,6 @@ public class SkillSelectorUI : MonoBehaviour
         DisruptionUI.SetActive(type == ModuleType.Disruption);
         SupportUI.SetActive(type == ModuleType.Support);
         DefenseUI.SetActive(type == ModuleType.Defense);
-
-        Debug.Log($"Type: {type} and Module: {ModuleType.Disruption}");
         // return;
     }
 }
