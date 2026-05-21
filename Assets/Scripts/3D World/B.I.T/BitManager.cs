@@ -6,6 +6,7 @@ public class BitManager : MonoBehaviour
     public List<Module> modules;
     public Module currentModule;
     [SerializeField] private ModuleType debugModule;
+    // [SerializeField] SkillSelectorUI skillSelectorUI;
 
     void Start()
     {
@@ -53,6 +54,10 @@ public class BitManager : MonoBehaviour
             foreach (var passive in currentModule.passiveAbilities)
                 passive.Activate();
         }
+
+        // Sets the UI for selected type
+    
         Debug.Log("Switched to: " + type);
+        // skillSelectorUI.SetModule(type);
     }
 }
