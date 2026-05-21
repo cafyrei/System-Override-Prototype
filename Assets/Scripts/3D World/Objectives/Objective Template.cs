@@ -12,6 +12,8 @@ public class ObjectiveTemplate : MonoBehaviour
     [SerializeField] TextMeshProUGUI objectiveNameText;
     [SerializeField] TextMeshProUGUI objectivesText;
 
+    [SerializeField] bool isDone;
+
     private void Start() {
         objectiveNameText.text = objectiveName;
 
