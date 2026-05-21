@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
+using UnityEngine.UI;
 
 public class FuturisticPistol : MonoBehaviour
 {
@@ -15,12 +16,15 @@ public class FuturisticPistol : MonoBehaviour
     private float nextFireTime;
 
     [SerializeField] Rig aimRig;
+    [SerializeField] Image image;
 
     void Start()
     {
         inputHandler = GetComponentInParent<PlayerInputHandler>();
         combat = GetComponentInParent<PlayerCombat>();
         animator = GetComponentInParent<Animator>();
+
+        image.fillAmount = 0f;
     }
 
     void Update()
@@ -39,6 +43,10 @@ public class FuturisticPistol : MonoBehaviour
 
             nextFireTime = Time.time + finalFireRate;
         }
+
+        float remaining = nextFireTime - Time.time;
+        image.fillAmount = Mathf.Clamp(remaining, 0f, 1f);
+
     }
 
     void Shoot()

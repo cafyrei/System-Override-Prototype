@@ -1,8 +1,7 @@
-using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using UnityEditor.Search;
+// using UnityEditor.Search;
 using System;
 
 public class ItemSlot : MonoBehaviour, IDropHandler

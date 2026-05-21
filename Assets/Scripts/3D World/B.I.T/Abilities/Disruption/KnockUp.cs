@@ -25,16 +25,17 @@ public class KnockbackAoEAbility : ActiveAbility
     public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
     {
         
-        if (input.Ability2Tap)
+        if (input.Ability2Tap  && CanUse())
         {
             Debug.Log("Knockup Ability Casted");
+            player = movement.transform;
+            ExecuteShockwave();
             Execute();
         }
 
         if (!input.Ability2Tap) return;
 
-        player = movement.transform;
-        ExecuteShockwave();
+
     }
 
     private void ExecuteShockwave()
