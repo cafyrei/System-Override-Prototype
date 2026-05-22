@@ -6,7 +6,7 @@ public class EnterBuilding : MonoBehaviour
     private bool isLoading = false;
     [Header("Settings")]
     [SerializeField] private string puzzleSceneName = "Tutorial-Pattern_Recognition_MiniGame";
-    [SerializeField] private string buildingID = "Building1";
+    [SerializeField] private string buildingID;
 
     private static string activeBuildingID;
     PlayerMovement playerMovement;

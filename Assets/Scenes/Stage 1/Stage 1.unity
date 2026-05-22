@@ -16478,6 +16478,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1385455888449633352, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
+--- !u!114 &391849751 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3641525696820031728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+  m_PrefabInstance: {fileID: 1610537163}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &392522116 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8399429401337514864, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -17307,6 +17318,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7847009121447281978, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
+--- !u!114 &442804806 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4129521763908845653, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+  m_PrefabInstance: {fileID: 1610537163}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb33c04f8115e8149a34b214016d730f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShieldPassive
 --- !u!1 &444743849 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2366987215549659931, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -29922,7 +29944,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnterBuilding
   puzzleSceneName: Tutorial-Pattern_Recognition_MiniGame
-  buildingID: Building1
+  buildingID: Building2
 --- !u!23 &1506352520
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31563,6 +31585,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 532641194361651837, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: image
+      value: 
+      objectReference: {fileID: 391849751}
+    - target: {fileID: 532641194361651837, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: skill
+      value: 
+      objectReference: {fileID: 442804806}
     - target: {fileID: 585536360950688348, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6
@@ -37510,7 +37540,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveTemplate
   isActive: 0
-  objectiveName: SYSTEM INITIALIZATION
+  objectiveName: system protocol
   objectives:
   - Complete the Tutorial.
   objectiveNameText: {fileID: 6192576267675536063}

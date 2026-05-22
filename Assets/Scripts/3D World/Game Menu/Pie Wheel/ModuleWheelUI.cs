@@ -104,6 +104,7 @@ public class ModuleWheelSelector : MonoBehaviour
 
     private void UpdateSelection()
     {
+        Debug.Log("Wheel has been opened");
         Vector2 lookInput = inputHandler.Look;
 
         // MOUSE MOVEMENT -> VIRTUAL STICK
@@ -135,20 +136,17 @@ public class ModuleWheelSelector : MonoBehaviour
             direction.x
         ) * Mathf.Rad2Deg;
 
-        if (angle < 0)
-            angle += 360f;
+        angle = (angle + 360f) % 360f;
+
+        float adjustedAngle = (angle + 90f) % 360f;
 
         // SLICE SIZE
-        float sliceSize = 120f / moduleTypes.Length;
-
-        float adjustedAngle = angle + 90f;
-
-        if (adjustedAngle >= 360f)
-            adjustedAngle -= 360f;
+        float sliceSize = 360f / moduleTypes.Length;
 
         currentIndex = Mathf.FloorToInt(adjustedAngle / sliceSize);
 
         currentIndex %= moduleTypes.Length;
+        Debug.Log(currentIndex);
 
         // UPDATE PREVIEW
         UpdatePreview(currentIndex);
@@ -261,7 +259,5 @@ public class ModuleWheelSelector : MonoBehaviour
         ModuleType selectedModule = moduleTypes[currentIndex];
 
         bitManager.SwitchModule(selectedModule);
-
-        // Debug.Log("Selected Module: " + selectedModule);
     }
 }

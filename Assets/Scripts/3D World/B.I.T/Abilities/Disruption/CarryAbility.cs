@@ -40,6 +40,7 @@ public class CarryAbility : ActiveAbility
         if (input.ExtraAbility3Held)
         {
             Debug.Log("Carry Ability Casted");
+            Execute();
             HandleLift(movement);
         }
 
