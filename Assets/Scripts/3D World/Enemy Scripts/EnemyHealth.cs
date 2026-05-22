@@ -1,38 +1,34 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class EnemyHealth : MonoBehaviour
 {
     [Header("Enemy Health")]
-    public float maxHealth;
+    public float maxHealth = 100f;
     public float currentHealth;
 
     [Header("Enemy Status")]
     public bool isHazed;
     public bool isDead;
 
-    [Header("Animation Checks")]
-    public bool hasSetHazedAnim;
-    public bool hasSetDeathAnim;
+    private Animator animator;
+    private Coroutine hazedCoroutine;
 
-    Animator animator;
     void Start()
     {
         currentHealth = maxHealth;
         animator = GetComponent<Animator>();
-        isHazed = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (isHazed) return;
-        DeathChecker();
+        if (!isDead && !isHazed)
+        {
+            StatusChecker();
+        }
     }
 
-    // When player bullet hits the enemy
-    void OnCollisionEnter(Collision collision)
+    void OnTriggerEnter(Collider collision)
     {
         if (collision.gameObject.CompareTag("Bullet"))
         {
@@ -40,38 +36,49 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    // Checker if enemy is still alive
-    void DeathChecker()
+    void StatusChecker()
     {
-
-        if (currentHealth <= 0)
+        if (currentHealth <= 0 && !isHazed && !isDead)
         {
-            if (!isHazed)
-            {
-                isHazed = true;
-                StartCoroutine(DebugWindow());
-            }
-
+            EnterHazedState();
         }
     }
 
-    // The window for debug override before dying
-    IEnumerator DebugWindow()
+    void EnterHazedState()
     {
-        if (!hasSetHazedAnim)
-        {
-            animator.SetBool("Hazed", true);
-            hasSetHazedAnim = true;
-        }
-        
-        yield return new WaitForSeconds(5);
+        isHazed = true;
+        animator.SetBool("Hazed", true);
+        hazedCoroutine = StartCoroutine(HazedWindowRoutine());
+    }
 
-        if (!hasSetDeathAnim)
-        {
-            animator.SetBool("Hazed", false);
-            animator.SetBool("Death", true);
-            isDead = true;
-            hasSetDeathAnim = true;
-        }
+    IEnumerator HazedWindowRoutine()
+    {
+        yield return new WaitForSeconds(5f);
+
+        Die();
+    }
+
+    public void CancelHazeForOverride()
+    {
+        if (hazedCoroutine != null) StopCoroutine(hazedCoroutine);
+        isHazed = false;
+
+        currentHealth = maxHealth;
+
+        animator.SetBool("Hazed", false);
+        animator.SetBool("Death", false);
+
+        animator.Play("Run");
+    }
+
+    public void Die()
+    {
+        isDead = true;
+        isHazed = false;
+        animator.SetBool("Hazed", false);
+        animator.SetBool("Death", true);
+
+        UnityEngine.AI.NavMeshAgent agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
+        if (agent != null) agent.enabled = false;
     }
 }

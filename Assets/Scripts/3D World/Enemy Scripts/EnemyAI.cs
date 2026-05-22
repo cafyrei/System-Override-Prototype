@@ -4,22 +4,24 @@ using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
+    #region Declarations 
+
     [Header("References")]
     [SerializeField] NavMeshAgent navAgent;
     [SerializeField] Transform playerTransform;
-    [SerializeField] Transform attackPoint;
     [SerializeField] Animator animator;
     [SerializeField] EnemyHealth enemyHealth;
 
     [Header("Layers")]
     [SerializeField] LayerMask terrainLayer;
     [SerializeField] LayerMask playerLayerMask;
+    [SerializeField] LayerMask enemyLayerMask;
 
     [Header("Patrol Settings")]
-    public float patrolRadius;
+    public float patrolRadius = 10f;
     public Vector3 currentPatrolPoint;
     public bool hasPatrolPoint;
-    
+
     [Header("Combat Settings")]
     public float attackCooldown = 1f;
     public bool isOnAttackCooldown;
@@ -32,40 +34,163 @@ public class EnemyAI : MonoBehaviour
     public bool isPlayerVisible;
     public bool isPlayerInRange;
 
+    [Header("Override Settings")]
+    public bool isOverridden;
+    public GameObject overridePanelUI;
+    [SerializeField] PlayerInputHandler playerInput; // Remove Later
+
+    [Header("Companion Target System")]
+    [SerializeField] private Transform companionTargetEnemy;
+    [SerializeField] private float companionScanRadius = 15f;
+
+    #endregion
+
     void Awake()
     {
         if (playerTransform == null)
         {
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null)
-            {
-                playerTransform = playerObj.transform;
-            }
+            if (playerObj != null) playerTransform = playerObj.transform;
         }
 
-        if (navAgent == null)
-        {
-            navAgent = GetComponent<NavMeshAgent>();
-        }
-    }
-    void Start()
-    {
-        
+        if (navAgent == null) navAgent = GetComponent<NavMeshAgent>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        // If enemy is hazed, stops all movement
-        if (enemyHealth.isHazed)
+        if (enemyHealth.isDead) return;
+
+        if (enemyHealth.isHazed && playerInput != null && playerInput.Ability2Tap)
+        {
+            OverrideForDuration(55f);
+        }
+
+        if (overridePanelUI != null)
+        {
+            overridePanelUI.SetActive(enemyHealth.isHazed && !isOverridden);
+        }
+
+        if (enemyHealth.isHazed && !isOverridden)
         {
             navAgent.ResetPath();
             return;
         }
-        
 
-        DetectPlayer();
-        UpdateBehaviorState();
+        if (isOverridden)
+        {
+            PerformCompanionBehavior();
+        }
+        else
+        {
+            DetectPlayer();
+            UpdateBehaviorState();
+        }
+    }
+
+    public void OverrideForDuration(float duration)
+    {
+        StopAllCoroutines();
+        StartCoroutine(OverrideRoutine(duration));
+    }
+
+    IEnumerator OverrideRoutine(float duration)
+    {
+        isOverridden = true;
+
+        enemyHealth.CancelHazeForOverride();
+
+        isPlayerVisible = false;
+        isPlayerInRange = false;
+
+        animator.SetBool("Walk", false);
+        animator.SetBool("Run", false);
+
+        yield return new WaitForSeconds(duration);
+
+        isOverridden = false;
+        enemyHealth.Die();
+    }
+
+    void PerformCompanionBehavior()
+    {
+        if (playerTransform == null) return;
+
+        FindClosestEnemy();
+
+        if (companionTargetEnemy != null)
+        {
+
+            float distanceToTarget = Vector3.Distance(transform.position, companionTargetEnemy.position);
+
+            if (distanceToTarget > engagementRange)
+            {
+                animator.SetBool("Walk", false);
+                animator.SetBool("Run", true);
+                navAgent.SetDestination(companionTargetEnemy.position);
+            }
+            else
+            {
+                animator.SetBool("Walk", false);
+                animator.SetBool("Run", false);
+                navAgent.ResetPath();
+
+                transform.LookAt(new Vector3(companionTargetEnemy.position.x, transform.position.y, companionTargetEnemy.position.z));
+
+                if (!isOnAttackCooldown)
+                {
+                    animator.SetTrigger("Attack" + Random.Range(1, 3));
+                    StartCoroutine(AttackCooldownRoutine());
+                }
+            }
+        }
+        else
+        {
+            float followDistance = 2.5f;
+            Vector3 targetPosition = playerTransform.position - playerTransform.forward * followDistance;
+            float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
+
+            if (distanceToPlayer > followDistance + 1f)
+            {
+                animator.SetBool("Run", false);
+                animator.SetBool("Walk", true);
+                navAgent.SetDestination(targetPosition);
+            }
+            else
+            {
+                animator.SetBool("Walk", false);
+                animator.SetBool("Run", false);
+                navAgent.ResetPath();
+            }
+        }
+    }
+
+    void FindClosestEnemy()
+    {
+        Collider[] nearbyEnemies = Physics.OverlapSphere(transform.position, visionRange, enemyLayerMask);
+
+        // // DEBUG: Un-commentif not moving for sphere debug to see anything at all
+        // Debug.Log($"OverlapSphere found {nearbyEnemies.Length} colliders on the assigned layer.");
+
+        float closestDistance = Mathf.Infinity;
+        Transform bestTarget = null;
+
+        foreach (Collider col in nearbyEnemies)
+        {
+            if (col.gameObject == this.gameObject || col.transform.root == this.transform) continue;
+
+            EnemyHealth targetHealth = col.GetComponentInParent<EnemyHealth>();
+            if (targetHealth == null || targetHealth.isDead || targetHealth.isHazed) continue;
+
+            float distance = Vector3.Distance(transform.position, targetHealth.transform.position);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                bestTarget = targetHealth.transform; 
+            }
+        }
+
+        companionTargetEnemy = bestTarget;
     }
 
     void UpdateBehaviorState()
@@ -84,15 +209,6 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, engagementRange);
-
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, visionRange);
-    }
-
     void DetectPlayer()
     {
         isPlayerVisible = Physics.CheckSphere(transform.position, visionRange, playerLayerMask);
@@ -104,7 +220,7 @@ public class EnemyAI : MonoBehaviour
         float randomX = Random.Range(-patrolRadius, patrolRadius);
         float randomZ = Random.Range(-patrolRadius, patrolRadius);
 
-        Vector3 potentialPoint = new Vector3(transform.position.x  + randomX, transform.position.y, transform.position.z + randomZ);
+        Vector3 potentialPoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
 
         if (Physics.Raycast(potentialPoint, -transform.up, 2f, terrainLayer))
         {
@@ -117,6 +233,8 @@ public class EnemyAI : MonoBehaviour
     {
         if (!hasPatrolPoint)
         {
+            animator.SetBool("Run", false);
+            animator.SetBool("Walk", true);
             FindPatrolPoint();
         }
 
@@ -130,7 +248,6 @@ public class EnemyAI : MonoBehaviour
         {
             hasPatrolPoint = false;
             navAgent.ResetPath();
-            Debug.Log("this happens");
             animator.SetBool("Walk", false);
             animator.SetBool("Run", false);
         }
@@ -140,23 +257,26 @@ public class EnemyAI : MonoBehaviour
     {
         if (playerTransform != null)
         {
-            navAgent.SetDestination(playerTransform.position);
+            animator.SetBool("Walk", false);
             animator.SetBool("Run", true);
+            navAgent.SetDestination(playerTransform.position);
         }
     }
 
     void PerformAttack()
     {
-        navAgent.SetDestination(transform.position);
+        animator.SetBool("Walk", false);
+        animator.SetBool("Run", false);
+
+        navAgent.ResetPath();
         if (playerTransform != null)
         {
-            transform.LookAt(playerTransform);
+            transform.LookAt(new Vector3(playerTransform.position.x, transform.position.y, playerTransform.position.z));
         }
 
-        if(!isOnAttackCooldown)
+        if (!isOnAttackCooldown)
         {
-            // Attack
-            animator.SetTrigger("Attack" + Random.Range(1,2));
+            animator.SetTrigger("Attack" + Random.Range(1, 3));
             StartCoroutine(AttackCooldownRoutine());
         }
     }
@@ -166,5 +286,16 @@ public class EnemyAI : MonoBehaviour
         isOnAttackCooldown = true;
         yield return new WaitForSeconds(attackCooldown);
         isOnAttackCooldown = false;
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, engagementRange);
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, visionRange);
+
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(transform.position, companionScanRadius);
     }
 }

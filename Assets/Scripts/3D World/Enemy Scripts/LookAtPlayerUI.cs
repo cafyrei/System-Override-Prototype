@@ -3,18 +3,32 @@ using UnityEngine;
 public class LookAtPlayerUI : MonoBehaviour
 {
     
-    [SerializeField] Transform Cam;
+    [SerializeField] private Transform target;
+    [SerializeField] private Vector3 offset = new Vector3(0, 2f, 0);
 
-    void Start()
+    private Camera mainCamera;
+    private RectTransform rectTransform;
+
+    private void Awake()
     {
-        Cam = Camera.main.transform;
+        mainCamera = Camera.main;
+        rectTransform = GetComponent<RectTransform>();
     }
-
    
     void LateUpdate()
     {
-        if (Cam == null) return;
-        
-        transform.LookAt(transform.position + Cam.rotation * Vector3.forward, Cam.rotation * Vector3.up);
+        if (target == null || mainCamera == null) return;
+
+        Vector3 worldPosition = target.position + offset;   
+        Vector3 screenPosition = mainCamera.WorldToScreenPoint(worldPosition);  
+
+        bool visible = screenPosition.z > 0;
+
+        gameObject.SetActive(visible);
+
+        if (visible)
+        {
+            rectTransform.position = screenPosition;
+        }
     }
 }
