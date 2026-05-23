@@ -11,8 +11,16 @@ public class Bullet : MonoBehaviour
         GetComponent<Rigidbody>().linearVelocity = transform.forward * speed;
     }
 
-    void OnCollisionEnter(Collision collision)
+    void OnTriggerEnter(Collider collision)
     {
-        Destroy(gameObject);
+        if (collision.CompareTag("Enemy"))
+        {
+            EnemyHealth health = collision.GetComponent<EnemyHealth>();
+
+            if (health != null)
+            {
+                health.TakeDamage(20f);
+            }
+        }
     }
 }

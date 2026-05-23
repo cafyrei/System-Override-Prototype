@@ -13,11 +13,13 @@ public class EnemyHealth : MonoBehaviour
 
     private Animator animator;
     private Coroutine hazedCoroutine;
+    private EnemyAI enemyAI;
 
     void Start()
     {
         currentHealth = maxHealth;
         animator = GetComponent<Animator>();
+        enemyAI = GetComponent<EnemyAI>();
     }
 
     void Update()
@@ -28,11 +30,15 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter(Collider collision)
+    public void TakeDamage(float damage)
     {
-        if (collision.gameObject.CompareTag("Bullet"))
+        if (isDead) return;
+
+        currentHealth -= damage;
+
+        if (currentHealth <= 0)
         {
-            currentHealth -= 20f;
+            EnterHazedState();
         }
     }
 
@@ -77,8 +83,17 @@ public class EnemyHealth : MonoBehaviour
         isHazed = false;
         animator.SetBool("Hazed", false);
         animator.SetBool("Death", true);
+        enemyAI.HidePanel();
 
         UnityEngine.AI.NavMeshAgent agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         if (agent != null) agent.enabled = false;
+
+        StartCoroutine(DeathRoutine());
+    }
+
+    IEnumerator DeathRoutine()
+    {
+        yield return new WaitForSeconds(3f);
+        Destroy(gameObject);
     }
 }

@@ -4,7 +4,7 @@ using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
-    #region Declarations 
+    #region Variable Declarations 
 
     [Header("References")]
     [SerializeField] NavMeshAgent navAgent;
@@ -26,6 +26,8 @@ public class EnemyAI : MonoBehaviour
     public float attackCooldown = 1f;
     public bool isOnAttackCooldown;
     public float damage;
+    public float attackRange = 1.8f;
+    public float stopDistance = 2.2f;
 
     [Header("Detection Ranges")]
     public float visionRange = 20f;
@@ -37,7 +39,7 @@ public class EnemyAI : MonoBehaviour
     [Header("Override Settings")]
     public bool isOverridden;
     public GameObject overridePanelUI;
-    [SerializeField] PlayerInputHandler playerInput; // Remove Later
+    [SerializeField] PlayerInputHandler playerInput;
 
     [Header("Companion Target System")]
     [SerializeField] private Transform companionTargetEnemy;
@@ -54,6 +56,8 @@ public class EnemyAI : MonoBehaviour
         }
 
         if (navAgent == null) navAgent = GetComponent<NavMeshAgent>();
+
+        navAgent.stoppingDistance = attackRange;
     }
 
     void Update()
@@ -111,6 +115,11 @@ public class EnemyAI : MonoBehaviour
         enemyHealth.Die();
     }
 
+    public void HidePanel()
+    {
+        overridePanelUI.SetActive(false);
+    }
+
     void PerformCompanionBehavior()
     {
         if (playerTransform == null) return;
@@ -139,6 +148,15 @@ public class EnemyAI : MonoBehaviour
                 if (!isOnAttackCooldown)
                 {
                     animator.SetTrigger("Attack" + Random.Range(1, 3));
+
+                    EnemyHealth targetHealth = companionTargetEnemy.GetComponent<EnemyHealth>();
+
+                    if (targetHealth != null)
+                    {
+                        Debug.Log($"Attacking {companionTargetEnemy.name} for {damage} damage.");
+                        targetHealth.TakeDamage(damage);
+                    }
+
                     StartCoroutine(AttackCooldownRoutine());
                 }
             }
@@ -166,7 +184,8 @@ public class EnemyAI : MonoBehaviour
 
     void FindClosestEnemy()
     {
-        Collider[] nearbyEnemies = Physics.OverlapSphere(transform.position, visionRange, enemyLayerMask);
+        Collider[] nearbyEnemies = Physics.OverlapSphere(transform.position, companionScanRadius, enemyLayerMask);
+
 
         // // DEBUG: Un-commentif not moving for sphere debug to see anything at all
         // Debug.Log($"OverlapSphere found {nearbyEnemies.Length} colliders on the assigned layer.");
@@ -174,19 +193,28 @@ public class EnemyAI : MonoBehaviour
         float closestDistance = Mathf.Infinity;
         Transform bestTarget = null;
 
+
         foreach (Collider col in nearbyEnemies)
         {
-            if (col.gameObject == this.gameObject || col.transform.root == this.transform) continue;
+            if (col.gameObject == this.gameObject || col.transform.root == this.transform)
+                continue;
 
             EnemyHealth targetHealth = col.GetComponentInParent<EnemyHealth>();
-            if (targetHealth == null || targetHealth.isDead || targetHealth.isHazed) continue;
+
+            if (targetHealth == null || targetHealth.isDead || targetHealth.isHazed)
+                continue;
+
+            EnemyAI targetAI = col.GetComponentInParent<EnemyAI>();
+
+            if (targetAI != null && targetAI.isOverridden)
+                continue;
 
             float distance = Vector3.Distance(transform.position, targetHealth.transform.position);
 
             if (distance < closestDistance)
             {
                 closestDistance = distance;
-                bestTarget = targetHealth.transform; 
+                bestTarget = targetHealth.transform;
             }
         }
 
@@ -205,7 +233,18 @@ public class EnemyAI : MonoBehaviour
         }
         else if (isPlayerVisible && isPlayerInRange)
         {
-            PerformAttack();
+            float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
+
+            if (distanceToPlayer > attackRange)
+            {
+                animator.SetBool("Run", true);
+                navAgent.SetDestination(playerTransform.position);
+            }
+            else
+            {
+                navAgent.ResetPath();
+                PerformAttack();
+            }
         }
     }
 

@@ -5,7 +5,6 @@ public class LookAtPlayerUI : MonoBehaviour
     
     [SerializeField] private Transform target;
     [SerializeField] private Vector3 offset = new Vector3(0, 2f, 0);
-
     private Camera mainCamera;
     private RectTransform rectTransform;
 
