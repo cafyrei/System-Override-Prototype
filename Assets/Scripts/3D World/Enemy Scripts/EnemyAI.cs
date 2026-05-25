@@ -4,7 +4,7 @@ using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
-    #region Declarations 
+    #region Declarations
 
     [Header("References")]
     [SerializeField] NavMeshAgent navAgent;
@@ -26,6 +26,9 @@ public class EnemyAI : MonoBehaviour
     public float attackCooldown = 1f;
     public bool isOnAttackCooldown;
     public float damage;
+    public int attackType; // 0 for Melee, 1 for Ranged
+    [SerializeField] Transform bulletLocation; // If enemy is melee, these two will be null
+    [SerializeField] GameObject bulletPrefab;
 
     [Header("Detection Ranges")]
     public float visionRange = 20f;
@@ -277,6 +280,10 @@ public class EnemyAI : MonoBehaviour
         if (!isOnAttackCooldown)
         {
             animator.SetTrigger("Attack" + Random.Range(1, 3));
+            if (attackType == (int)EnemyType.enemyType.Range)
+            {
+                Shoot();
+            }
             StartCoroutine(AttackCooldownRoutine());
         }
     }
@@ -297,5 +304,10 @@ public class EnemyAI : MonoBehaviour
 
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, companionScanRadius);
+    }
+
+    void Shoot()
+    {
+        Instantiate(bulletPrefab, bulletLocation.position, bulletLocation.rotation);
     }
 }
