@@ -37,16 +37,16 @@ public class CarryAbility : ActiveAbility
 
         // Debug.Log("Carry Input " + input.ExtraAbility3Held);
 
-        if (input.ExtraAbility3Held)
+        if (input.ExtraAbility3Held && CanUse())
         {
             Debug.Log("Carry Ability Casted");
-            Execute();
             HandleLift(movement);
         }
 
         if (input.ExtraAbilityHoldReleased)
         {
             SlamEnemies();
+            Execute();
         }
     }
 

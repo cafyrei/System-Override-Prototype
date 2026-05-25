@@ -11,7 +11,7 @@ public class PlayerHealth : MonoBehaviour
     public float currentHealth = 100f;
     public float displayedHealth;
     public float lerpSpeed = 10f;
-    public float redBarValue = 16f;
+    public float redBarValue = 20f;
 
     public bool isShielded;
 
