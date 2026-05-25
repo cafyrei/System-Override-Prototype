@@ -9,6 +9,7 @@ public class EveTutorialScript : MonoBehaviour
     [Header("Player-Related")]
     [SerializeField] Transform player;
     [SerializeField] PlayerMovement playerMovement;
+    [SerializeField] CinemachineBrain mainCamera;
     
 
     [Header("Images")]
@@ -25,6 +26,7 @@ public class EveTutorialScript : MonoBehaviour
     PlayerInputHandler input;
 
     bool stepCompleted;
+    bool changedPoster;
     bool firstStepDone = false;
 
     float maintainDistance = 5f;
@@ -54,8 +56,9 @@ public class EveTutorialScript : MonoBehaviour
         {
             if (!firstStepDone)
             {
-                StartCoroutine(FocusOnPoster());
                 firstStepDone = true;
+                StartCoroutine(FocusOnPoster(true));
+                
             }
             
             switch (index)
@@ -70,7 +73,7 @@ public class EveTutorialScript : MonoBehaviour
             // JUMP
             case 1:
                 {
-                    if (input.Jump && !stepCompleted)
+                    if (input.Jump && !stepCompleted  && changedPoster)
                         NextStep();
                     break;
                 }
@@ -79,7 +82,7 @@ public class EveTutorialScript : MonoBehaviour
                 {
                     if (input.AimHeld && !stepCompleted)
                     {
-                        if (input.Attack)
+                        if (input.Attack && changedPoster)
                             NextStep();
                     }
                     break;
@@ -87,21 +90,21 @@ public class EveTutorialScript : MonoBehaviour
             // Run
             case 3:
                 {
-                    if (input.Sprint)
+                    if (input.Sprint && changedPoster)
                         NextStep();
                     break;
                 }
             // Open Skill UI
             case 4:
                 {
-                    if (input.MenuHeld && !stepCompleted)
+                    if (input.MenuHeld && !stepCompleted && changedPoster)
                         NextStep();
                     break;
                 }
             // Cast Skill
             case 5:
                 {
-                    if (input.Ability1Tap || input.Ability2Tap && !stepCompleted)
+                    if ((input.Ability1Tap || input.Ability2Tap) && !stepCompleted && changedPoster)
                         NextStep();
                     break;
                 }
@@ -143,18 +146,27 @@ public class EveTutorialScript : MonoBehaviour
     }
 
     // This focuses the camera on the poster held by Eve
-    IEnumerator FocusOnPoster()
+    IEnumerator FocusOnPoster(bool isFirstPoster = false)
     {
         // For the first poster, the camera will not be given an allowance
-        if (!firstStepDone)
-            yield return new WaitForSeconds(0);
-        else
+        if (!isFirstPoster)
+        {
+            changedPoster = false;
             yield return new WaitForSeconds(3); // Gives allowance to players to avoid suddent camera shift
-        
+            changedPoster = true;
+        }
+
+        mainCamera.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.EaseInOut, 2f);
         cinemachineCamera.Priority = 3;
         playerMovement.SetMovementState(false);
+        
         yield return new WaitForSeconds(3);
+
         cinemachineCamera.Priority = 0;
+
+        yield return new WaitForSeconds(1.5f);
+
+        mainCamera.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.EaseInOut, 0.15f);
         playerMovement.SetMovementState(true);
     }
 }

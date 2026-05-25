@@ -3637,6 +3637,17 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 4076050650629671184, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
   m_PrefabInstance: {fileID: 8605604546271085253}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5763540743430966231 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3790753784466839693, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+  m_PrefabInstance: {fileID: 8605604546271085253}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
 --- !u!222 &5950022086359729783
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4155,6 +4166,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3376405430842229803}
     - target: {fileID: 2357601378205855099, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: skillSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 277b968be55c3da46b883878e474255e, type: 3}
+    - target: {fileID: 2357601378205855099, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
       propertyPath: wheelPanel
       value: 
       objectReference: {fileID: 8962814521015480076}
@@ -4178,10 +4193,102 @@ PrefabInstance:
       propertyPath: 'sliceImages.Array.data[2]'
       value: 
       objectReference: {fileID: 1901348441508181877}
+    - target: {fileID: 4183738845529413670, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 9172989709389129894}
+    - target: {fileID: 4183738845529413670, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: deathSound
+      value: 
+      objectReference: {fileID: 8300000, guid: d30c820ff550c794a86e903ad647e4ee, type: 3}
+    - target: {fileID: 4183738845529413670, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: redBarValue
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4183738845529413670, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: hurtSound.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4183738845529413670, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'hurtSound.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 5ed176f89f549d24a83fa420c256201e, type: 3}
+    - target: {fileID: 4183738845529413670, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'hurtSound.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e1457ebf7dc95b4db34ba2fa89929fc, type: 3}
     - target: {fileID: 4562247440529259416, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
       propertyPath: m_Name
       value: Abrion PREFAB
       objectReference: {fileID: 0}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: landSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b796f7e3b1a4d7344b7ee8d6c077a68f, type: 3}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: jumpSound.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: walkSound.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'jumpSound.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: e03c401494466364885549a06b42778a, type: 3}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'jumpSound.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 407eff126444d6b41993548606ff87c1, type: 3}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'jumpSound.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 291b56b0a85ad104f873f5638f54fc4d, type: 3}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'jumpSound.Array.data[3]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 5a220a8fa65664441aa927b18d728e89, type: 3}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'jumpSound.Array.data[4]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 16b983f9da0ccaf4cb818a9216d3c9aa, type: 3}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'walkSound.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 1f0199a4c6005ec4abbb302f71bc036d, type: 3}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'walkSound.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 53e2adf2ac488ef46bb2b4074de9e363, type: 3}
+    - target: {fileID: 7525304590579588728, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: 'walkSound.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: a03a96c5d1e99b4409ddd79098abd9ab, type: 3}
+    - target: {fileID: 7661138952912799402, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: aimSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 9158afb6966d445db9caf1dccf7acbcc, type: 3}
+    - target: {fileID: 7895397403542385257, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: dashSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 8dcdfac4994962441aeb31cffe50d4f2, type: 3}
+    - target: {fileID: 7919107285255346343, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: switchSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 569205edd491dcf45b0c307cbbc8a5a0, type: 3}
+    - target: {fileID: 7919107285255346343, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: defenseSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0b2f69f54328a02478946ced5cbf48b8, type: 3}
+    - target: {fileID: 7919107285255346343, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: supportSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 214f45e6e3090d94b9290a70946f39db, type: 3}
+    - target: {fileID: 7919107285255346343, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+      propertyPath: disruptionSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0589b48f418abb2489310211ec5f687a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4283,6 +4390,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4469031033733895403, guid: 71f6f3197c5e7c44bb53fe9991a042ba, type: 3}
+      propertyPath: Priority.m_Value
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7639136918102509679, guid: 71f6f3197c5e7c44bb53fe9991a042ba, type: 3}
       propertyPath: player
       value: 
@@ -4291,6 +4402,10 @@ PrefabInstance:
       propertyPath: dialogue
       value: 
       objectReference: {fileID: 1466768021}
+    - target: {fileID: 7639136918102509679, guid: 71f6f3197c5e7c44bb53fe9991a042ba, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 5763540743430966231}
     - target: {fileID: 7639136918102509679, guid: 71f6f3197c5e7c44bb53fe9991a042ba, type: 3}
       propertyPath: playerMovement
       value: 
@@ -4358,6 +4473,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c419d9769a97ef149bb7c9b1cea95f15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+--- !u!95 &9172989709389129894 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8122425916127174754, guid: 3126f7bf85546e04a8fae81192e60dba, type: 3}
+  m_PrefabInstance: {fileID: 8605604546271085253}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

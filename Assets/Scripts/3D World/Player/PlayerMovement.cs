@@ -7,26 +7,35 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private PlayerAnimation playerAnimation;
     private Animator animator;
+
+    [Header("Cinemachine Camera")]
     [SerializeField] CameraSwitcher cameraSwitcher;
     [SerializeField] Transform cameraTransform;
     [SerializeField] Transform yawTarget;
     [SerializeField] CinemachineInputAxisController inputAxisController;
 
-    // Movement
+    [Header("Movement")]
     [SerializeField] private float walkSpeed = 5f;
     [SerializeField] private float sprintMultiplier = 1.5f;
     [SerializeField] private float acceleration = 10f;
 
-    // Looking
-    // bool faceForwardDirection = false;
-
-
-    // Gravity and Jump
+    [Header("Gravity and Jump")]
     [SerializeField] private float gravity = -30f;
     [SerializeField] private float jumpHeight = 1.5f;
 
     [SerializeField] private float externalDecay = 5f;
     [SerializeField] private float maxExternalSpeed = 20f;
+
+    [Header("Audio Clips")]
+    [SerializeField] AudioClip[] jumpSound;
+    [SerializeField] AudioClip landSound;
+    [SerializeField] AudioClip[] walkSound;
+
+    [Header("Audio Settings")]
+    private float footstepTimer;
+    [SerializeField] private float footstepInterval = 0.5f;
+    private bool wasGrounded;
+    private bool hasJumped;
 
     // Internal state
     private Vector3 externalVelocity;
@@ -94,18 +103,62 @@ public class PlayerMovement : MonoBehaviour
         else if (direction.sqrMagnitude > 0.001f)
         {
             direction.Normalize();
+            if (direction.sqrMagnitude > 0.001f && controller.isGrounded)
+            {
+                footstepTimer -= Time.deltaTime;
+
+                if (footstepTimer <= 0f)
+                {
+                    SoundManager.instance.PlayRandomSoundFXClip(
+                        walkSound,
+                        transform,
+                        Random.Range(0.3f, 0.5f)
+                    );
+
+                    footstepTimer = input.Sprint
+                        ? footstepInterval * 0.6f
+                        : footstepInterval;
+                }
+            }
+            else
+            {
+                footstepTimer = 0f;
+            }
+
             Quaternion toRotation = Quaternion.LookRotation(direction, Vector3.up);
             transform.rotation = Quaternion.Slerp(transform.rotation, toRotation, 10f * Time.deltaTime);
-
-
         }
 
         // Jumping
         if (input.Jump && controller.isGrounded)
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+
+            hasJumped = true;
+
+            SoundManager.instance.PlayRandomSoundFXClip(
+                jumpSound,
+                transform,
+                Random.Range(0.5f, 0.8f)
+            );
+
             animator.SetTrigger("Jump");
         }
+
+        bool justLanded = !wasGrounded && controller.isGrounded;
+
+        if (justLanded && hasJumped)
+        {
+            SoundManager.instance.PlaySoundFXClip(
+                landSound,
+                transform,
+                Random.Range(0.4f, 0.7f)
+            );
+
+            hasJumped = false;
+        }
+
+        wasGrounded = controller.isGrounded;
 
         // Check if moving backward or forward
         bool isMovingBackward = move.y < 0f;
