@@ -33,8 +33,13 @@ public class ModuleWheelSelector : MonoBehaviour
     [SerializeField] private float mouseSpeed = 8f;
     [SerializeField] private float deadzone = 0.01f;
 
+    [Header("Sounds")]
+    [SerializeField] AudioClip skillSound;
+
     private int currentIndex;
     private bool wheelOpen;
+    private bool hasPlayedOpenSound;
+    private bool previousMenuState;
 
     private float defaultSensitivity;
 
@@ -55,6 +60,7 @@ public class ModuleWheelSelector : MonoBehaviour
         if (inputHandler == null)
             return;
 
+        bool currentMenuState = inputHandler.MenuHeld;
         // OPEN
         if (inputHandler.MenuHeld && !wheelOpen)
         {
@@ -73,12 +79,19 @@ public class ModuleWheelSelector : MonoBehaviour
             ConfirmSelection();
             CloseWheel();
         }
+        previousMenuState = currentMenuState;
     }
 
     private void OpenWheel()
     {
-        wheelOpen = true;
+        if (!hasPlayedOpenSound)
+        {
+        SoundManager.PlaySound(SoundType.OPEN_SKILL);
+        hasPlayedOpenSound = true;
+        }
 
+        wheelOpen = true;
+    
         wheelPanel.SetActive(true);
 
         currentSelectorVelocity = Vector2.zero;
@@ -100,6 +113,7 @@ public class ModuleWheelSelector : MonoBehaviour
         wheelPanel.SetActive(false);
 
         Time.timeScale = 1f;
+        hasPlayedOpenSound = false;
     }
 
     private void UpdateSelection()

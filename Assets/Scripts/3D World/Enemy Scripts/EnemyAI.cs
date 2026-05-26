@@ -28,6 +28,9 @@ public class EnemyAI : MonoBehaviour
     public float damage;
     public float attackRange = 1.8f;
     public float stopDistance = 2.2f;
+    public int attackType; // 0 for Melee, 1 for Ranged
+    [SerializeField] Transform bulletLocation; // If enemy is melee, these two will be null
+    [SerializeField] GameObject bulletPrefab;
 
     [Header("Detection Ranges")]
     public float visionRange = 20f;
@@ -57,6 +60,10 @@ public class EnemyAI : MonoBehaviour
 
         if (navAgent == null) navAgent = GetComponent<NavMeshAgent>();
 
+        overridePanelUI = GameObject.Find("OverridePanelUI").gameObject;
+
+        if(overridePanelUI != null) overridePanelUI.SetActive(false);
+
         navAgent.stoppingDistance = attackRange;
     }
 
@@ -66,6 +73,7 @@ public class EnemyAI : MonoBehaviour
 
         if (enemyHealth.isHazed && playerInput != null && playerInput.Ability2Tap)
         {
+            Debug.Log("Override activated on enemy!");  
             OverrideForDuration(55f);
         }
 
@@ -316,6 +324,10 @@ public class EnemyAI : MonoBehaviour
         if (!isOnAttackCooldown)
         {
             animator.SetTrigger("Attack" + Random.Range(1, 3));
+            if (attackType == (int)EnemyType.enemyType.Range)
+            {
+                Shoot();
+            }
             StartCoroutine(AttackCooldownRoutine());
         }
     }
@@ -336,5 +348,10 @@ public class EnemyAI : MonoBehaviour
 
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, companionScanRadius);
+    }
+
+    void Shoot()
+    {
+        Instantiate(bulletPrefab, bulletLocation.position, bulletLocation.rotation);
     }
 }

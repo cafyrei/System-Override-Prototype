@@ -5,6 +5,7 @@ public class DashAbility : ActiveAbility
 {
     public float dashForce = 50f;
     private PlayerMovement playerMovement;
+    [SerializeField] AudioClip dashSound;
 
     void Awake()
     {
@@ -23,6 +24,7 @@ public class DashAbility : ActiveAbility
     {
         if (input.Ability1Tap && CanUse())
         {
+            SoundManager.PlaySound(SoundType.DASH_ABILITY);
             Vector3 dashDir = playerMovement.GetMoveDirection();
 
             dashDir.y = 0f;

@@ -4,9 +4,9 @@ using UnityEngine.UI;
 
 public class FuturisticPistol : MonoBehaviour
 {
+    [Header("Bullet Instantiation")]
     public GameObject bulletPrefab;
     public Transform firePoint;
-
     public float baseFireRate = 1f;
 
     private PlayerInputHandler inputHandler;
@@ -15,6 +15,9 @@ public class FuturisticPistol : MonoBehaviour
 
     private float nextFireTime;
 
+    bool isAiming;
+
+    [Header("Crosshair and Arm Rigging")]
     [SerializeField] Rig aimRig;
     [SerializeField] Image image;
 
@@ -29,7 +32,13 @@ public class FuturisticPistol : MonoBehaviour
 
     void Update()
     {
-       
+        if (inputHandler.AimHeld && !isAiming)
+        {
+            SoundManager.PlaySound(SoundType.AIM);
+        }
+        
+        isAiming = inputHandler.AimHeld;
+
         animator.SetBool("Aim", inputHandler.AimHeld);
 
         aimRig.weight = inputHandler.AimHeld ? 1f : 0f;
@@ -37,6 +46,7 @@ public class FuturisticPistol : MonoBehaviour
         if (inputHandler.AimHeld && Time.time >= nextFireTime && inputHandler.Attack)
         {
             animator.SetTrigger("Shoot");
+            SoundManager.PlaySound(SoundType.SHOOT);
             Shoot();
 
             float finalFireRate = baseFireRate / combat.attackSpeed;
