@@ -39,7 +39,7 @@ public class EveTutorialScript : MonoBehaviour
         cinemachineCamera.Priority = 0;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         float distance = Vector3.Distance(agent.transform.position, player.position);
 
@@ -157,8 +157,8 @@ public class EveTutorialScript : MonoBehaviour
         }
 
         mainCamera.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.EaseInOut, 2f);
-        cinemachineCamera.Priority = 3;
         playerMovement.SetMovementState(false);
+        cinemachineCamera.Priority = 3;
         
         yield return new WaitForSeconds(3);
 

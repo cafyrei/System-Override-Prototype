@@ -169,8 +169,6 @@ public class PlayerMovement : MonoBehaviour
             targetSpeed *= 0.5f; // Reduce speed when moving backward
         }
 
-
-
         // Smoothly transition to target speed
         currentSpeed = Mathf.MoveTowards(
             currentSpeed,

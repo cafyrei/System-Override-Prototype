@@ -1,6 +1,9 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.AI;
+using Unity.Cinemachine;
+
 
 public class EnemyAI : MonoBehaviour
 {
@@ -41,8 +44,18 @@ public class EnemyAI : MonoBehaviour
 
     [Header("Override Settings")]
     public bool isOverridden;
-    public GameObject overridePanelUI;
+    [SerializeField] GameObject overridePanelUI;
+    [SerializeField] GameObject overrideProblemUI;
+    [SerializeField] GameObject overrideSolutionUI;
+    private bool wantToOverride;
+    private Canvas canvas;
+    private Button nextButton;
+    private Button cancelButton;
+
+    [SerializeField] private CinemachineCamera cinemachineCamera;
+
     [SerializeField] PlayerInputHandler playerInput;
+    [SerializeField] PlayerMovement playerMovement;
 
     [Header("Companion Target System")]
     [SerializeField] private Transform companionTargetEnemy;
@@ -60,9 +73,17 @@ public class EnemyAI : MonoBehaviour
 
         if (navAgent == null) navAgent = GetComponent<NavMeshAgent>();
 
-        overridePanelUI = GameObject.Find("OverridePanelUI").gameObject;
+        canvas = GetComponentInChildren<Canvas>();
 
-        if(overridePanelUI != null) overridePanelUI.SetActive(false);
+        if (canvas != null)
+        {
+            canvas.worldCamera = Camera.main;
+        }
+
+
+        if (overridePanelUI != null) overridePanelUI.SetActive(false);
+        if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
+        if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
 
         navAgent.stoppingDistance = attackRange;
     }
@@ -71,15 +92,14 @@ public class EnemyAI : MonoBehaviour
     {
         if (enemyHealth.isDead) return;
 
-        if (enemyHealth.isHazed && playerInput != null && playerInput.Ability2Tap)
+        if (enemyHealth.isHazed && playerInput != null && playerInput.InteractTap)
         {
-            Debug.Log("Override activated on enemy!");  
-            OverrideForDuration(55f);
+            ShowOverrideProblem();
         }
 
         if (overridePanelUI != null)
         {
-            overridePanelUI.SetActive(enemyHealth.isHazed && !isOverridden);
+            overridePanelUI.SetActive(enemyHealth.isHazed && !isOverridden && !wantToOverride);
         }
 
         if (enemyHealth.isHazed && !isOverridden)
@@ -98,11 +118,71 @@ public class EnemyAI : MonoBehaviour
             UpdateBehaviorState();
         }
     }
+    public void ShowOverrideProblem()
+    {
+        Time.timeScale = 0.0f;
+
+        cinemachineCamera.Priority = 5;
+
+        overridePanelUI.SetActive(false);
+        overrideProblemUI.SetActive(true);
+
+        playerMovement.SetMovementState(false);
+    }
+
+    IEnumerator ShowOverrideProblemRoutine()
+    {
+        yield return new WaitForSeconds(2f);
+        overrideProblemUI.SetActive(false);
+    }
 
     public void OverrideForDuration(float duration)
     {
         StopAllCoroutines();
         StartCoroutine(OverrideRoutine(duration));
+    }
+
+    public void StartSolutionUI(bool wantToOverride)
+    {
+        if (overrideSolutionUI != null)
+        {
+            if (wantToOverride)
+            {
+                cinemachineCamera.Priority = 3;
+                Debug.Log("Player chose to override. Starting override routine.");
+
+                overrideSolutionUI.SetActive(true);
+
+                // StartCoroutine(ShowOverrideProblemRoutine());
+
+                // OverrideForDuration(55f);
+
+                // Time.timeScale = 1f;
+
+            }
+            else
+            {
+                StartCoroutine(ShowOverrideProblemRoutine());
+            }
+        }
+    }
+
+    public void Continue()
+    {
+        wantToOverride = true;
+        overrideProblemUI.SetActive(false);
+
+        StartSolutionUI(wantToOverride);
+    }
+
+    public void Cancel()
+    {
+        wantToOverride = false;
+        cinemachineCamera.Priority = 0;
+        Time.timeScale = 1f;
+        playerMovement.SetMovementState(true);
+        overrideProblemUI.SetActive(false);
+
     }
 
     IEnumerator OverrideRoutine(float duration)
