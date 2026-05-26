@@ -15,7 +15,7 @@ public class SkillSelectorUI : MonoBehaviour
         DisruptionUI.SetActive(type == ModuleType.Disruption);
         SupportUI.SetActive(type == ModuleType.Support);
         DefenseUI.SetActive(type == ModuleType.Defense);
-        SoundManager.instance.PlaySoundFXClip(switchSound, 0.8f);
+        SoundManager.PlaySound(SoundType.SELECT_SKILL);
         // return;
     }
 }

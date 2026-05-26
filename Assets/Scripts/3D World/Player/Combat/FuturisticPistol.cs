@@ -20,11 +20,6 @@ public class FuturisticPistol : MonoBehaviour
     [Header("Crosshair and Arm Rigging")]
     [SerializeField] Rig aimRig;
     [SerializeField] Image image;
-    
-    [Header("Audio Clips")]
-    [SerializeField] AudioClip[] fireSound;
-    [SerializeField] AudioClip aimSound;
-    
 
     void Start()
     {
@@ -39,7 +34,7 @@ public class FuturisticPistol : MonoBehaviour
     {
         if (inputHandler.AimHeld && !isAiming)
         {
-            SoundManager.instance.PlaySoundFXClip(aimSound, transform, Random.Range(0.5f, 0.8f));
+            SoundManager.PlaySound(SoundType.AIM);
         }
         
         isAiming = inputHandler.AimHeld;
@@ -51,7 +46,7 @@ public class FuturisticPistol : MonoBehaviour
         if (inputHandler.AimHeld && Time.time >= nextFireTime && inputHandler.Attack)
         {
             animator.SetTrigger("Shoot");
-            SoundManager.instance.PlayRandomSoundFXClip(fireSound, transform, Random.Range(0.5f, 0.8f));
+            SoundManager.PlaySound(SoundType.SHOOT);
             Shoot();
 
             float finalFireRate = baseFireRate / combat.attackSpeed;

@@ -109,11 +109,7 @@ public class PlayerMovement : MonoBehaviour
 
                 if (footstepTimer <= 0f)
                 {
-                    SoundManager.instance.PlayRandomSoundFXClip(
-                        walkSound,
-                        transform,
-                        Random.Range(0.3f, 0.5f)
-                    );
+                    SoundManager.PlaySound(SoundType.LOCOMOTION);
 
                     footstepTimer = input.Sprint
                         ? footstepInterval * 0.6f
@@ -136,11 +132,7 @@ public class PlayerMovement : MonoBehaviour
 
             hasJumped = true;
 
-            SoundManager.instance.PlayRandomSoundFXClip(
-                jumpSound,
-                transform,
-                Random.Range(0.5f, 0.8f)
-            );
+            SoundManager.PlaySound(SoundType.JUMP);
 
             animator.SetTrigger("Jump");
         }
@@ -149,11 +141,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (justLanded && hasJumped)
         {
-            SoundManager.instance.PlaySoundFXClip(
-                landSound,
-                transform,
-                Random.Range(0.4f, 0.7f)
-            );
+        SoundManager.PlaySound(SoundType.LAND);
 
             hasJumped = false;
         }

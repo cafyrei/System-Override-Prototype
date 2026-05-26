@@ -86,7 +86,7 @@ public class ModuleWheelSelector : MonoBehaviour
     {
         if (!hasPlayedOpenSound)
         {
-        SoundManager.instance.PlaySoundFXClip(skillSound, transform, 1f);
+        SoundManager.PlaySound(SoundType.OPEN_SKILL);
         hasPlayedOpenSound = true;
         }
 

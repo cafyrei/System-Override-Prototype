@@ -25,10 +25,6 @@ public class PlayerHealth : MonoBehaviour
     public bool hit;
     bool isDead;
 
-    [Header("Audio Clips")]
-    [SerializeField] AudioClip[] hurtSound;
-    [SerializeField] AudioClip deathSound;
-
     void Start()
     {
         displayedHealth = currentHealth;
@@ -57,13 +53,13 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth -= damage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-        SoundManager.instance.PlayRandomSoundFXClip(hurtSound, transform, Random.Range(0.5f, 0.8f));
+        SoundManager.PlaySound(SoundType.HIT);;
     }
 
     void PlayDeath()
     {
             animator.SetBool("Death", true);
-            SoundManager.instance.PlaySoundFXClip(deathSound, transform, Random.Range(0.5f, 0.8f));
+            // SoundManager.instance.PlaySoundFXClip(deathSound, transform, Random.Range(0.5f, 0.8f));
             isDead = true;
     }
 }

@@ -24,7 +24,7 @@ public class DashAbility : ActiveAbility
     {
         if (input.Ability1Tap && CanUse())
         {
-            SoundManager.instance.PlaySoundFXClip(dashSound, transform, 1f);
+            SoundManager.PlaySound(SoundType.DASH_ABILITY);
             Vector3 dashDir = playerMovement.GetMoveDirection();
 
             dashDir.y = 0f;

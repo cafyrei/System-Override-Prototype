@@ -1,75 +1,52 @@
 using UnityEngine;
+using System;
+
+public enum SoundType
+    {
+        LOCOMOTION, JUMP, LAND, HIT, DEATH,
+        SHOOT, AIM,
+        OPEN_SKILL, SELECT_SKILL, PULL_ABILITY, KNOCKUP_ABILITY, CARRY_ABILITY, DASH_ABILITY
+    }
+
+[RequireComponent(typeof(AudioSource)), ExecuteInEditMode]
 
 public class SoundManager : MonoBehaviour
 {
-    public static SoundManager instance;
-    [SerializeField] private AudioSource soundFXObject;
-    void Awake()
+
+    [Header("Sound List")]
+    [SerializeField] private SoundList[] soundList;
+    private static SoundManager instance;
+    private AudioSource audioSource;
+
+    void Awake ()
     {
         instance = this;
+        audioSource = GetComponent<AudioSource>();
     }
 
-    // Play Sound Once
-    public void PlaySoundFXClip(AudioClip audioClip, Transform transform, float volume)
+
+    public static void PlaySound(SoundType sound, float volume = 1f)
+    {
+        AudioClip[] clips = instance.soundList[(int)sound].Sounds;
+        AudioClip randomClip = clips[UnityEngine.Random.Range(0, clips.Length)];
+        instance.audioSource.PlayOneShot(randomClip, volume);
+    }
+
+    void OnEnable()
+    {
+        string[] names = Enum.GetNames(typeof(SoundType));
+        Array.Resize(ref soundList, names.Length);
+        for (int i = 0; i < soundList.Length; i++)
         {
-            AudioSource audioSource = Instantiate(soundFXObject, transform.position, Quaternion.identity);
-
-            audioSource.clip = audioClip;
-            audioSource.volume = volume;
-            audioSource.Play();
-            float clipLength = audioSource.clip.length;
-            Destroy(audioSource.gameObject, clipLength);
+            soundList[i].name = names[i];
         }
-
-    // Play Sound Once (Overload function)
-    public void PlaySoundFXClip(AudioClip audioClip, float volume)
-        {
-            AudioSource audioSource = Instantiate(soundFXObject, transform.position, Quaternion.identity);
-
-            audioSource.clip = audioClip;
-            audioSource.volume = volume;
-            audioSource.Play();
-            float clipLength = audioSource.clip.length;
-            Destroy(audioSource.gameObject, clipLength);
-        }
-
-    // Play Sound with Random Variation
-    public void PlayRandomSoundFXClip(AudioClip[] audioClip, Transform transform, float volume)
-    {
-
-        int rand =  Random.Range(0, audioClip.Length);
-        AudioSource audioSource = Instantiate(soundFXObject, transform.position, Quaternion.identity);
-
-        audioSource.clip = audioClip[rand];
-        audioSource.volume = volume;
-        audioSource.Play();
-        float clipLength = audioSource.clip.length;
-        Destroy(audioSource.gameObject, clipLength);
     }
+}
 
-    public void StartLoopingSound(AudioClip clip, float volume)
-    {
-    if (soundFXObject.isPlaying &&
-        soundFXObject.clip == clip)
-        return;
-
-    soundFXObject.clip = clip;
-    soundFXObject.volume = volume;
-    soundFXObject.loop = true;
-    soundFXObject.Play();
-    }
-
-    public void StartRandomLoopingSound(AudioClip[] clip, float volume)
-    {
-
-        int rand =  Random.Range(0, clip.Length);
-        if (soundFXObject.isPlaying &&
-            soundFXObject.clip == clip[rand])
-            return;
-
-        soundFXObject.clip = clip[rand];
-        soundFXObject.volume = volume;
-        soundFXObject.loop = true;
-        soundFXObject.Play();
-    }
+[Serializable]
+public struct SoundList
+{
+    public AudioClip[] Sounds { get => sounds; }
+    [SerializeField] public string name;
+    [SerializeField] private AudioClip[] sounds;
 }
