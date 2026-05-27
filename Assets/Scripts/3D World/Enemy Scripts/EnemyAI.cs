@@ -80,7 +80,6 @@ public class EnemyAI : MonoBehaviour
             canvas.worldCamera = Camera.main;
         }
 
-
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
         if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
@@ -94,6 +93,7 @@ public class EnemyAI : MonoBehaviour
 
         if (enemyHealth.isHazed && playerInput != null && playerInput.InteractTap)
         {
+            Debug.Log("Interact");
             ShowOverrideProblem();
         }
 
@@ -139,6 +139,12 @@ public class EnemyAI : MonoBehaviour
     public void OverrideForDuration(float duration)
     {
         StopAllCoroutines();
+
+        overrideSolutionUI.SetActive(false);
+        Time.timeScale = 1f;
+        cinemachineCamera.Priority = 0;
+        playerMovement.SetMovementState(true);
+
         StartCoroutine(OverrideRoutine(duration));
     }
 
@@ -152,13 +158,6 @@ public class EnemyAI : MonoBehaviour
                 Debug.Log("Player chose to override. Starting override routine.");
 
                 overrideSolutionUI.SetActive(true);
-
-                // StartCoroutine(ShowOverrideProblemRoutine());
-
-                // OverrideForDuration(55f);
-
-                // Time.timeScale = 1f;
-
             }
             else
             {

@@ -5,10 +5,6 @@ public class InteractionUIManager : MonoBehaviour
     public GameObject interactUI;
     public GameObject problemUI;
     public GameObject puzzleUI;
-    void Start()
-    {
-        
-    }
 
     public void ShowInteractUI()
     {
