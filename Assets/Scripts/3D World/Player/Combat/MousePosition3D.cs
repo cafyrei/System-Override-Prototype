@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 public class MousePosition3D : MonoBehaviour
 {
-    [SerializeField] Camera camera;
+    [SerializeField] new Camera camera;
     void Start()
     {
         

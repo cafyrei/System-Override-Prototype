@@ -34,7 +34,7 @@ public class FuturisticPistol : MonoBehaviour
     {
         if (inputHandler.AimHeld && !isAiming)
         {
-            SoundManager.PlaySound(SoundType.AIM);
+            SoundManager.PlaySound(SoundType.AIM, 0.3f);
         }
         
         isAiming = inputHandler.AimHeld;
@@ -56,7 +56,6 @@ public class FuturisticPistol : MonoBehaviour
 
         float remaining = nextFireTime - Time.time;
         image.fillAmount = Mathf.Clamp(remaining, 0f, 1f);
-
     }
 
     void Shoot()

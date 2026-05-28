@@ -10,8 +10,9 @@ public class PullAbility : ActiveAbility
     private Collider[] lastDetectedEnemies;
     private Transform player;
 
-    void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         cooldown = 12f;
     }
 

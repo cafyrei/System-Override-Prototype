@@ -16,7 +16,10 @@ public class Bullet : MonoBehaviour
         if (collision.CompareTag("Enemy"))
         {
             EnemyHealth health = collision.GetComponent<EnemyHealth>();
+            EnemyAI enemyAI = collision.GetComponent<EnemyAI>();
 
+            if (enemyAI.isOverridden) return;
+            
             if (health != null)
             {
                 health.TakeDamage(20f);

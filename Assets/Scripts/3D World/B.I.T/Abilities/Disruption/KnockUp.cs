@@ -18,13 +18,14 @@ public class KnockbackAoEAbility : ActiveAbility
 
     private Transform player;
 
-    void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         cooldown = 15f;
     }
     public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
     {
-        
+         
         if (input.Ability2Tap  && CanUse())
         {
             Debug.Log("Knockup Ability Casted");

@@ -7,8 +7,9 @@ public class DashAbility : ActiveAbility
     private PlayerMovement playerMovement;
     [SerializeField] AudioClip dashSound;
 
-    void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         cooldown = 5f;
     }
 

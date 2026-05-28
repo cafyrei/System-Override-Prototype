@@ -8,6 +8,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] Animator animator;
     [Header("User Interface")]
     [SerializeField] Image healthBar;
+    [SerializeField] Image healthBarGhost;
     [SerializeField] TextMeshProUGUI healthText;
 
     [Header("Health Points")]
@@ -16,7 +17,9 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("HP Animation")]
     public float displayedHealth;
+    public float easeHealth;
     public float lerpSpeed = 10f;
+    public float lerpSpeedGhost = 3f;
     public float redBarValue = 20f;
 
     [Header("Booleans")]
@@ -44,6 +47,9 @@ public class PlayerHealth : MonoBehaviour
         }
         // ||||||||||||||||||||||||
         displayedHealth = Mathf.Lerp(displayedHealth, currentHealth, Time.deltaTime * lerpSpeed);
+        easeHealth = Mathf.Lerp(easeHealth, displayedHealth, Time.deltaTime * lerpSpeedGhost);
+
+        healthBarGhost.fillAmount = easeHealth / maxHealth;
         healthBar.fillAmount = displayedHealth / maxHealth;
         healthText.text = Mathf.CeilToInt(currentHealth).ToString();
 
@@ -53,13 +59,13 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth -= damage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-        SoundManager.PlaySound(SoundType.HIT);;
+        SoundManager.PlaySound(SoundType.HIT, Random.Range(0.5f,1f));
     }
 
     void PlayDeath()
     {
             animator.SetBool("Death", true);
-            // SoundManager.instance.PlaySoundFXClip(deathSound, transform, Random.Range(0.5f, 0.8f));
+            SoundManager.PlaySound(SoundType.DEATH);
             isDead = true;
     }
 }

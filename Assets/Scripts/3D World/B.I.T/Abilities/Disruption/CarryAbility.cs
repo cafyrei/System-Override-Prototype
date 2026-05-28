@@ -21,12 +21,13 @@ public class CarryAbility : ActiveAbility
 
     private Transform player;
 
-    private bool isHolding = false;
+    // private bool isHolding = false;
 
     private List<Rigidbody> liftedEnemies = new List<Rigidbody>();
 
-    void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         cooldown = 5f;
     }
 

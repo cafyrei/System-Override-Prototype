@@ -1,5 +1,7 @@
 using UnityEngine;
 using System;
+using UnityEngine.UI;
+using TMPro;
 
 public enum SoundType
 {
@@ -15,6 +17,8 @@ public class SoundManager : MonoBehaviour
 
     [Header("Sound List")]
     [SerializeField] private SoundList[] soundList;
+    [SerializeField] private Slider slider;
+    [SerializeField] private TextMeshProUGUI sliderText;
     private static SoundManager instance;
     private AudioSource audioSource;
 
@@ -22,6 +26,19 @@ public class SoundManager : MonoBehaviour
     {
         instance = this;
         audioSource = GetComponent<AudioSource>();
+    }
+
+    void Start ()
+    {
+        if (!PlayerPrefs.HasKey("gameVolume"))
+        {
+            PlayerPrefs.SetFloat("gameVolume", 1f);
+            Load();
+        }
+        else
+        {
+            Load();
+        }
     }
 
 
@@ -68,6 +85,24 @@ public class SoundManager : MonoBehaviour
         {
             soundList[i].name = names[i];
         }
+    }
+
+
+    // OPTION SETTINGS
+    public void ChangeVolume()
+    {
+        audioSource.volume = slider.value;
+        sliderText.text = Mathf.Ceil(slider.value * 100).ToString();
+    }
+
+    private void Load()
+    {
+        slider.value = PlayerPrefs.GetFloat("gameVolume");
+    }
+
+    public void Save()
+    {
+        PlayerPrefs.SetFloat("gameVolume",  slider.value);
     }
 }
 

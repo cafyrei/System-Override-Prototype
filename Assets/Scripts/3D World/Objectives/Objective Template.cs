@@ -3,12 +3,15 @@ using TMPro;
 
 public class ObjectiveTemplate : MonoBehaviour
 {
+    [Header("Objective Details")]
     [SerializeField] public bool isActive;
     [SerializeField] public string objectiveName;
     [SerializeField] public string[] objectives;
+    [SerializeField] public string objectiveDescription;
 
     bool[] completedObjectives;
 
+    [Header("Text Mesh Pro Components")]
     [SerializeField] TextMeshProUGUI objectiveNameText;
     [SerializeField] TextMeshProUGUI objectivesText;
 

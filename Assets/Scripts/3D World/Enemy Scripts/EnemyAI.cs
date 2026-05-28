@@ -138,10 +138,11 @@ public class EnemyAI : MonoBehaviour
     }
     public void ShowOverrideProblem()
     {
-        Time.timeScale = 0.0f;
-
+        Debug.Log("Camera Transfer");
         cinemachineCamera.Priority = 5;
 
+        Time.timeScale = 0f;
+        
         overridePanelUI.SetActive(false);
         overrideProblemUI.SetActive(true);
 

@@ -26,11 +26,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float externalDecay = 5f;
     [SerializeField] private float maxExternalSpeed = 20f;
 
-    [Header("Audio Clips")]
-    [SerializeField] AudioClip[] jumpSound;
-    [SerializeField] AudioClip landSound;
-    [SerializeField] AudioClip[] walkSound;
-
     [Header("Audio Settings")]
     private float footstepTimer;
     [SerializeField] private float footstepInterval = 0.5f;
@@ -109,7 +104,7 @@ public class PlayerMovement : MonoBehaviour
 
                 if (footstepTimer <= 0f)
                 {
-                    SoundManager.PlaySound(SoundType.LOCOMOTION);
+                    SoundManager.PlaySound(SoundType.LOCOMOTION, Random.Range(0.5f,1f));
 
                     footstepTimer = input.Sprint
                         ? footstepInterval * 0.6f
@@ -132,7 +127,7 @@ public class PlayerMovement : MonoBehaviour
 
             hasJumped = true;
 
-            SoundManager.PlaySound(SoundType.JUMP);
+            SoundManager.PlaySound(SoundType.JUMP, Random.Range(0.5f,1f));
 
             animator.SetTrigger("Jump");
         }
@@ -141,7 +136,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (justLanded && hasJumped)
         {
-        SoundManager.PlaySound(SoundType.LAND);
+        SoundManager.PlaySound(SoundType.LAND, Random.Range(0.5f,1f));
 
             hasJumped = false;
         }

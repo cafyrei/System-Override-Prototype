@@ -41,6 +41,11 @@ public class PlayerInputHandler : MonoBehaviour
     public bool MenuHeld { get; private set; }
     public bool MenuReleased { get; private set; }
 
+    public bool PauseTap { get; set; }
+    public bool EnterTap { get; set; }
+
+    public bool MapTap { get; set; }
+
     [SerializeField] private InputActionAsset inputAction;
 
     private InputAction moveAction;
@@ -57,6 +62,12 @@ public class PlayerInputHandler : MonoBehaviour
     private InputAction extraAbilityAction;
     private InputAction menuAction;
     private InputAction leftClickAction;
+    private InputAction pauseAction;
+    private InputAction enterAction;
+    private InputAction nextAction;
+    private InputAction prevAction;
+
+    private InputAction mapAction;
 
     private InputAction zoomAction;
     // timing
@@ -83,6 +94,16 @@ public class PlayerInputHandler : MonoBehaviour
         attackAction = map.FindAction("Attack");
         aimAction = map.FindAction("Aim");
         interactAction = map.FindAction("Interact");
+
+        // Pause Menu
+        pauseAction = map.FindAction("Pause");
+        nextAction = map.FindAction("MenuNext");
+        prevAction = map.FindAction("MenuPrev");
+
+        // Map
+        mapAction = map.FindAction("Map");
+
+        enterAction = map.FindAction("Enter");
 
         ability1Action = map.FindAction("Ability1");
         ability2Action = map.FindAction("Ability2");
@@ -274,6 +295,18 @@ public class PlayerInputHandler : MonoBehaviour
             }
         };
 
+        // =========================
+        // PAUSE MENU
+        // =========================
+        pauseAction.performed += _ => PauseTap = true;
+
+        enterAction.performed += _ => EnterTap = true;
+
+        // =========================
+        // MAP MENU
+        // =========================
+        mapAction.performed += _ => MapTap = true;
+
     }
 
     private void OnEnable()
@@ -292,6 +325,9 @@ public class PlayerInputHandler : MonoBehaviour
         extraAbilityAction.Enable();
 
         menuAction.Enable();
+        pauseAction.Enable();
+        enterAction.Enable();
+        mapAction.Enable();
     }
 
     private void OnDisable()
@@ -310,6 +346,9 @@ public class PlayerInputHandler : MonoBehaviour
         extraAbilityAction.Disable();
 
         menuAction.Disable();
+        pauseAction.Disable();
+        enterAction.Disable();
+        mapAction.Disable();
     }
 
     private void LateUpdate()
