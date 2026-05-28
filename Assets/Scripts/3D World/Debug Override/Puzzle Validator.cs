@@ -4,16 +4,17 @@ using System;
 
 public class PuzzleValidator : MonoBehaviour
 {
-    [Header("Assign All Input Boxes Here")]
+    [Header("List of Input Boxes")]
     [SerializeField] private ItemDataDebugOverride[] activeInputs;
+
+    [Header("Enemy AI Reference")]
     [SerializeField] private EnemyAI enemyAI;
 
-    // Call this via your UI "Submit" Button OnClick event
     public void CheckAllAnswers()
     {
         if (activeInputs == null || activeInputs.Length == 0)
         {
-            Debug.LogError("❌ Submit failed: No inputs are assigned in the PuzzleValidator inspector array!");
+            Debug.LogError("Submit failed: No inputs are assigned in the PuzzleValidator inspector array!");
             return;
         }
 
@@ -38,7 +39,7 @@ public class PuzzleValidator : MonoBehaviour
 
             if (string.Equals(playerInput, correctText, System.StringComparison.OrdinalIgnoreCase))
             {
-                item.inputField.textComponent.color = Color.green; 
+                item.inputField.textComponent.color = Color.green;
             }
             else
             {

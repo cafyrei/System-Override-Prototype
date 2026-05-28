@@ -49,8 +49,11 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] GameObject overrideSolutionUI;
     private bool wantToOverride;
     private Canvas canvas;
-    private Button nextButton;
-    private Button cancelButton;
+
+    [Header("Override Settings")]
+    [SerializeField] private float overrideAngle = 45f;
+    [SerializeField] private float overrideRange = 3f;
+
 
     [SerializeField] private CinemachineCamera cinemachineCamera;
 
@@ -93,8 +96,23 @@ public class EnemyAI : MonoBehaviour
 
         if (enemyHealth.isHazed && playerInput != null && playerInput.InteractTap)
         {
-            Debug.Log("Interact");
-            ShowOverrideProblem();
+            float distanceToPlayer =
+                Vector3.Distance(transform.position, playerTransform.position);
+
+            if (distanceToPlayer <= overrideRange)
+            {
+                Vector3 directionToEnemy =
+                    (transform.position - playerTransform.position).normalized;
+
+                float angle =
+                    Vector3.Angle(playerTransform.forward, directionToEnemy);
+
+                if (angle <= overrideAngle)
+                {
+                    Debug.Log("Interact");
+                    ShowOverrideProblem();
+                }
+            }
         }
 
         if (overridePanelUI != null)
