@@ -3,6 +3,8 @@ using UnityEngine;
 public class TriggerPointsScript : MonoBehaviour
 {
    [SerializeField] GameObject player;
+   [SerializeField] PlayerMovement  playerMovement;
+   [SerializeField] FuturisticPistol  futuristicPistol;
    EveTutorialScript eve;
     void Start()
     {
@@ -13,6 +15,11 @@ public class TriggerPointsScript : MonoBehaviour
     {
         if (other.gameObject == player)
         {
+            playerMovement.SetMovementState(false);
+            futuristicPistol.SetAimState(false);
+
+            Debug.Log("Next Step");
+
             eve.CompleteStep();
             gameObject.SetActive(false);
         }

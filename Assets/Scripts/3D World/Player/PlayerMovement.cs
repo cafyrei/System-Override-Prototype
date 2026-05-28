@@ -36,6 +36,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 externalVelocity;
     private float verticalVelocity;
     private float currentSpeed;
+    private bool canMove = true;
 
     private void Awake()
     {
@@ -61,7 +62,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        Vector2 move = input.Move;
+        Vector2 move = canMove ? input.Move : Vector2.zero;
 
         Vector3 direction = Vector3.zero;
 
@@ -104,7 +105,7 @@ public class PlayerMovement : MonoBehaviour
 
                 if (footstepTimer <= 0f)
                 {
-                    SoundManager.PlaySound(SoundType.LOCOMOTION, Random.Range(0.5f,1f));
+                    SoundManager.PlaySound(SoundType.LOCOMOTION, Random.Range(0.5f, 1f));
 
                     footstepTimer = input.Sprint
                         ? footstepInterval * 0.6f
@@ -121,13 +122,13 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Jumping
-        if (input.Jump && controller.isGrounded)
+        if (canMove && input.Jump && controller.isGrounded)
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
             hasJumped = true;
 
-            SoundManager.PlaySound(SoundType.JUMP, Random.Range(0.5f,1f));
+            SoundManager.PlaySound(SoundType.JUMP, Random.Range(0.5f, 1f));
 
             animator.SetTrigger("Jump");
         }
@@ -136,7 +137,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (justLanded && hasJumped)
         {
-        SoundManager.PlaySound(SoundType.LAND, Random.Range(0.5f,1f));
+            SoundManager.PlaySound(SoundType.LAND, Random.Range(0.5f, 1f));
 
             hasJumped = false;
         }
@@ -200,31 +201,13 @@ public class PlayerMovement : MonoBehaviour
         return dir.sqrMagnitude > 0.01f ? dir.normalized : transform.forward;
     }
 
-    public void SetMovementState(bool canMove)
+    public void SetMovementState(bool state)
     {
-        this.enabled = canMove;
-
-        if (inputAxisController != null)
-        {
-            inputAxisController.enabled = canMove;
-        }
-
-        Cursor.visible = !canMove;
-        
-        Cursor.lockState = canMove ? CursorLockMode.Locked : CursorLockMode.None;
+        canMove = state;
 
         if (!canMove)
         {
-            currentSpeed = 0f;
-            externalVelocity = Vector3.zero;
-            verticalVelocity = controller.isGrounded ? -2f : 0f;
-        }
-
-        if (animator != null)
-        {
-            animator.SetFloat("Vertical", 0f);
-            animator.SetFloat("Horizontal", 0f);
-            animator.SetBool("Run", false);
+            cameraSwitcher.isAiming = false;
         }
     }
 }

@@ -12,10 +12,12 @@ public class FuturisticPistol : MonoBehaviour
     private PlayerInputHandler inputHandler;
     private PlayerCombat combat;
     private Animator animator;
-
+    public bool canAim = true;
     private float nextFireTime;
-
     bool isAiming;
+
+    // Gun Event
+    public event System.Action OnShoot;
 
     [Header("Crosshair and Arm Rigging")]
     [SerializeField] Rig aimRig;
@@ -32,32 +34,47 @@ public class FuturisticPistol : MonoBehaviour
 
     void Update()
     {
-        if (inputHandler.AimHeld && !isAiming)
-        {
+        bool aimInput = canAim && inputHandler.AimHeld;
+
+        if (aimInput && !isAiming)
             SoundManager.PlaySound(SoundType.AIM, 0.3f);
-        }
-        
-        isAiming = inputHandler.AimHeld;
 
-        animator.SetBool("Aim", inputHandler.AimHeld);
+        isAiming = aimInput;
 
-        aimRig.weight = inputHandler.AimHeld ? 1f : 0f;
+        animator.SetBool("Aim", aimInput);
+        aimRig.weight = aimInput ? 1f : 0f;
 
-        if (inputHandler.AimHeld && Time.time >= nextFireTime && inputHandler.Attack)
+        float remaining = nextFireTime - Time.time;
+        image.fillAmount = Mathf.Clamp(remaining, 0f, 1f);
+
+        if (!canAim)
+            return;
+
+        if (aimInput && Time.time >= nextFireTime && inputHandler.Attack)
         {
             animator.SetTrigger("Shoot");
             SoundManager.PlaySound(SoundType.SHOOT);
             Shoot();
 
-            float finalFireRate = baseFireRate / combat.attackSpeed;
+            OnShoot?.Invoke();
 
+            float finalFireRate = baseFireRate / combat.attackSpeed;
             nextFireTime = Time.time + finalFireRate;
         }
-
-        float remaining = nextFireTime - Time.time;
-        image.fillAmount = Mathf.Clamp(remaining, 0f, 1f);
     }
 
+    public void SetAimState(bool state)
+    {
+        canAim = state;
+
+        if (!canAim)
+        {
+            isAiming = false;
+
+            animator.SetBool("Aim", false);
+            aimRig.weight = 0f;
+        }
+    }
     void Shoot()
     {
         Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
