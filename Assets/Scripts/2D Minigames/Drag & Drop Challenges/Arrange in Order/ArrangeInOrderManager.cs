@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using System.Collections;  
+using System.Collections;
 
 public class ArrangeInOrderManager : MonoBehaviour
 {
@@ -15,6 +15,7 @@ public class ArrangeInOrderManager : MonoBehaviour
     [SerializeField] private float timeLimit = 30f;
     private PlayerMovement player;
 
+    private string doorToOpenID;
     private readonly List<ItemSlotPuzzle1> slots = new();
 
     private float currentTime;
@@ -25,7 +26,7 @@ public class ArrangeInOrderManager : MonoBehaviour
         if (puzzlePanel == null)
         {
             Debug.LogError("[ArrangeInOrderManager] PuzzlePanel reference is missing in the Inspector!");
-            return; 
+            return;
         }
 
         Transform timerTransform = puzzlePanel.transform.Find("Timer");
@@ -126,6 +127,16 @@ public class ArrangeInOrderManager : MonoBehaviour
             return;
 
         bool success = CheckWinCondition();
+
+        if (success)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+
+            DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
+            // Debug.Log("Door Open");
+        }
+
         StartCoroutine(EndPuzzleRoutine(success));
     }
 
@@ -173,6 +184,7 @@ public class ArrangeInOrderManager : MonoBehaviour
         }
 
         Debug.Log("[ArrangeInOrderManager] Puzzle completed successfully.");
+
         yield return new WaitForSecondsRealtime(0.8f);
 
         if (puzzlePanel != null) puzzlePanel.SetActive(false);

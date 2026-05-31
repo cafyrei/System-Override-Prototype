@@ -1,11 +1,15 @@
+using System;
 using UnityEngine;
 
 public class PuzzleInteract : MonoBehaviour, IInteractable
 {
     [SerializeField] private string puzzleSceneName;
+    [SerializeField] private string doorToOpenID;
 
     public void Interact()
     {
+        PuzzleSession.doorToOpenID = doorToOpenID;
+
         PlayerMovement player =
             FindAnyObjectByType<PlayerMovement>();
 
@@ -19,11 +23,10 @@ public class PuzzleInteract : MonoBehaviour, IInteractable
 
         if (transition != null)
         {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
             transition.LoadScene(puzzleSceneName);
-        }
-        else
-        {
-            Debug.LogError("SceneTransition not found!");
         }
     }
 }

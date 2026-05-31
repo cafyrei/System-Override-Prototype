@@ -633,6 +633,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArrangeInOrderManager
   timerText: {fileID: 1501933910}
   puzzlePanel: {fileID: 1951846206}
+  door: {fileID: 0}
   timeLimit: 30
 --- !u!4 &1792564367
 Transform:
@@ -657,6 +658,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 84170405}
     m_Modifications:
+    - target: {fileID: 1430206721144164060, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.71725
+      objectReference: {fileID: 0}
+    - target: {fileID: 1430206721144164060, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.71725
+      objectReference: {fileID: 0}
+    - target: {fileID: 1430206721144164060, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.71725
+      objectReference: {fileID: 0}
+    - target: {fileID: 1430206721144164060, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -120
+      objectReference: {fileID: 0}
     - target: {fileID: 1946930238401040405, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: defaultCursor
       value: 
@@ -665,6 +682,22 @@ PrefabInstance:
       propertyPath: draggingCursor
       value: 
       objectReference: {fileID: 2800000, guid: 46ee256e01dbaa14d97c2772d2760bb8, type: 3}
+    - target: {fileID: 2015180955035139337, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.35635492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2015180955035139337, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.7170435
+      objectReference: {fileID: 0}
+    - target: {fileID: 2015180955035139337, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.72612
+      objectReference: {fileID: 0}
+    - target: {fileID: 2015180955035139337, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 172
+      objectReference: {fileID: 0}
     - target: {fileID: 3262468971263811650, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_Name
       value: Tutorial-Question

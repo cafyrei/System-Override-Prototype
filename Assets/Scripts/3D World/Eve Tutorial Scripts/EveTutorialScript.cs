@@ -11,9 +11,14 @@ public class EveTutorialScript : MonoBehaviour
     [SerializeField] FuturisticPistol futuristicPistol;
     [SerializeField] CinemachineBrain mainCamera;
 
+    [Header("Canvas")]
+    [SerializeField] Canvas canvas;
 
     [Header("Images")]
     [SerializeField] GameObject[] Images;
+
+    [Header("Tutorial Waypoints")]
+    [SerializeField] Transform[] tutorialPoints;
 
     [Header("Cinemachine Camera")]
     [SerializeField] CinemachineCamera cinemachineCamera;
@@ -21,19 +26,20 @@ public class EveTutorialScript : MonoBehaviour
     [Header("Initialize Tutorial")]
     [SerializeField] GameObject dialogue;
 
-    int index = 0;
-    NavMeshAgent agent;
-    PlayerInputHandler input;
+    private int index = 0;
+    private int tutorialIndex = 0;
+    private NavMeshAgent agent;
+    private PlayerInputHandler input;
 
-    bool stepCompleted;
-    bool firstStepDone = false;
-    float maintainDistance = 5f;
-
+    private bool stepCompleted;
+    private bool firstStepDone = false;
+    private bool isShowingPoster = false;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         input = FindAnyObjectByType<PlayerInputHandler>();
+
         cinemachineCamera.Priority = 0;
     }
 
@@ -47,150 +53,157 @@ public class EveTutorialScript : MonoBehaviour
         futuristicPistol.OnShoot -= HandleShoot;
     }
 
+    void Update()
+    {
+        if (dialogue.activeInHierarchy)
+            return;
+
+        LookAtPlayer();
+
+        if (!firstStepDone)
+        {
+            firstStepDone = true;
+            StartCoroutine(FocusOnPoster(true));
+        }
+
+        switch (index)
+        {
+            // Move (WASD)
+            case 0:
+                if (stepCompleted)
+                    NextStep();
+                break;
+
+            // Jump
+            case 1:
+                if (stepCompleted)
+                    NextStep();
+                break;
+
+            // Aim and Shoot
+            case 2:
+                if (stepCompleted)
+                    NextStep();
+                break;
+
+            // Sprint
+            case 3:
+                if (stepCompleted)
+                    NextStep();
+                break;
+
+            // Open Skill UI
+            case 4:
+                if (stepCompleted)
+                    NextStep();
+                break;
+
+            // Cast Skill
+            case 5:
+                if (stepCompleted)
+                    NextStep();
+                break;
+
+            // Interact
+            case 6:
+                if (input.InteractTap)
+                    NextStep();
+                break;
+        }
+    }
+
     void HandleShoot()
     {
-        if (index != 2) return;
-        if (!stepCompleted) return;
+        if (index != 2)
+            return;
 
-        // NextStep();
+        CompleteStep();
     }
 
-    void FixedUpdate()
+    public void CompleteStep()
     {
-        // Get Distance between Eve and Player
-        float distance = Vector3.Distance(agent.transform.position, player.position);
-
-        if (distance > maintainDistance)
-        {
-            agent.SetDestination(player.position);
-        }
-        else
-        {
-            agent.ResetPath();
-        }
-
-        if (!dialogue.activeInHierarchy)
-        {
-            if (!firstStepDone)
-            {
-                firstStepDone = true;
-                StartCoroutine(FocusOnPoster(true));
-
-            }
-
-            switch (index)
-            {
-                // WASD
-                case 0:
-                    {
-                        if (stepCompleted)
-                            NextStep();
-                        break;
-                    }
-                // JUMP
-                case 1:
-                    {
-                        Debug.Log("Jump Done");
-                        if (stepCompleted)
-                        {
-                            Debug.Log("Next Aim Shoot");
-                            NextStep();
-                        }
-                        break;
-                    }
-                // Aim and Shoot
-                case 2:
-                    {
-                        if (stepCompleted)
-                        {
-                            NextStep();
-                        }
-                        break;
-                    }
-                // Run
-                case 3:
-                    {
-                        Debug.Log("Sprint ANim");
-                        if (stepCompleted)
-                            NextStep();
-                        break;
-                    }
-                // Open Skill UI
-                case 4:
-                    {
-                        if (stepCompleted)
-                            NextStep();
-                        break;
-                    }
-                // Cast Skill
-                case 5:
-                    {
-                        if (stepCompleted)
-                            NextStep();
-                        break;
-                    }
-                // Interact
-                case 6:
-                    {
-                        if (input.InteractTap) // Will change condition soon
-                            NextStep();
-                        break;
-                    }
-            }
-        }
+        Debug.Log("Step Completed");
+        stepCompleted = true;
     }
 
-    public void CompleteStep() => stepCompleted = true;
     void NextStep()
     {
-        Debug.Log("Index Up");
+        if (isShowingPoster)
+            return;
+
         index++;
+
         stepCompleted = false;
 
-        if (index != Images.Length)
-            StartCoroutine(FocusOnPoster());
+        if (tutorialPoints.Length > index)
+        {
+            agent.SetDestination(tutorialPoints[index].position);
+        }
 
         SwitchImage();
+
+        if (index < Images.Length)
+        {
+            StartCoroutine(FocusOnPoster());
+        }
+    }
+
+    void LookAtPlayer()
+    {
+        if (player == null) return;
+
+        Vector3 direction = player.position - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.001f) return;
+
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
     }
 
     void SwitchImage()
     {
         for (int i = 0; i < Images.Length; i++)
         {
-            if (index == i)
-            {
-                Images[i].SetActive(true);
-            }
-            else
-            {
-                Images[i].SetActive(false);
-            }
+            Images[i].SetActive(i == index);
         }
     }
 
-    // This focuses the camera on the poster held by Eve
     IEnumerator FocusOnPoster(bool isFirstPoster = false)
     {
-        // For the first poster, the camera will not be given an allowance
+        isShowingPoster = true;
+
         if (!isFirstPoster)
         {
-            yield return new WaitForSeconds(0.5f); // Gives allowance to players to avoid suddent camera shift
+            yield return new WaitForSeconds(0.5f);
         }
 
-        // Change the camera priority to focus on Eve's poster
-        mainCamera.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.EaseInOut, 2f);
         playerMovement.SetMovementState(false);
         futuristicPistol.SetAimState(false);
+
+        mainCamera.DefaultBlend =
+            new CinemachineBlendDefinition(
+                CinemachineBlendDefinition.Styles.EaseInOut,
+                2f);
+
         cinemachineCamera.Priority = 3;
 
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(3f);
 
         cinemachineCamera.Priority = 0;
 
         yield return new WaitForSeconds(1.5f);
 
-        mainCamera.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.EaseInOut, 0.05f);
+        mainCamera.DefaultBlend =
+            new CinemachineBlendDefinition(
+                CinemachineBlendDefinition.Styles.EaseInOut,
+                0.05f);
+
         playerMovement.SetMovementState(true);
         futuristicPistol.SetAimState(true);
+
+        canvas.gameObject.SetActive(true);
+
+        isShowingPoster = false;
     }
 }
