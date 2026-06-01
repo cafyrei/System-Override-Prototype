@@ -16,7 +16,7 @@ public class EnterBuilding : MonoBehaviour
     // [SerializeField] Material gateMaterial;
     [SerializeField] private string doorToOpenID;
 
-    private static string activeBuildingID;
+    public static string activeBuildingID;
     PlayerMovement playerMovement;
 
     void Start()
@@ -98,13 +98,15 @@ public class EnterBuilding : MonoBehaviour
             DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
 
             // lock the mouse
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
         else
         {
             Debug.Log("Challenge not completed. Player can try again.");
             isLoading = false;
         }
+
+        gameObject.SetActive(false);
     }
 }

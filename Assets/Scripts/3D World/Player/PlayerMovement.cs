@@ -18,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float walkSpeed = 5f;
     [SerializeField] private float sprintMultiplier = 1.5f;
     [SerializeField] private float acceleration = 10f;
-    public static bool canSprint = false;
+    public static bool canSprint = true;
 
     [Header("Gravity and Jump")]
     [SerializeField] private float gravity = -30f;

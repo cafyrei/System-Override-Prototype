@@ -50,7 +50,7 @@ public class PuzzleValidator : MonoBehaviour
 
         if (isEverythingCorrect)
         {
-            enemyAI.OverrideForDuration(55f);
+            enemyAI.OverrideForDuration(15f);
             Debug.Log("Enemy Override");
         }
         else

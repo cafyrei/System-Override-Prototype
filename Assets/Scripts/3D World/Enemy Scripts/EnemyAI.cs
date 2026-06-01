@@ -32,7 +32,8 @@ public class EnemyAI : MonoBehaviour
     public float attackRange = 1.8f;
     public float stopDistance = 2.2f;
     public int attackType; // 0 for Melee, 1 for Ranged
-    [SerializeField] Transform bulletLocation; // If enemy is melee, these two will be null
+    // If enemy is melee, these two will be null
+    [SerializeField] Transform bulletLocation;
     [SerializeField] GameObject bulletPrefab;
 
     [Header("Detection Ranges")]
@@ -53,6 +54,9 @@ public class EnemyAI : MonoBehaviour
     [Header("Override Settings")]
     [SerializeField] private float overrideAngle = 45f;
     [SerializeField] private float overrideRange = 3f;
+
+    [Header("Override Duration Visual")]
+    [SerializeField] Image image;
 
 
     [SerializeField] private CinemachineCamera cinemachineCamera;
@@ -91,6 +95,8 @@ public class EnemyAI : MonoBehaviour
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
         if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
+
+        image.gameObject.SetActive(false);
 
         navAgent.stoppingDistance = attackRange;
     }
@@ -221,6 +227,7 @@ public class EnemyAI : MonoBehaviour
     IEnumerator OverrideRoutine(float duration)
     {
         isOverridden = true;
+        image.gameObject.SetActive(true);
 
         enemyHealth.CancelHazeForOverride();
 
@@ -230,7 +237,15 @@ public class EnemyAI : MonoBehaviour
         animator.SetBool("Walk", false);
         animator.SetBool("Run", false);
 
-        yield return new WaitForSeconds(duration);
+        // Override Duration
+        float durationTime = duration;
+
+        while (durationTime > 0)
+        {
+            durationTime -= Time.deltaTime;
+            image.fillAmount = durationTime / duration;
+            yield return null;
+        }
 
         isOverridden = false;
         enemyHealth.Die();

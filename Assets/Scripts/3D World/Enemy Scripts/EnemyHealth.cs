@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemyHealth : MonoBehaviour
 {
@@ -10,6 +11,9 @@ public class EnemyHealth : MonoBehaviour
     [Header("Enemy Status")]
     public bool isHazed;
     public bool isDead;
+
+    [Header("Health Point HUD")]
+    [SerializeField] Image healthBar;
 
     private Animator animator;
     private Coroutine hazedCoroutine;
@@ -28,6 +32,13 @@ public class EnemyHealth : MonoBehaviour
         {
             StatusChecker();
         }
+
+        if (enemyAI.isOverridden) {
+            healthBar.fillAmount = 0f;
+            return;
+        }
+
+        healthBar.fillAmount = currentHealth / maxHealth;
     }
 
     public void TakeDamage(float damage)
