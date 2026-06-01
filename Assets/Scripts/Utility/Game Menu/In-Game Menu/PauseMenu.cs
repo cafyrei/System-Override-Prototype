@@ -54,8 +54,8 @@ public class PauseMenu : MonoBehaviour
         HideAllPanels();
         objectiveTemplate = FindAnyObjectByType<ObjectiveTemplate>();
 
-        objectiveName.text = objectiveTemplate.objectiveName;
-        objectiveDescription.text = objectiveTemplate.objectiveDescription;
+        // objectiveName.text = objectiveTemplate.objectiveName;
+        // objectiveDescription.text = objectiveTemplate.objectiveDescription;
 
     }
 

@@ -7,13 +7,13 @@ using Unity.Cinemachine;
 
 public class EnemyAI : MonoBehaviour
 {
-    #region Variable Declarations 
+    #region Variable Declarations
 
     [Header("References")]
-    [SerializeField] NavMeshAgent navAgent;
     [SerializeField] Transform playerTransform;
-    [SerializeField] Animator animator;
-    [SerializeField] EnemyHealth enemyHealth;
+    NavMeshAgent navAgent;
+    Animator animator;
+    EnemyHealth enemyHealth;
 
     [Header("Layers")]
     [SerializeField] LayerMask terrainLayer;
@@ -57,8 +57,8 @@ public class EnemyAI : MonoBehaviour
 
     [SerializeField] private CinemachineCamera cinemachineCamera;
 
-    [SerializeField] PlayerInputHandler playerInput;
-    [SerializeField] PlayerMovement playerMovement;
+    PlayerInputHandler playerInput;
+    PlayerMovement playerMovement;
 
     [Header("Companion Target System")]
     [SerializeField] private Transform companionTargetEnemy;
@@ -83,11 +83,22 @@ public class EnemyAI : MonoBehaviour
             canvas.worldCamera = Camera.main;
         }
 
+        // cinemachineCamera = GetComponentInChildren<CinemachineCamera>();
+        navAgent = GetComponentInChildren<NavMeshAgent>();
+        animator = GetComponentInChildren<Animator>();
+        enemyHealth = GetComponentInChildren<EnemyHealth>();
+
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
         if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
 
         navAgent.stoppingDistance = attackRange;
+    }
+
+    void Start()
+    {
+        playerInput = FindAnyObjectByType<PlayerInputHandler>();
+        playerMovement = FindAnyObjectByType<PlayerMovement>();
     }
 
     void Update()
@@ -138,6 +149,8 @@ public class EnemyAI : MonoBehaviour
     }
     public void ShowOverrideProblem()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         Debug.Log("Camera Transfer");
         cinemachineCamera.Priority = 5;
 
@@ -158,7 +171,8 @@ public class EnemyAI : MonoBehaviour
     public void OverrideForDuration(float duration)
     {
         StopAllCoroutines();
-
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         overrideSolutionUI.SetActive(false);
         Time.timeScale = 1f;
         cinemachineCamera.Priority = 0;
@@ -195,6 +209,7 @@ public class EnemyAI : MonoBehaviour
 
     public void Cancel()
     {
+        Cursor.lockState = CursorLockMode.Locked;
         wantToOverride = false;
         cinemachineCamera.Priority = 0;
         Time.timeScale = 1f;
