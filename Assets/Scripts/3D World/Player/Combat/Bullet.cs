@@ -47,6 +47,7 @@ public class Bullet : MonoBehaviour
                 case TargetZone.ZoneType.Bullseye:
                     ++bullseyeHit;
                     message = "BULLSEYE";
+                    ObjectiveManager.Instance.AddProgress(1);
                     break;
 
                 case TargetZone.ZoneType.Good:

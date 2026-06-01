@@ -20,6 +20,8 @@ public class TriggerPointsScript : MonoBehaviour
 
             Debug.Log("Next Step");
 
+            ObjectiveManager.Instance.NextObjective();
+
             eve.CompleteStep();
             gameObject.SetActive(false);
         }
