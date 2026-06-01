@@ -14,6 +14,7 @@ public class EnemyAI : MonoBehaviour
     NavMeshAgent navAgent;
     Animator animator;
     EnemyHealth enemyHealth;
+    Rigidbody rb;
 
     [Header("Layers")]
     [SerializeField] LayerMask terrainLayer;
@@ -68,6 +69,8 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private Transform companionTargetEnemy;
     [SerializeField] private float companionScanRadius = 15f;
 
+    private bool isBeingPulled;
+
     #endregion
 
     void Awake()
@@ -88,9 +91,9 @@ public class EnemyAI : MonoBehaviour
         }
 
         // cinemachineCamera = GetComponentInChildren<CinemachineCamera>();
-        navAgent = GetComponentInChildren<NavMeshAgent>();
-        animator = GetComponentInChildren<Animator>();
-        enemyHealth = GetComponentInChildren<EnemyHealth>();
+        animator = GetComponent<Animator>();
+        enemyHealth = GetComponent<EnemyHealth>();
+        rb = GetComponent<Rigidbody>();
 
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
@@ -110,6 +113,7 @@ public class EnemyAI : MonoBehaviour
     void Update()
     {
         if (enemyHealth.isDead) return;
+        if (isBeingPulled) return;
 
         if (enemyHealth.isHazed && playerInput != null && playerInput.InteractTap)
         {
@@ -481,5 +485,62 @@ public class EnemyAI : MonoBehaviour
     void Shoot()
     {
         Instantiate(bulletPrefab, bulletLocation.position, bulletLocation.rotation);
+    }
+
+    public void ApplyPull(Vector3 targetPosition, float force, float duration = 0.5f)
+    {
+    StartCoroutine(PullRoutine(targetPosition, force, duration));
+    }
+
+    private IEnumerator PullRoutine(Vector3 targetPosition, float force, float duration)
+    {
+        if (enemyHealth.isDead || isOverridden)
+            yield break;
+
+        navAgent.enabled = false;
+
+        rb.isKinematic = false;
+        rb.linearVelocity = Vector3.zero;
+
+        Vector3 direction = (targetPosition - transform.position).normalized;
+
+        rb.AddForce(direction * force, ForceMode.Impulse);
+
+        yield return new WaitForSeconds(duration);
+
+        rb.linearVelocity = Vector3.zero;
+        rb.isKinematic = true;
+
+        Vector3 currentPos = transform.position;
+
+        navAgent.enabled = true;
+        navAgent.Warp(currentPos);
+    }
+
+    public void Launch(Vector3 force, float duration)
+    {
+        StartCoroutine(LaunchRoutine(force, duration));
+    }
+
+    private IEnumerator LaunchRoutine(Vector3 force, float duration)
+    {
+        isBeingPulled = true;
+
+        navAgent.enabled = false;
+
+        rb.isKinematic = false;
+        rb.linearVelocity = Vector3.zero;
+
+        rb.AddForce(force, ForceMode.Impulse);
+
+        yield return new WaitForSeconds(duration);
+
+        rb.linearVelocity = Vector3.zero;
+        rb.isKinematic = true;
+
+        navAgent.enabled = true;
+        navAgent.Warp(transform.position);
+
+        isBeingPulled = false;
     }
 }

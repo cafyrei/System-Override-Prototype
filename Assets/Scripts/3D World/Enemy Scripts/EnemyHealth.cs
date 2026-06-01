@@ -33,11 +33,12 @@ public class EnemyHealth : MonoBehaviour
             StatusChecker();
         }
 
-        if (enemyAI.isOverridden) {
+        if (enemyAI.isOverridden)
+        {
             healthBar.fillAmount = 0f;
             return;
         }
-
+        
         healthBar.fillAmount = currentHealth / maxHealth;
     }
 
