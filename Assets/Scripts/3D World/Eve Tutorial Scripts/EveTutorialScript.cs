@@ -27,7 +27,6 @@ public class EveTutorialScript : MonoBehaviour
     [SerializeField] GameObject dialogue;
 
     private int index = 0;
-    private int tutorialIndex = 0;
     private NavMeshAgent agent;
     private PlayerInputHandler input;
 
@@ -37,6 +36,9 @@ public class EveTutorialScript : MonoBehaviour
 
     void Start()
     {
+        Bullet.bullseyeHit = 0;
+        PlayerMovement.canSprint = false;
+
         agent = GetComponent<NavMeshAgent>();
         input = FindAnyObjectByType<PlayerInputHandler>();
 
@@ -79,13 +81,19 @@ public class EveTutorialScript : MonoBehaviour
                 if (stepCompleted)
                     NextStep();
                 break;
-
             // Aim and Shoot
             case 2:
-                if (stepCompleted)
-                    NextStep();
+                Debug.Log("Tutorial Step 2");
+                Debug.Log("Bullseyes: " + Bullet.bullseyeHit);
+                Debug.Log("Step Completed: " + stepCompleted);
+                if (Bullet.bullseyeHit >= 5)
+                {
+                    if (stepCompleted)
+                        NextStep();
+                        
+                    PlayerMovement.canSprint = true;
+                }
                 break;
-
             // Sprint
             case 3:
                 if (stepCompleted)

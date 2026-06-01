@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.UI;
@@ -16,8 +17,8 @@ public class FuturisticPistol : MonoBehaviour
     private float nextFireTime;
     bool isAiming;
 
-    // Gun Event
     public event System.Action OnShoot;
+    private CinemachineCollisionImpulseSource impulseSource;
 
     [Header("Crosshair and Arm Rigging")]
     [SerializeField] Rig aimRig;
@@ -28,6 +29,8 @@ public class FuturisticPistol : MonoBehaviour
         inputHandler = GetComponentInParent<PlayerInputHandler>();
         combat = GetComponentInParent<PlayerCombat>();
         animator = GetComponentInParent<Animator>();
+
+        impulseSource = GetComponent<CinemachineCollisionImpulseSource>();
 
         image.fillAmount = 0f;
     }
@@ -78,5 +81,11 @@ public class FuturisticPistol : MonoBehaviour
     void Shoot()
     {
         Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+
+        if (impulseSource != null)
+        {
+            Debug.Log("IMPULSE!");
+            impulseSource.GenerateImpulse();
+        }
     }
 }

@@ -18,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float walkSpeed = 5f;
     [SerializeField] private float sprintMultiplier = 1.5f;
     [SerializeField] private float acceleration = 10f;
+    public static bool canSprint = false;
 
     [Header("Gravity and Jump")]
     [SerializeField] private float gravity = -30f;
@@ -157,8 +158,17 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Sprint
-        float targetSpeed = input.Sprint ? walkSpeed * sprintMultiplier : walkSpeed;
-        animator.SetBool("Run", input.Sprint && !direction.Equals(Vector3.zero));
+        float targetSpeed;
+
+        if (canSprint)
+        {
+            targetSpeed = input.Sprint ? walkSpeed * sprintMultiplier : walkSpeed;
+            animator.SetBool("Run", input.Sprint && !direction.Equals(Vector3.zero));
+        }
+        else
+        {
+            targetSpeed = walkSpeed;
+        }
 
         if (isMovingBackward)
         {

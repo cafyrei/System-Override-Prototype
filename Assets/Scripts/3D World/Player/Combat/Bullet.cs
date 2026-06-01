@@ -6,6 +6,8 @@ public class Bullet : MonoBehaviour
     public float lifeTime = 300f;
     private bool hasHit = false;
 
+    public static int bullseyeHit;
+
     void Start()
     {
         Destroy(gameObject, lifeTime);
@@ -43,6 +45,7 @@ public class Bullet : MonoBehaviour
             switch (targetZone.Zone)
             {
                 case TargetZone.ZoneType.Bullseye:
+                    ++bullseyeHit;
                     message = "BULLSEYE";
                     break;
 
