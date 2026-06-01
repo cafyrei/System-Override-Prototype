@@ -72,9 +72,9 @@ public class EveTutorialScript : MonoBehaviour
         {
             // Move (WASD)
             case 0:
-                if (stepCompleted)
-                    NextStep();
-                break;
+                    if (stepCompleted)
+                        NextStep();
+                    break;
 
             // Jump
             case 1:
@@ -143,11 +143,13 @@ public class EveTutorialScript : MonoBehaviour
 
         stepCompleted = false;
 
+        Debug.Log("Moving to Step " + index);
+
         if (tutorialPoints.Length > index)
         {
             agent.SetDestination(tutorialPoints[index].position);
         }
-
+        
         SwitchImage();
 
         if (index < Images.Length)
