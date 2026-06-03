@@ -64,6 +64,9 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private Transform companionTargetEnemy;
     [SerializeField] private float companionScanRadius = 15f;
 
+    [Header("Activation")]
+    public static bool isActive = false;
+
     #endregion
 
     void Awake()
@@ -103,6 +106,8 @@ public class EnemyAI : MonoBehaviour
 
     void Update()
     {
+        if (!isActive) return;
+
         if (enemyHealth.isDead) return;
 
         if (enemyHealth.isHazed && playerInput != null && playerInput.InteractTap)
@@ -155,7 +160,7 @@ public class EnemyAI : MonoBehaviour
         cinemachineCamera.Priority = 5;
 
         Time.timeScale = 0f;
-        
+
         overridePanelUI.SetActive(false);
         overrideProblemUI.SetActive(true);
 
@@ -467,4 +472,10 @@ public class EnemyAI : MonoBehaviour
     {
         Instantiate(bulletPrefab, bulletLocation.position, bulletLocation.rotation);
     }
+
+    void ActivateEnemy()
+    {
+        isActive = true;
+    }
+    
 }

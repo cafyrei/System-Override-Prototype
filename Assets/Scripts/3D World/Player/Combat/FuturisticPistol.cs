@@ -10,6 +10,8 @@ public class FuturisticPistol : MonoBehaviour
     public Transform firePoint;
     public float baseFireRate = 1f;
 
+    DummyHealth dummyHealth;
+
     private PlayerInputHandler inputHandler;
     private PlayerCombat combat;
     private Animator animator;
@@ -84,7 +86,6 @@ public class FuturisticPistol : MonoBehaviour
 
         if (impulseSource != null)
         {
-            Debug.Log("IMPULSE!");
             impulseSource.GenerateImpulse();
         }
     }

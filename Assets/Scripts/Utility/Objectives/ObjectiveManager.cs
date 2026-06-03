@@ -4,7 +4,6 @@ using System;
 public class ObjectiveManager : MonoBehaviour
 {
     public static ObjectiveManager Instance;
-
     public static event Action<ObjectiveData> OnObjectiveChanged;
 
     [SerializeField] private ObjectiveData[] objectives;

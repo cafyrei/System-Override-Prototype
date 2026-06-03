@@ -5,7 +5,6 @@ public class Bullet : MonoBehaviour
     public float speed = 50f;
     public float lifeTime = 300f;
     private bool hasHit = false;
-
     public static int bullseyeHit;
 
     void Start()
@@ -15,12 +14,14 @@ public class Bullet : MonoBehaviour
     }
     void OnTriggerEnter(Collider collision)
     {
+        Debug.Log("Hit: " + collision.name);
+
         if (hasHit) return;
+
+        hasHit = true;
 
         if (collision.CompareTag("Enemy"))
         {
-            hasHit = true;
-
             EnemyHealth health = collision.GetComponent<EnemyHealth>();
             EnemyAI enemyAI = collision.GetComponent<EnemyAI>();
 
@@ -28,9 +29,7 @@ public class Bullet : MonoBehaviour
                 return;
 
             if (health != null)
-            {
                 health.TakeDamage(20f);
-            }
 
             Destroy(gameObject);
             return;
@@ -38,14 +37,12 @@ public class Bullet : MonoBehaviour
 
         if (collision.TryGetComponent(out TargetZone targetZone))
         {
-            hasHit = true;
-            
             string message = "";
 
             switch (targetZone.Zone)
             {
                 case TargetZone.ZoneType.Bullseye:
-                    ++bullseyeHit;
+                    bullseyeHit++;
                     message = "BULLSEYE";
                     ObjectiveManager.Instance.AddProgress(1);
                     break;
@@ -57,6 +54,7 @@ public class Bullet : MonoBehaviour
                 case TargetZone.ZoneType.Far:
                     message = "HIT";
                     break;
+
                 case TargetZone.ZoneType.Missed:
                     message = "MISSED";
                     break;
@@ -68,6 +66,23 @@ public class Bullet : MonoBehaviour
             );
 
             Destroy(gameObject);
+            return;
         }
+
+        DummyHealth dummy = collision.GetComponentInParent<DummyHealth>();
+
+        if (dummy != null)
+        {
+            Debug.Log($"Dummy took damage");
+
+            dummy.TakeDamage(35f);
+            Destroy(gameObject);
+            return;
+        } else
+        {
+            Debug.Log("Dummy is NULL");
+        }
+
+        Destroy(gameObject);
     }
 }
