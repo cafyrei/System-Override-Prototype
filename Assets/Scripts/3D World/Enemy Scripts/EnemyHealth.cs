@@ -18,12 +18,14 @@ public class EnemyHealth : MonoBehaviour
     private Animator animator;
     private Coroutine hazedCoroutine;
     private EnemyAI enemyAI;
+    private Material material;
 
     void Start()
     {
         currentHealth = maxHealth;
         animator = GetComponent<Animator>();
         enemyAI = GetComponent<EnemyAI>();
+        material = GetComponentInChildren<Renderer>().material;
     }
 
     void Update()
@@ -52,6 +54,7 @@ public class EnemyHealth : MonoBehaviour
         {
             EnterHazedState();
         }
+        StartCoroutine(EnemyHit());
     }
 
     void StatusChecker()
@@ -107,5 +110,12 @@ public class EnemyHealth : MonoBehaviour
     {
         yield return new WaitForSeconds(3f);
         Destroy(gameObject);
+    }
+
+    IEnumerator EnemyHit()
+    {
+        material.SetColor("_BaseColor", Color.red);
+        yield return new WaitForSeconds(0.2f);
+        material.SetColor("_BaseColor", Color.white);
     }
 }
