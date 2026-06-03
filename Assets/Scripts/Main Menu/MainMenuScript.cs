@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 // THIS IS THE MAIN SCRIPT FOR MAIN MENU, THIS CONTAINS ALL THE BUTTON FUNCTIONS INSIDE THE MAIN MENU
@@ -12,15 +13,25 @@ public class MainMenuScript : MonoBehaviour
     {
         CloseAllPanels();
         mainMenuPanel.SetActive(true);
+
+        if (!PlayerPrefs.HasKey("stageNumber"))
+        {
+            PlayerPrefs.SetInt("stageNumber", 0);
+        }
     }
     public void StartGame()
     {
-        
+        // if player has not finished tutorial stage first
+        if (PlayerPrefs.GetFloat("stageNumber") > 0)
+        {
+            
+        }
     }
 
     public void PlayTutorial()
     {
-        
+        CloseAllPanels();
+        LoadingScreen.Instance.SwitchToScene("Tutorial Stage 1");
     }
 
     public void Learn()
