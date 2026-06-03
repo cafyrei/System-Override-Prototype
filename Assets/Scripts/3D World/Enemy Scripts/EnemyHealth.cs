@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemyHealth : MonoBehaviour
 {
@@ -11,15 +12,26 @@ public class EnemyHealth : MonoBehaviour
     public bool isHazed;
     public bool isDead;
 
+    [Header("Health Point HUD")]
+    [SerializeField] Image healthBar;
+
     private Animator animator;
     private Coroutine hazedCoroutine;
     private EnemyAI enemyAI;
+    private Material material;
 
     void Start()
     {
         currentHealth = maxHealth;
         animator = GetComponent<Animator>();
         enemyAI = GetComponent<EnemyAI>();
+        material = GetComponentInChildren<Renderer>().material;
+        
+        if(null == healthBar)
+        {
+            Debug.LogError("Health bar reference is missing on " + gameObject.name);
+        }
+        
     }
 
     void Update()
@@ -28,6 +40,14 @@ public class EnemyHealth : MonoBehaviour
         {
             StatusChecker();
         }
+
+        if (enemyAI.isOverridden)
+        {
+            healthBar.fillAmount = 0f;
+            return;
+        }
+        
+        healthBar.fillAmount = currentHealth / maxHealth;
     }
 
     public void TakeDamage(float damage)
@@ -40,6 +60,7 @@ public class EnemyHealth : MonoBehaviour
         {
             EnterHazedState();
         }
+        StartCoroutine(EnemyHit());
     }
 
     void StatusChecker()
@@ -95,5 +116,12 @@ public class EnemyHealth : MonoBehaviour
     {
         yield return new WaitForSeconds(3f);
         Destroy(gameObject);
+    }
+
+    IEnumerator EnemyHit()
+    {
+        material.SetColor("_BaseColor", Color.red);
+        yield return new WaitForSeconds(0.2f);
+        material.SetColor("_BaseColor", Color.white);
     }
 }

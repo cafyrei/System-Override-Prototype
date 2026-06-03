@@ -14,6 +14,7 @@ public class EnemyAI : MonoBehaviour
     NavMeshAgent navAgent;
     Animator animator;
     EnemyHealth enemyHealth;
+    Rigidbody rb;
 
     [Header("Layers")]
     [SerializeField] LayerMask terrainLayer;
@@ -32,7 +33,8 @@ public class EnemyAI : MonoBehaviour
     public float attackRange = 1.8f;
     public float stopDistance = 2.2f;
     public int attackType; // 0 for Melee, 1 for Ranged
-    [SerializeField] Transform bulletLocation; // If enemy is melee, these two will be null
+    // If enemy is melee, these two will be null
+    [SerializeField] Transform bulletLocation;
     [SerializeField] GameObject bulletPrefab;
 
     [Header("Detection Ranges")]
@@ -54,6 +56,9 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float overrideAngle = 45f;
     [SerializeField] private float overrideRange = 3f;
 
+    [Header("Override Duration Visual")]
+    [SerializeField] Image image;
+
 
     [SerializeField] private CinemachineCamera cinemachineCamera;
 
@@ -66,6 +71,7 @@ public class EnemyAI : MonoBehaviour
 
     [Header("Activation")]
     public static bool isActive = false;
+    private bool isBeingPulled;
 
     #endregion
 
@@ -87,13 +93,15 @@ public class EnemyAI : MonoBehaviour
         }
 
         // cinemachineCamera = GetComponentInChildren<CinemachineCamera>();
-        navAgent = GetComponentInChildren<NavMeshAgent>();
-        animator = GetComponentInChildren<Animator>();
-        enemyHealth = GetComponentInChildren<EnemyHealth>();
+        animator = GetComponent<Animator>();
+        enemyHealth = GetComponent<EnemyHealth>();
+        rb = GetComponent<Rigidbody>();
 
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
         if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
+
+        image.gameObject.SetActive(false);
 
         navAgent.stoppingDistance = attackRange;
     }
@@ -109,6 +117,7 @@ public class EnemyAI : MonoBehaviour
         if (!isActive) return;
 
         if (enemyHealth.isDead) return;
+        if (isBeingPulled) return;
 
         if (enemyHealth.isHazed && playerInput != null && playerInput.InteractTap)
         {
@@ -226,6 +235,7 @@ public class EnemyAI : MonoBehaviour
     IEnumerator OverrideRoutine(float duration)
     {
         isOverridden = true;
+        image.gameObject.SetActive(true);
 
         enemyHealth.CancelHazeForOverride();
 
@@ -235,7 +245,15 @@ public class EnemyAI : MonoBehaviour
         animator.SetBool("Walk", false);
         animator.SetBool("Run", false);
 
-        yield return new WaitForSeconds(duration);
+        // Override Duration
+        float durationTime = duration;
+
+        while (durationTime > 0)
+        {
+            durationTime -= Time.deltaTime;
+            image.fillAmount = durationTime / duration;
+            yield return null;
+        }
 
         isOverridden = false;
         enemyHealth.Die();
@@ -478,4 +496,60 @@ public class EnemyAI : MonoBehaviour
         isActive = true;
     }
     
+    public void ApplyPull(Vector3 targetPosition, float force, float duration = 0.5f)
+    {
+    StartCoroutine(PullRoutine(targetPosition, force, duration));
+    }
+
+    private IEnumerator PullRoutine(Vector3 targetPosition, float force, float duration)
+    {
+        if (enemyHealth.isDead || isOverridden)
+            yield break;
+
+        navAgent.enabled = false;
+
+        rb.isKinematic = false;
+        rb.linearVelocity = Vector3.zero;
+
+        Vector3 direction = (targetPosition - transform.position).normalized;
+
+        rb.AddForce(direction * force, ForceMode.Impulse);
+
+        yield return new WaitForSeconds(duration);
+
+        rb.linearVelocity = Vector3.zero;
+        rb.isKinematic = true;
+
+        Vector3 currentPos = transform.position;
+
+        navAgent.enabled = true;
+        navAgent.Warp(currentPos);
+    }
+
+    public void Launch(Vector3 force, float duration)
+    {
+        StartCoroutine(LaunchRoutine(force, duration));
+    }
+
+    private IEnumerator LaunchRoutine(Vector3 force, float duration)
+    {
+        isBeingPulled = true;
+
+        navAgent.enabled = false;
+
+        rb.isKinematic = false;
+        rb.linearVelocity = Vector3.zero;
+
+        rb.AddForce(force, ForceMode.Impulse);
+
+        yield return new WaitForSeconds(duration);
+
+        rb.linearVelocity = Vector3.zero;
+        rb.isKinematic = true;
+
+        navAgent.enabled = true;
+        navAgent.Warp(transform.position);
+
+        isBeingPulled = false;
+    }
 }

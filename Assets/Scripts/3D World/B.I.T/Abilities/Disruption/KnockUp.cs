@@ -47,21 +47,18 @@ public class KnockbackAoEAbility : ActiveAbility
 
         foreach (var enemy in enemies)
         {
-            Rigidbody rb = enemy.GetComponent<Rigidbody>();
-            if (rb == null) continue;
+            EnemyAI ai = enemy.GetComponentInParent<EnemyAI>();
 
-            // Direction away from player (pure radial knockback)
+            if (ai == null)
+                continue;
+
             Vector3 dir = (enemy.transform.position - center).normalized;
 
-            // Reset for consistent behavior
-            rb.linearVelocity = Vector3.zero;
-            rb.isKinematic = false;
+            Vector3 launchForce =
+                (dir * outwardForce) +
+                (Vector3.up * upwardForce);
 
-            Vector3 force = (dir * outwardForce) + (Vector3.up * upwardForce);
-
-            rb.AddForce(force, ForceMode.Impulse);
-
-            StartCoroutine(HandleLanding(enemy.gameObject, rb));
+            ai.Launch(launchForce, 1f);
         }
     }
 

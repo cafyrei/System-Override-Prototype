@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class GoalZone : MonoBehaviour
 {
-    [SerializeField] private string buildingID = "Building1";
+    private string buildingID => EnterBuilding.activeBuildingID;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {

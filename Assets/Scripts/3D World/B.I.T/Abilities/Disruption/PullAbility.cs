@@ -16,17 +16,17 @@ public class PullAbility : ActiveAbility
         cooldown = 12f;
     }
 
-public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
-{
-    player = movement.transform;
-
-    if (input.Ability1Tap && CanUse())
+    public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
     {
-        Debug.Log("Pull Ability Casted");
-        StartCoroutine(PullWithDelay(movement));
-        Execute();
+        player = movement.transform;
+
+        if (input.Ability1Tap && CanUse())
+        {
+            Debug.Log("Pull Ability Casted");
+            StartCoroutine(PullWithDelay(movement));
+            Execute();
+        }
     }
-}
 
     private IEnumerator PullWithDelay(PlayerMovement movement)
     {
@@ -38,14 +38,16 @@ public override void TryExecute(PlayerInputHandler input, PlayerMovement movemen
 
         foreach (var enemy in enemies)
         {
-            Rigidbody rb = enemy.GetComponent<Rigidbody>();
-            if (rb != null)
+            EnemyAI enemyAI = enemy.GetComponent<EnemyAI>();
+
+            if (enemyAI != null)
             {
-                Vector3 dir = (center - enemy.transform.position).normalized;
-                rb.AddForce(dir * force, ForceMode.Impulse);
+                enemyAI.ApplyPull(center, force);
             }
         }
     }
+
+    
 
     void OnDrawGizmosSelected()
     {
