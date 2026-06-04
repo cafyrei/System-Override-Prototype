@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class ObjectiveUI : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI objectiveNameText;
-    [SerializeField] private TextMeshProUGUI objectiveDescriptionText;
+    [SerializeField] public TextMeshProUGUI objectiveNameText;
+    [SerializeField] public TextMeshProUGUI objectiveDescriptionText;
 
     private void OnEnable()
     {

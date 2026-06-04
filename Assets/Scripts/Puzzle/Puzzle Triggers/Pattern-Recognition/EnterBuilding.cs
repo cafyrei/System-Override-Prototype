@@ -96,6 +96,7 @@ public class EnterBuilding : MonoBehaviour
             // Activate camera again as player goes back to main world
             camera.SetActive(true);
             DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
+            ObjectiveManager.Instance.NextObjective();
 
             // lock the mouse
             Cursor.lockState = CursorLockMode.Locked;

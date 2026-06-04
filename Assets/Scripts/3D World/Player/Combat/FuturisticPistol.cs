@@ -13,6 +13,7 @@ public class FuturisticPistol : MonoBehaviour
     DummyHealth dummyHealth;
 
     private PlayerInputHandler inputHandler;
+    private PlayerMovement player;
     private PlayerCombat combat;
     private Animator animator;
     public bool canAim = true;
@@ -31,6 +32,7 @@ public class FuturisticPistol : MonoBehaviour
         inputHandler = GetComponentInParent<PlayerInputHandler>();
         combat = GetComponentInParent<PlayerCombat>();
         animator = GetComponentInParent<Animator>();
+        player = GetComponentInParent<PlayerMovement>();
 
         impulseSource = GetComponent<CinemachineCollisionImpulseSource>();
 
@@ -39,7 +41,7 @@ public class FuturisticPistol : MonoBehaviour
 
     void Update()
     {
-        bool aimInput = canAim && inputHandler.AimHeld;
+        bool aimInput = player.canAim && inputHandler.AimHeld;
 
         if (aimInput && !isAiming)
             SoundManager.PlaySound(SoundType.AIM, 0.3f);
@@ -52,7 +54,7 @@ public class FuturisticPistol : MonoBehaviour
         float remaining = nextFireTime - Time.time;
         image.fillAmount = Mathf.Clamp(remaining, 0f, 1f);
 
-        if (!canAim)
+        if (!player.canAim)
             return;
 
         if (aimInput && Time.time >= nextFireTime && inputHandler.Attack)

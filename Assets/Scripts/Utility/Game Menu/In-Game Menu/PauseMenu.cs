@@ -27,7 +27,6 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private GameObject mapPanel;
 
     
-    private ObjectiveTemplate objectiveTemplate;
     [Header("Map Components")]
     public TextMeshProUGUI objectiveName;
     public TextMeshProUGUI objectiveDescription;
@@ -52,11 +51,6 @@ public class PauseMenu : MonoBehaviour
     void Start()
     {
         HideAllPanels();
-        objectiveTemplate = FindAnyObjectByType<ObjectiveTemplate>();
-
-        // objectiveName.text = objectiveTemplate.objectiveName;
-        // objectiveDescription.text = objectiveTemplate.objectiveDescription;
-
     }
 
     void Update()
@@ -77,6 +71,9 @@ public class PauseMenu : MonoBehaviour
             HandleEnterTap();
             input.EnterTap = false;
         }
+
+        objectiveName.text = objectiveUI.GetComponent<ObjectiveUI>().objectiveNameText.text;
+        objectiveDescription.text = objectiveUI.GetComponent<ObjectiveUI>().objectiveDescriptionText.text;
     }
 
 

@@ -20,9 +20,16 @@ public class HackGameManager : MonoBehaviour
     private int totalCores;
     private int destroyedCores;
 
+    PlayerMovement player;
+
     private void Awake()
     {
         Instance = this;
+    }
+
+    void Start()
+    {
+        player = FindAnyObjectByType<PlayerMovement>();
     }
 
     public void RegisterCore()
@@ -68,7 +75,18 @@ public class HackGameManager : MonoBehaviour
 
         winPanel.SetActive(true);
 
-        Time.timeScale = 0f;
+        Time.timeScale = 1f;
+
+        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+        string sceneName = gameObject.scene.name;
+        transition.UnloadScene(sceneName);
+        ObjectiveManager.Instance.NextObjective();
+
+        if (player != null) {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            player.SetMovementState(true);
+        }
     }
 
     public void Lose()
