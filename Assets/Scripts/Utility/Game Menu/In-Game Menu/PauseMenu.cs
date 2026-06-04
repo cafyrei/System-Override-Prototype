@@ -72,6 +72,11 @@ public class PauseMenu : MonoBehaviour
             HandleMapInput();
             input.MapTap = false;
         }
+
+        if (input.EnterTap) {
+            HandleEnterTap();
+            input.EnterTap = false;
+        }
     }
 
 
@@ -98,23 +103,10 @@ public class PauseMenu : MonoBehaviour
                     break;
                 }
             case PauseState.Option:
-                {
-                    OpenPause(); break;
-                }
             case PauseState.Quit:
-                {
-                    if (input.EnterTap)
-                        QuitGame();
-                    OpenPause(); break;
-                }
             case PauseState.MainMenu:
                 {
-                    if (input.EnterTap)
-                    {
-                        // Put something here for loading main menu
-                    }
-                    OpenPause();
-                    break;
+                    OpenPause(); break;
                 }
             case PauseState.Map:
                 {
@@ -147,6 +139,22 @@ public class PauseMenu : MonoBehaviour
         SetCursor(true);
 
         StartCoroutine(PauseDelay());
+    }
+
+    public void HandleEnterTap()
+    {
+        switch(currentState)
+        {
+            case PauseState.MainMenu:
+                {
+                    // Currently doesnt work if game starts at stage 1, game should be started from main menu to work
+                    LoadingScreen.Instance.SwitchToScene("Main_Menu"); break;
+                }
+            case PauseState.Quit:
+                {
+                    QuitGame(); break;
+                }
+        }
     }
     // =========================================================
     // PAUSE / RESUME
@@ -247,17 +255,14 @@ public class PauseMenu : MonoBehaviour
     // BUTTON FUNCTIONS
     // =========================================================
 
-    public void QuitGame()
-    {
-        Application.Quit();
-    }
+    public void QuitGame() => Application.Quit();
 
-    public void LoadMainMenu()
-    {
-        Time.timeScale = 1f;
+    // public void LoadMainMenu()
+    // {
+    //     Time.timeScale = 1f;
 
-        // SceneManager.LoadScene("MainMenu");
-    }
+    //     // SceneManager.LoadScene("MainMenu");
+    // }
 
     // =========================================================
     // UTILITIES
