@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class FlowchartNode : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+public class FlowchartNode : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler, IPointerClickHandler
 {
-    public ImageSwitcher imageSwitcher;
+    public ImageSwitcher imageSwitcher; 
     private FlowchartManager manager;
 
     void Start()
@@ -16,6 +16,25 @@ public class FlowchartNode : MonoBehaviour, IPointerDownHandler, IDragHandler, I
     {
         return imageSwitcher.GetCurrentNodeType();
     }
+
+    // NEW: Triggers when the player clicks the button normally to switch shapes
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        // Don't trigger shape change if they were actively dragging a line
+        if (eventData.dragging) return;
+
+        if (imageSwitcher != null)
+        {
+            imageSwitcher.ChangeImage(); // Rotate the shape
+            
+            // Tell the manager to refresh data because our shape changed!
+            if (manager != null)
+            {
+                manager.NotifyShapeChanged(this);
+            }
+        }
+    }
+
     public void OnPointerDown(PointerEventData eventData)
     {
         DynamicLineDrawer.Instance.StartDrawing(this, eventData.position);
@@ -31,7 +50,7 @@ public class FlowchartNode : MonoBehaviour, IPointerDownHandler, IDragHandler, I
         if (eventData.pointerCurrentRaycast.gameObject != null)
         {
             FlowchartNode targetNode = eventData.pointerCurrentRaycast.gameObject.GetComponentInParent<FlowchartNode>();
-
+            
             if (targetNode != null && targetNode != this)
             {
                 DynamicLineDrawer.Instance.EndDrawing(targetNode);

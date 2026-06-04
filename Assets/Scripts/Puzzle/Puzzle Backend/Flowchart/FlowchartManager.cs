@@ -13,26 +13,62 @@ public class FlowchartManager : MonoBehaviour
     public List<Connection> playerConnections = new List<Connection>();
     public List<Connection> correctConnections = new List<Connection>();
 
-    public bool HasOutgoingConnection(FlowNodeType fromType)
+    private Dictionary<FlowchartNode, Connection> nodeConnectionMap = new Dictionary<FlowchartNode, Connection>();
+    
+    // NEW: Keep track of which nodes connect *to* which nodes so we can read fresh types later
+    private Dictionary<FlowchartNode, FlowchartNode> nodeTargetMap = new Dictionary<FlowchartNode, FlowchartNode>();
+
+    public void AddConnection(FlowchartNode fromNode, FlowchartNode toNode)
     {
-        foreach (var conn in playerConnections)
-        {
-            if (conn.from == fromType)
-                return true;
-        }
-        return false;
+        // Remember which physical node is connected to which physical node
+        nodeTargetMap[fromNode] = toNode;
+
+        // Calculate and save the connection types
+        RefreshConnection(fromNode);
     }
 
-    public void AddConnection(FlowNodeType from, FlowNodeType to)
+    // NEW: Re-reads the current types of the connected nodes and updates the data
+    public void RefreshConnection(FlowchartNode fromNode)
     {
-        playerConnections.RemoveAll(conn => conn.from == from);
+        if (!nodeTargetMap.ContainsKey(fromNode)) return;
 
-        // Add the fresh connection
-        playerConnections.Add(new Connection
+        FlowchartNode toNode = nodeTargetMap[fromNode];
+
+        nodeConnectionMap[fromNode] = new Connection
         {
-            from = from,
-            to = to
-        });
+            from = fromNode.GetCurrentType(),
+            to = toNode.GetCurrentType()
+        };
+
+        RebuildPlayerConnectionsList();
+    }
+
+    // NEW: Call this if a shape changes to update incoming connections too!
+    public void NotifyShapeChanged(FlowchartNode changedNode)
+    {
+        // 1. Update any line starting FROM this node
+        if (nodeTargetMap.ContainsKey(changedNode))
+        {
+            RefreshConnection(changedNode);
+        }
+
+        // 2. Update any line pointing TO this node
+        foreach (var pair in nodeTargetMap)
+        {
+            if (pair.Value == changedNode)
+            {
+                RefreshConnection(pair.Key);
+            }
+        }
+    }
+
+    private void RebuildPlayerConnectionsList()
+    {
+        playerConnections.Clear();
+        foreach (var conn in nodeConnectionMap.Values)
+        {
+            playerConnections.Add(conn);
+        }
     }
 
     public bool CheckAnswer()

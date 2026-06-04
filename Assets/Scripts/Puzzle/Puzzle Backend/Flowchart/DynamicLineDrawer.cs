@@ -13,7 +13,7 @@ public class DynamicLineDrawer : MonoBehaviour
     private LineRenderer activeLine;
     private FlowchartNode activeStartNode;
 
-    private Dictionary<FlowNodeType, GameObject> spawnedLines = new Dictionary<FlowNodeType, GameObject>();
+    private Dictionary<FlowchartNode, GameObject> spawnedLines = new Dictionary<FlowchartNode, GameObject>();
 
     void Awake()
     {
@@ -23,11 +23,10 @@ public class DynamicLineDrawer : MonoBehaviour
 
     public void StartDrawing(FlowchartNode startNode, Vector2 screenPos)
     {
-        FlowNodeType startType = startNode.GetCurrentType();
-        if (spawnedLines.ContainsKey(startType))
+        if (spawnedLines.ContainsKey(startNode))
         {
-            Destroy(spawnedLines[startType]);
-            spawnedLines.Remove(startType);
+            Destroy(spawnedLines[startNode]);
+            spawnedLines.Remove(startNode);
         }
 
         activeStartNode = startNode;
@@ -35,8 +34,7 @@ public class DynamicLineDrawer : MonoBehaviour
         GameObject newLine = Instantiate(linePrefab, Vector3.zero, Quaternion.identity);
         activeLine = newLine.GetComponent<LineRenderer>();
         
-        // Temporarily store it in the dictionary
-        spawnedLines[startType] = newLine;
+        spawnedLines[startNode] = newLine;
 
         Vector2 startScreenPos = RectTransformUtility.WorldToScreenPoint(uiCamera, activeStartNode.transform.position);
         activeLine.SetPosition(0, ScreenToWorld(startScreenPos));
@@ -59,7 +57,7 @@ public class DynamicLineDrawer : MonoBehaviour
         Vector2 endScreenPos = RectTransformUtility.WorldToScreenPoint(uiCamera, endNode.transform.position);
         activeLine.SetPosition(1, ScreenToWorld(endScreenPos));
 
-        flowchartManager.AddConnection(activeStartNode.GetCurrentType(), endNode.GetCurrentType());
+        flowchartManager.AddConnection(activeStartNode, endNode);
 
         activeLine = null;
         activeStartNode = null;
@@ -69,10 +67,9 @@ public class DynamicLineDrawer : MonoBehaviour
     {
         if (activeLine != null)
         {
-            FlowNodeType startType = activeStartNode.GetCurrentType();
-            if (spawnedLines.ContainsKey(startType))
+            if (spawnedLines.ContainsKey(activeStartNode))
             {
-                spawnedLines.Remove(startType);
+                spawnedLines.Remove(activeStartNode);
             }
 
             Destroy(activeLine.gameObject);
