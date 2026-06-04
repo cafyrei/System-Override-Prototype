@@ -4,11 +4,11 @@ public class DummyHealth : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100f;
     private float currentHealth;
-    private DummyManager dummyManager;
+    private EnemyCounterManager dummyManager;
 
     void Start()
     {
-        dummyManager = FindAnyObjectByType<DummyManager>();
+        dummyManager = FindAnyObjectByType<EnemyCounterManager>();
         currentHealth = maxHealth;
 
         if (dummyManager == null)
