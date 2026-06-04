@@ -20,7 +20,11 @@ public class LoadingScreen : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(this.gameObject);
         }
-        
+    }
+
+    void Start()
+    {
+        loadingScreen.SetActive(false);
     }
 
     public void SwitchToScene (string sceneName)
