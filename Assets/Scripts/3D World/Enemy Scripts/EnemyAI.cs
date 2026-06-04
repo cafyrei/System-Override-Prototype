@@ -70,7 +70,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float companionScanRadius = 15f;
 
     [Header("Activation")]
-    public static bool isActive = false;
+    public static bool isActive = true;
     private bool isBeingPulled;
 
     #endregion
