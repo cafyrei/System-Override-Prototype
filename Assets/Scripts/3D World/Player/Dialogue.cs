@@ -51,6 +51,7 @@ public class Dialogue : MonoBehaviour
         if (index < lines.Length - 1)
         {
             index++;
+            
             textComponent.text = string.Empty;
         }
         else
