@@ -114,6 +114,7 @@ public class EnemyHealth : MonoBehaviour
 
     IEnumerator DeathRoutine()
     {
+        ObjectiveManager.Instance.AddProgress(1);
         yield return new WaitForSeconds(3f);
         Destroy(gameObject);
     }

@@ -17,7 +17,7 @@ public class PlayerInputHandler : MonoBehaviour
     public bool InteractHold { get; private set; }
 
     // Aiming
-    public bool AimHeld { get; private set; }
+    public bool AimHeld { get; set; }
     public bool AimTap { get; private set; }
     public bool AimReleased { get; private set; }
 

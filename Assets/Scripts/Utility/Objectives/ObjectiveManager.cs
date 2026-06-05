@@ -48,11 +48,13 @@ public class ObjectiveManager : MonoBehaviour
         OnObjectiveChanged?.Invoke(CurrentObjective);
     }
 
+    public bool CheckObjective(int index) => index == currentIndex;
+
     public void AddProgress(int amount)
     {
         ObjectiveData objective = CurrentObjective;
 
-        if (objective.objectiveType != ObjectiveType.ShootTarget)
+        if (objective.objectiveType != ObjectiveType.ShootTarget && objective.objectiveType != ObjectiveType.CollectItem)
             return;
 
         objective.currentProgress += amount;

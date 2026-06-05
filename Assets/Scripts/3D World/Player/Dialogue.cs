@@ -65,7 +65,6 @@ public class Dialogue : MonoBehaviour
             // UI Related Activation
             PlayerUI.SetActive(true);
             ObjectiveUI.SetActive(true);
-
         }
     }
 }

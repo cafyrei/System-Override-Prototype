@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float sprintMultiplier = 1.5f;
     [SerializeField] private float acceleration = 10f;
     public static bool canSprint = true;
+    public bool canAim = true;
 
     [Header("Gravity and Jump")]
     [SerializeField] private float gravity = -30f;
@@ -59,6 +60,8 @@ public class PlayerMovement : MonoBehaviour
 
         if (animator == null)
             Debug.LogError("Animator not found!");
+
+        canAim = true;
     }
 
     private void Update()
@@ -214,8 +217,9 @@ public class PlayerMovement : MonoBehaviour
     public void SetMovementState(bool state)
     {
         canMove = state;
+        canAim = state;
 
-        if (!canMove)
+        if (!canAim)
         {
             cameraSwitcher.isAiming = false;
         }
