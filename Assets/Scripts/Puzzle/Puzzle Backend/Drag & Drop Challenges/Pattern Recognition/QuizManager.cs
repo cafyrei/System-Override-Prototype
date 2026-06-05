@@ -54,7 +54,7 @@ public class QuizManager : MonoBehaviour
 
         activeSlots = instance.slots;
 
-        UnityEngine.UI.Button submitButton = panel.transform.Find("execute").GetComponent<UnityEngine.UI.Button>();
+        UnityEngine.UI.Button submitButton = panel.transform.Find("Execute").GetComponent<UnityEngine.UI.Button>();
 
         submitButton.onClick.RemoveAllListeners();
         submitButton.onClick.AddListener(OnSubmitButtonPressed);
