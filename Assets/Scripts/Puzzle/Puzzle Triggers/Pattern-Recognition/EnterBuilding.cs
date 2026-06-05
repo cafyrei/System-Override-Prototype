@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class EnterBuilding : MonoBehaviour
+public class EnterBuilding : MonoBehaviour, InteractInterface
 {
     private bool isLoading = false;
     [Header("Settings")]
@@ -18,6 +18,9 @@ public class EnterBuilding : MonoBehaviour
 
     public static string activeBuildingID;
     PlayerMovement playerMovement;
+
+    public bool hasInteractedWith => isDone;
+    public bool isDone;
 
     void Start()
     {
@@ -36,7 +39,7 @@ public class EnterBuilding : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-
+        if (this.enabled == false) return;
         if (!other.CompareTag("Player") || isLoading) return;
 
         PuzzleSession.doorToOpenID = doorToOpenID;
@@ -97,6 +100,7 @@ public class EnterBuilding : MonoBehaviour
             camera.SetActive(true);
             DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
             ObjectiveManager.Instance.NextObjective();
+            isDone = true;
 
             // lock the mouse
             Cursor.lockState = CursorLockMode.Locked;

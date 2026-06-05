@@ -2,13 +2,14 @@ using UnityEngine;
 using System;
 using UnityEngine.InputSystem;
 
-public class TelephoneBooth : MonoBehaviour, IInteractable
+public class TelephoneBooth : MonoBehaviour, IInteractable, InteractInterface
 {
     [SerializeField] GameObject boothImage;
     PlayerMovement player;
     PlayerInputHandler input;
 
-    bool hasInteractedWith;
+    public bool hasInteractedWith => isDone;
+    public bool isDone;
 
     void Start()
     {
@@ -20,14 +21,15 @@ public class TelephoneBooth : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (hasInteractedWith) return;
+        if (isDone) return;
         
         player.SetMovementState(false);
         boothImage.SetActive(true);
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        hasInteractedWith = true;
+        isDone = true;
+
     }
 
     public void OnButtonClick()

@@ -2,16 +2,16 @@ using UnityEngine;
 
 public class Objective_Checker : MonoBehaviour
 {
-    [SerializeField] GameObject building;
+    [SerializeField] MonoBehaviour building;
     [SerializeField] int index;
 
     void Start()
     {
-        building.SetActive(false);
+        building.enabled = false;
     }
 
     void Update()
     {
-        building.SetActive(ObjectiveManager.Instance.CheckObjective(index));
+        building.enabled = ObjectiveManager.Instance.CheckObjective(index);
     }
 }

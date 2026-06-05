@@ -1,13 +1,19 @@
 using System;
 using UnityEngine;
 
-public class PuzzleInteract : MonoBehaviour, IInteractable
+public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
 {
     [SerializeField] private string puzzleSceneName;
     [SerializeField] private string doorToOpenID;
 
+    public bool hasInteractedWith => isDone;
+    public bool isDone;
+
     public void Interact()
     {
+
+        if (this.enabled == false) return;
+        
         PuzzleSession.doorToOpenID = doorToOpenID;
 
         PlayerMovement player =
@@ -25,7 +31,8 @@ public class PuzzleInteract : MonoBehaviour, IInteractable
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-
+            isDone = true;
+            
             transition.LoadScene(puzzleSceneName);
         }
     }
