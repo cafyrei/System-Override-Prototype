@@ -10,27 +10,22 @@ public class UILineRenderer : Graphic
     
     private List<Vector2> points = new List<Vector2> { Vector2.zero, Vector2.zero };
 
-    // --- FIX FOR VIEWPORT CLIPPING ---
+    public override Texture mainTexture => s_WhiteTexture != null ? s_WhiteTexture : base.mainTexture;
+
     protected override void Awake()
     {
         base.Awake();
-        // Disables old legacy rendering pass to allow modern RectMask2D calculation
         useLegacyMeshGeneration = false; 
     }
-
-    // This tells the Unity UI system to provide the masked version of the UI shader
-    public override Texture mainTexture => material != null ? material.mainTexture : base.mainTexture;
 
     public override void Rebuild(CanvasUpdate update)
     {
         base.Rebuild(update);
         if (canvasRenderer != null && update == CanvasUpdate.PreRender)
         {
-            // Forces layout matrices to refresh bounding edges when scrolling happens
             UpdateGeometry(); 
         }
     }
-    // ----------------------------------
 
     public void SetPositions(Vector2 start, Vector2 end)
     {
@@ -49,23 +44,31 @@ public class UILineRenderer : Graphic
         Vector2 end = points[1];
 
         Vector2 dir = (end - start).normalized;
+
         Vector2 perpendicular = new Vector2(-dir.y, dir.x) * (thickness / 2f);
+
+        Color startColor = new Color(0f, 0f, 0f, 1f); 
+        Color endColor = new Color(1f, 1f, 1f, 1f); 
 
         UIVertex v0 = UIVertex.simpleVert;
         v0.position = start - perpendicular;
-        v0.color = color;
+        v0.color = startColor;
+        v0.uv0 = Vector2.zero;
 
         UIVertex v1 = UIVertex.simpleVert;
         v1.position = start + perpendicular;
-        v1.color = color;
+        v1.color = startColor;
+        v1.uv0 = Vector2.up;
 
         UIVertex v2 = UIVertex.simpleVert;
         v2.position = end + perpendicular;
-        v2.color = color;
+        v2.color = endColor;
+        v2.uv0 = Vector2.one;
 
         UIVertex v3 = UIVertex.simpleVert;
         v3.position = end - perpendicular;
-        v3.color = color;
+        v3.color = endColor;
+        v3.uv0 = Vector2.right;
 
         vh.AddVert(v0);
         vh.AddVert(v1);

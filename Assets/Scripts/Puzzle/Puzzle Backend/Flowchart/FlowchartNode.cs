@@ -30,7 +30,6 @@ public class FlowchartNode : MonoBehaviour, IPointerDownHandler, IDragHandler, I
 
     public void OnDrag(PointerEventData eventData)
     {
-        // Check if player crossed the threshold to start pulling a line
         if (!isDraggingLine && Vector2.Distance(pointerDownPosition, eventData.position) > dragThreshold)
         {
             isDraggingLine = true;

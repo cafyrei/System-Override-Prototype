@@ -10,7 +10,7 @@ public class DynamicLineDrawer : MonoBehaviour
     public RectTransform scrollContentPanel; 
     public FlowchartManager flowchartManager;
     
-    [Tooltip("Assign the Camera that renders your Canvas here (usually Main Camera or a dedicated UI Camera).")]
+    [Tooltip("Main Camera")]
     public Camera canvasCamera; 
 
     private UILineRenderer activeLine;
