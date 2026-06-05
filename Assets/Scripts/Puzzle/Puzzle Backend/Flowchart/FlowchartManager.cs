@@ -13,49 +13,74 @@ public class FlowchartManager : MonoBehaviour
     public List<Connection> playerConnections = new List<Connection>();
     public List<Connection> correctConnections = new List<Connection>();
 
-    private Dictionary<FlowchartNode, Connection> nodeConnectionMap = new Dictionary<FlowchartNode, Connection>();
-
-    // NEW: Keep track of which nodes connect *to* which nodes so we can read fresh types later
-    private Dictionary<FlowchartNode, FlowchartNode> nodeTargetMap = new Dictionary<FlowchartNode, FlowchartNode>();
+    // Store Node temporary as key and data of what it's connected to, then build the playerConnections list from this for easy checking and dynamic updating as players change their flowchart
+    private Dictionary<FlowchartNode, List<Connection>> nodeConnectionMap = new Dictionary<FlowchartNode, List<Connection>>();
+    private Dictionary<FlowchartNode, List<FlowchartNode>> nodeTargetMap = new Dictionary<FlowchartNode, List<FlowchartNode>>();
 
     public void AddConnection(FlowchartNode fromNode, FlowchartNode toNode)
     {
-        // Remember which physical node is connected to which physical node
-        nodeTargetMap[fromNode] = toNode;
+        // Intiailize Track first Node
+        if (!nodeTargetMap.ContainsKey(fromNode))
+        {
+            nodeTargetMap[fromNode] = new List<FlowchartNode>();
+        }
 
-        // Calculate and save the connection types
+        // Add next node if not attahc to anything
+        if (!nodeTargetMap[fromNode].Contains(toNode))
+        {
+            nodeTargetMap[fromNode].Add(toNode);
+        }
+
+        // Save and Recalculate Connetion
         RefreshConnection(fromNode);
     }
 
-    // NEW: Re-reads the current types of the connected nodes and updates the data
     public void RefreshConnection(FlowchartNode fromNode)
     {
         if (!nodeTargetMap.ContainsKey(fromNode)) return;
 
-        FlowchartNode toNode = nodeTargetMap[fromNode];
+        // Refresh
+        nodeConnectionMap[fromNode] = new List<Connection>();
 
-        nodeConnectionMap[fromNode] = new Connection
+        // Build a connection 
+        foreach (FlowchartNode toNode in nodeTargetMap[fromNode])
         {
-            from = fromNode.GetCurrentType(),
-            to = toNode.GetCurrentType()
-        };
+            if (toNode != null)
+            {
+                nodeConnectionMap[fromNode].Add(new Connection
+                {
+                    from = fromNode.GetCurrentType(),
+                    to = toNode.GetCurrentType()
+                });
+            }
+        }
 
         RebuildPlayerConnectionsList();
     }
 
-    // NEW: Call this if a shape changes to update incoming connections too!
     public void NotifyShapeChanged(FlowchartNode changedNode)
     {
-        // 1. Update any line starting FROM this node
+
+        if (changedNode.GetCurrentType() != FlowNodeType.Decision) // Not Decision box enymore
+        {
+            if (nodeTargetMap.ContainsKey(changedNode) && nodeTargetMap[changedNode].Count > 1)
+            {
+                // Keep First Target, Remove the Rest (And Clean Up Visual Lines)
+                FlowchartNode remainingTarget = nodeTargetMap[changedNode][0];
+                nodeTargetMap[changedNode].Clear();
+                nodeTargetMap[changedNode].Add(remainingTarget);
+
+                DynamicLineDrawer.Instance.TrimVisualLinesToOne(changedNode);
+            }
+        }
+
         if (nodeTargetMap.ContainsKey(changedNode))
         {
             RefreshConnection(changedNode);
         }
-
-        // 2. Update any line pointing TO this node
         foreach (var pair in nodeTargetMap)
         {
-            if (pair.Value == changedNode)
+            if (pair.Value.Contains(changedNode))
             {
                 RefreshConnection(pair.Key);
             }
@@ -65,9 +90,9 @@ public class FlowchartManager : MonoBehaviour
     private void RebuildPlayerConnectionsList()
     {
         playerConnections.Clear();
-        foreach (var conn in nodeConnectionMap.Values)
+        foreach (var connectionList in nodeConnectionMap.Values)
         {
-            playerConnections.Add(conn);
+            playerConnections.AddRange(connectionList);
         }
     }
 
@@ -76,25 +101,33 @@ public class FlowchartManager : MonoBehaviour
         if (playerConnections.Count != correctConnections.Count)
             return false;
 
+        // Create a temporary pool
+        List<Connection> playerPool = new List<Connection>(playerConnections);
+
+        // Loop through each connection
         foreach (var correct in correctConnections)
         {
-            bool found = false;
+            bool foundMatch = false;
 
-            foreach (var player in playerConnections)
+            // Search the remaining pool 
+            for (int i = 0; i < playerPool.Count; i++)
             {
-                if (player.from == correct.from && player.to == correct.to)
+                if (playerPool[i].from == correct.from && playerPool[i].to == correct.to)
                 {
-                    found = true;
+                    // if FOund then remove from pool check next connection
+                    playerPool.RemoveAt(i);
+                    foundMatch = true;
                     break;
                 }
             }
 
-            if (!found)
+            if (!foundMatch)
                 return false;
         }
 
         return true;
     }
+
     public void RemoveConnection(FlowchartNode fromNode)
     {
         if (nodeTargetMap.ContainsKey(fromNode))

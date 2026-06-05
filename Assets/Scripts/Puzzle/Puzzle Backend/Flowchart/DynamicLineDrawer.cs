@@ -12,7 +12,7 @@ public class DynamicLineDrawer : MonoBehaviour
 
     private LineRenderer activeLine;
     private FlowchartNode activeStartNode;
-    private GameObject activeLineObject; // Track the current in-flight line object
+    private GameObject activeLineObject; 
 
     // Track lines per node
     private Dictionary<FlowchartNode, List<GameObject>> spawnedLines = new Dictionary<FlowchartNode, List<GameObject>>();
@@ -30,10 +30,17 @@ public class DynamicLineDrawer : MonoBehaviour
         if (nodeType == FlowNodeType.End)
             return;
 
-        // Non-decision nodes: Clean up old visual lines AND notify manager to clear old connections
+
         if (nodeType != FlowNodeType.Decision)
         {
             ClearLinesForNode(startNode);
+        }
+        else
+        {
+            if (spawnedLines.ContainsKey(startNode) && spawnedLines[startNode].Count >= 2)
+            {
+                ClearLinesForNode(startNode);
+            }
         }
 
         activeStartNode = startNode;
@@ -62,7 +69,7 @@ public class DynamicLineDrawer : MonoBehaviour
         Vector2 endScreenPos = RectTransformUtility.WorldToScreenPoint(uiCamera, endNode.transform.position);
         activeLine.SetPosition(1, ScreenToWorld(endScreenPos));
 
-        // Safely add the tracking entry now that the line is verified
+        // add the tracking entry now that the line is verified
         if (!spawnedLines.ContainsKey(activeStartNode))
         {
             spawnedLines[activeStartNode] = new List<GameObject>();
@@ -97,10 +104,30 @@ public class DynamicLineDrawer : MonoBehaviour
             }
             spawnedLines.Remove(node);
         }
-        
+
         if (flowchartManager != null)
         {
             flowchartManager.RemoveConnection(node);
+        }
+    }
+
+    public void TrimVisualLinesToOne(FlowchartNode node)
+    {
+        if (spawnedLines.ContainsKey(node) && spawnedLines[node].Count > 1)
+        {
+            // Keep the first line, destroy the rest
+            GameObject firstLine = spawnedLines[node][0];
+
+            for (int i = 1; i < spawnedLines[node].Count; i++)
+            {
+                if (spawnedLines[node][i] != null)
+                {
+                    Destroy(spawnedLines[node][i]);
+                }
+            }
+
+            spawnedLines[node].Clear();
+            spawnedLines[node].Add(firstLine);
         }
     }
 
