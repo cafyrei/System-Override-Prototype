@@ -7,13 +7,15 @@ public class DynamicLineDrawer : MonoBehaviour
 
     [Header("Setup")]
     public Camera uiCamera;
-    public GameObject linePrefab; 
+    public GameObject linePrefab;
     public FlowchartManager flowchartManager;
 
     private LineRenderer activeLine;
     private FlowchartNode activeStartNode;
+    private GameObject activeLineObject; // Track the current in-flight line object
 
-    private Dictionary<FlowchartNode, GameObject> spawnedLines = new Dictionary<FlowchartNode, GameObject>();
+    // Track lines per node
+    private Dictionary<FlowchartNode, List<GameObject>> spawnedLines = new Dictionary<FlowchartNode, List<GameObject>>();
 
     void Awake()
     {
@@ -23,18 +25,21 @@ public class DynamicLineDrawer : MonoBehaviour
 
     public void StartDrawing(FlowchartNode startNode, Vector2 screenPos)
     {
-        if (spawnedLines.ContainsKey(startNode))
+        FlowNodeType nodeType = startNode.GetCurrentType();
+
+        if (nodeType == FlowNodeType.End)
+            return;
+
+        // Non-decision nodes: Clean up old visual lines AND notify manager to clear old connections
+        if (nodeType != FlowNodeType.Decision)
         {
-            Destroy(spawnedLines[startNode]);
-            spawnedLines.Remove(startNode);
+            ClearLinesForNode(startNode);
         }
 
         activeStartNode = startNode;
 
-        GameObject newLine = Instantiate(linePrefab, Vector3.zero, Quaternion.identity);
-        activeLine = newLine.GetComponent<LineRenderer>();
-        
-        spawnedLines[startNode] = newLine;
+        activeLineObject = Instantiate(linePrefab, Vector3.zero, Quaternion.identity);
+        activeLine = activeLineObject.GetComponent<LineRenderer>();
 
         Vector2 startScreenPos = RectTransformUtility.WorldToScreenPoint(uiCamera, activeStartNode.transform.position);
         activeLine.SetPosition(0, ScreenToWorld(startScreenPos));
@@ -57,30 +62,50 @@ public class DynamicLineDrawer : MonoBehaviour
         Vector2 endScreenPos = RectTransformUtility.WorldToScreenPoint(uiCamera, endNode.transform.position);
         activeLine.SetPosition(1, ScreenToWorld(endScreenPos));
 
+        // Safely add the tracking entry now that the line is verified
+        if (!spawnedLines.ContainsKey(activeStartNode))
+        {
+            spawnedLines[activeStartNode] = new List<GameObject>();
+        }
+        spawnedLines[activeStartNode].Add(activeLineObject);
+
         flowchartManager.AddConnection(activeStartNode, endNode);
 
         activeLine = null;
+        activeLineObject = null;
         activeStartNode = null;
     }
 
     public void CancelDrawing()
     {
-        if (activeLine != null)
+        if (activeLineObject != null)
         {
-            if (spawnedLines.ContainsKey(activeStartNode))
-            {
-                spawnedLines.Remove(activeStartNode);
-            }
-
-            Destroy(activeLine.gameObject);
-            activeLine = null;
+            Destroy(activeLineObject);
         }
+        activeLine = null;
+        activeLineObject = null;
         activeStartNode = null;
+    }
+
+    public void ClearLinesForNode(FlowchartNode node)
+    {
+        if (spawnedLines.ContainsKey(node))
+        {
+            foreach (var line in spawnedLines[node])
+            {
+                if (line != null) Destroy(line);
+            }
+            spawnedLines.Remove(node);
+        }
+        
+        if (flowchartManager != null)
+        {
+            flowchartManager.RemoveConnection(node);
+        }
     }
 
     private Vector3 ScreenToWorld(Vector2 screenPos)
     {
-        Vector3 worldPos = uiCamera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 10f));
-        return worldPos;
+        return uiCamera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 10f));
     }
 }

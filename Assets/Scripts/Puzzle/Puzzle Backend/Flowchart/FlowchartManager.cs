@@ -14,7 +14,7 @@ public class FlowchartManager : MonoBehaviour
     public List<Connection> correctConnections = new List<Connection>();
 
     private Dictionary<FlowchartNode, Connection> nodeConnectionMap = new Dictionary<FlowchartNode, Connection>();
-    
+
     // NEW: Keep track of which nodes connect *to* which nodes so we can read fresh types later
     private Dictionary<FlowchartNode, FlowchartNode> nodeTargetMap = new Dictionary<FlowchartNode, FlowchartNode>();
 
@@ -94,5 +94,17 @@ public class FlowchartManager : MonoBehaviour
         }
 
         return true;
+    }
+    public void RemoveConnection(FlowchartNode fromNode)
+    {
+        if (nodeTargetMap.ContainsKey(fromNode))
+        {
+            nodeTargetMap.Remove(fromNode);
+        }
+        if (nodeConnectionMap.ContainsKey(fromNode))
+        {
+            nodeConnectionMap.Remove(fromNode);
+        }
+        RebuildPlayerConnectionsList();
     }
 }

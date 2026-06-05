@@ -13,22 +13,25 @@ public class ImageSwitcher : MonoBehaviour
     [Header("Image Switcher Settings")]
     public Image targetImage;
     public FlowchartOption[] options;
-    
+
     int currentIndex = 0;
 
     void Start()
     {
+        Debug.Log("Options Count: " + options.Length);
+
         if (options.Length > 0)
-            targetImage.sprite = options[0].sprite; 
+            targetImage.sprite = options[0].sprite;
     }
+
     public void ChangeImage()
     {
-        if(options.Length == 0) return;
-
         currentIndex++;
 
         if (currentIndex >= options.Length)
             currentIndex = 0;
+
+        Debug.Log($"Current Index = {currentIndex}\n{System.Environment.StackTrace}");
 
         targetImage.sprite = options[currentIndex].sprite;
     }
