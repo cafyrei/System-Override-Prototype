@@ -57,8 +57,7 @@ public class HackGameManager : MonoBehaviour
 
         timeLimit -= Time.deltaTime;
 
-        timerText.text =
-            Mathf.Ceil(timeLimit).ToString();
+        timerText.text = $"Time Left: {Mathf.Ceil(timeLimit)} ";
 
         if (timeLimit <= 0)
         {

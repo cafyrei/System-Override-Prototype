@@ -9,7 +9,7 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
     [SerializeField] private string buildingID;
 
     [Header("Camera")]
-    [SerializeField] GameObject camera;
+    [SerializeField] new GameObject camera;
 
     [Header("Gate")]
     // [SerializeField] GameObject gate;
