@@ -51,18 +51,52 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         if (currentQuestion == null)
         {
             int index = Random.Range(0, questionPrefabs.Length);
-
             currentQuestion = Instantiate(questionPrefabs[index]);
 
-            QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>();
+            // Look for the component in children
+            QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true); // 'true' finds even inactive ones
 
             if (ui != null)
             {
                 ui.Init(this);
             }
+            else
+            {
+                Debug.LogError("Could not find QuestionUI on instantiated prefab!");
+            }
         }
 
         currentQuestion.SetActive(true);
+    }
+
+    IEnumerator NextQuestion()
+    {
+        // Realtime wait is good because timeScale is 0
+        yield return new WaitForSecondsRealtime(0.5f);
+
+        if (currentQuestion != null)
+        {
+            Destroy(currentQuestion);
+        }
+
+        // Wait until the end of the frame so Unity fully purges the old UI object
+        yield return new WaitForEndOfFrame();
+
+        int index = Random.Range(0, questionPrefabs.Length);
+        currentQuestion = Instantiate(questionPrefabs[index]);
+
+        QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);
+
+        if (ui != null)
+        {
+            ui.Init(this);
+        }
+        else
+        {
+            Debug.LogError("QuestionUI component not found in the new prefab!");
+        }
+
+        canAnswer = true;
     }
 
     public void Answer(bool isCorrect)
@@ -84,30 +118,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         {
             StartCoroutine(NextQuestion());
         }
-    }
-
-    IEnumerator NextQuestion()
-    {
-        yield return new WaitForSecondsRealtime(0.5f);
-
-        Destroy(currentQuestion);
-
-        int index = Random.Range(0, questionPrefabs.Length);
-
-        currentQuestion = Instantiate(questionPrefabs[index]);
-
-        QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>();
-
-        if (ui != null)
-        {
-            ui.Init(this);
-        }
-        else
-        {
-            Debug.LogError("QuestionUI component not found in the prefab!");
-        }
-
-        canAnswer = true;
     }
 
     void CloseQuiz()
