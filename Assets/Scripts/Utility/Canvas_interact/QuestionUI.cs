@@ -17,12 +17,14 @@ public class QuestionUI : MonoBehaviour
 
     public void Answer(bool value)
     {
-        if (QuestionPuzzle.Instance == null)
+        Debug.Log("Button Clicked!");
+
+        if (puzzle == null)
         {
-            Debug.LogError("No active QuestionPuzzle instance found in the scene!");
+            Debug.LogError("Puzzle reference is null!");
             return;
         }
 
-        QuestionPuzzle.Instance.Answer(value);
+        puzzle.Answer(value);
     }
 }

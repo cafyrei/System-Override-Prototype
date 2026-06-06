@@ -14,13 +14,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 
     bool canAnswer = true;
 
-    public static QuestionPuzzle Instance { get; private set; }
-
-    void Awake()
-    {
-        Instance = this;
-    }
-
     void Start()
     {
         player = FindAnyObjectByType<PlayerMovement>();
@@ -37,8 +30,9 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 
     void OpenQuiz()
     {
-        player.SetMovementState(false);
+        canAnswer = true;
 
+        player.SetMovementState(false);
         boothImage.SetActive(true);
 
         Time.timeScale = 0f;
@@ -68,37 +62,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 
         currentQuestion.SetActive(true);
     }
-
-    IEnumerator NextQuestion()
-    {
-        // Realtime wait is good because timeScale is 0
-        yield return new WaitForSecondsRealtime(0.5f);
-
-        if (currentQuestion != null)
-        {
-            Destroy(currentQuestion);
-        }
-
-        // Wait until the end of the frame so Unity fully purges the old UI object
-        yield return new WaitForEndOfFrame();
-
-        int index = Random.Range(0, questionPrefabs.Length);
-        currentQuestion = Instantiate(questionPrefabs[index]);
-
-        QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);
-
-        if (ui != null)
-        {
-            ui.Init(this);
-        }
-        else
-        {
-            Debug.LogError("QuestionUI component not found in the new prefab!");
-        }
-
-        canAnswer = true;
-    }
-
     public void Answer(bool isCorrect)
     {
         if (!canAnswer || isDone) return;
@@ -116,21 +79,24 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         }
         else
         {
-            StartCoroutine(NextQuestion());
+            CloseQuiz();
         }
     }
 
     void CloseQuiz()
     {
         if (currentQuestion != null)
+        {
             Destroy(currentQuestion);
+            currentQuestion = null;
+        }
 
         player.SetMovementState(true);
-
         boothImage.SetActive(false);
 
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
+
 }
