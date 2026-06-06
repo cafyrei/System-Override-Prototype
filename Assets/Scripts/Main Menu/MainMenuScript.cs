@@ -29,9 +29,9 @@ public class MainMenuScript : MonoBehaviour
         CloseAllPanels();
         mainMenuPanel.SetActive(true);
 
-        if (!PlayerPrefs.HasKey("stageNumber"))
+        if (!PlayerPrefs.HasKey("districtNumber"))
         {
-            PlayerPrefs.SetInt("stageNumber", 0);
+            PlayerPrefs.SetInt("districtNumber", 0);
         }
 
         currentState = MenuState.MAINMENU;
@@ -54,10 +54,10 @@ public class MainMenuScript : MonoBehaviour
         CloseAllPanels();
 
         // if player has not finished tutorial stage first
-        if (PlayerPrefs.GetInt("stageNumber") <= 0)
+        if (PlayerPrefs.GetInt("districtNumber") <= 0)
             LoadingScreen.Instance.SwitchToScene("Tutorial Stage 1");
 
-        LoadingScreen.Instance.SwitchToScene($"Stage {PlayerPrefs.GetInt("stageNumber")}");
+        LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
     }
 
 #region ButtonFunctions
@@ -146,6 +146,6 @@ public class MainMenuScript : MonoBehaviour
         currentState = MenuState.INSIDELEARN;
     }
 
-    public void OpenWebsite() => Application.OpenURL("https://www.youtube.com/");
+    public void OpenWebsite() => Application.OpenURL("https://system-override.kesug.com/?fbclid=IwY2xjawSP8qZleHRuA2FlbQIxMQBzcnRjBmFwcF9pZAEwAAEeqFu8_gvXQbit_SlO5eZ44X__KfNJE0xfoR2TiuHsfdVMYygxPK3_-8L4Ra0_aem_se4m4HmEBTu0hmEEQRyOyg&i=1");
 #endregion
 }

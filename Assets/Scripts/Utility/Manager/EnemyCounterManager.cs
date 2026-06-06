@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EnemyCounterManager : MonoBehaviour
 {
@@ -10,6 +12,15 @@ public class EnemyCounterManager : MonoBehaviour
     {
         EnemyAI.isActive = false;
         igorPrefab.SetActive(false);
+    }
+
+    // FOR PLAYTEST ONLY, CHANGE THIS CURRENT METHOD DUE TO MEMORY INEFFICIENCIES
+    void Update()
+    {
+        if (igorPrefab.IsDestroyed())
+        {
+            OnIgorDestroyed();
+        }
     }
 
     public void OnDummyDestroyed()
@@ -35,7 +46,10 @@ public class EnemyCounterManager : MonoBehaviour
         {
             Debug.Log("All enemies defeated! Objective complete.");
             ObjectiveManager.Instance.AddProgress(1);
+
+            SceneManager.LoadScene("District-1");
+            PlayerPrefs.SetInt("districtNumber", 1);
+            PlayerPrefs.Save();
         }
     }
-    
 }

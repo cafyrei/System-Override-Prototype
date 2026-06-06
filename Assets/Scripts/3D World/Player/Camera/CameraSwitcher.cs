@@ -34,8 +34,6 @@ public class CameraSwitcher : MonoBehaviour
         {
             ExitAimMode();
         }
-
-        Debug.Log(player.canAim);
     }
 
     void EnterAimMode()
