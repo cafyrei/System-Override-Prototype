@@ -9,6 +9,5 @@ public class EnemyBullet : MonoBehaviour
     {
         Destroy(gameObject, lifeTime);
         GetComponent<Rigidbody>().linearVelocity = -transform.forward * speed;
-        Debug.Log("enemy shoot");
     }
 }

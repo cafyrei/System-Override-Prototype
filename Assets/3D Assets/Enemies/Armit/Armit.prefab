@@ -2147,7 +2147,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.734743
+      value: 51.83526
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2319,7 +2319,7 @@ MonoBehaviour:
   hasPatrolPoint: 0
   attackCooldown: 1
   isOnAttackCooldown: 0
-  damage: 0
+  damage: 8
   attackRange: 1.8
   stopDistance: 2.2
   attackType: 0
@@ -2363,7 +2363,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26dfec57a324ab64d9d24ed527969a02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealth: 100
   currentHealth: 0
   isHazed: 0
   isDead: 0
@@ -2431,7 +2431,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5, y: 2, z: 1}
+  m_Size: {x: 1.5, y: 2, z: 1.4}
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!54 &2918934964400706154
 Rigidbody:

@@ -32,8 +32,6 @@ public class DashAbility : ActiveAbility
             dashDir.Normalize();
 
             playerMovement.AddExternalVelocity(dashDir * dashForce);
-
-            Debug.Log("Dash Activated");
             Execute();
         }
     }

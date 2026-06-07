@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class PlayerHealth : MonoBehaviour
     [Header("Health Points")]
     public float maxHealth = 100f;
     public float currentHealth = 100f;
+    float healCooldown = 20f;
+    bool isHealing = false;
 
     [Header("HP Animation")]
     public float displayedHealth;
@@ -24,10 +27,12 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("Booleans")]
     public bool isShielded;
+    private bool hasHitPlayer = false;
 
     public bool hit;
     bool isDead;
 
+    private float meleeHitCooldown = 0.8f;
     void Start()
     {
         displayedHealth = currentHealth;
@@ -39,13 +44,11 @@ public class PlayerHealth : MonoBehaviour
             if (isDead) return;
             PlayDeath();
         }
-        // |||| Hit system placeholder ||||
-        if (hit)
+
+        if (currentHealth < maxHealth && !isHealing)
         {
-            TakeDamage(2f);
-            hit = false;
+            StartCoroutine(Heal());
         }
-        // ||||||||||||||||||||||||
         displayedHealth = Mathf.Lerp(displayedHealth, currentHealth, Time.deltaTime * lerpSpeed);
         easeHealth = Mathf.Lerp(easeHealth, displayedHealth, Time.deltaTime * lerpSpeedGhost);
 
@@ -54,6 +57,29 @@ public class PlayerHealth : MonoBehaviour
         healthText.text = Mathf.CeilToInt(currentHealth).ToString();
 
         if (currentHealth <= redBarValue) { healthText.color = Color.red;}
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit) {
+        
+        if (hit.gameObject.CompareTag("Hand"))
+        {
+            EnemyAI enemyAI = hit.gameObject.GetComponentInParent<EnemyAI>();
+            EnemyAnimation animation = hit.gameObject.GetComponentInParent<EnemyAnimation>();
+
+            if (enemyAI == null || animation == null) return;
+
+            if (hasHitPlayer) return;
+
+                TakeDamage(enemyAI.damage);
+                hasHitPlayer = true;
+                StartCoroutine(ResetMeleeHit());
+        }
+
+        if (hit.gameObject.CompareTag("Bullet"))
+        {
+            TakeDamage(10f);
+            Destroy(hit.gameObject);
+        }
     }
     void TakeDamage(float damage)
     {
@@ -67,5 +93,19 @@ public class PlayerHealth : MonoBehaviour
             animator.SetBool("Death", true);
             SoundManager.PlaySound(SoundType.DEATH);
             isDead = true;
+    }
+
+    IEnumerator ResetMeleeHit()
+    {
+    yield return new WaitForSeconds(meleeHitCooldown);
+    hasHitPlayer = false;
+    }
+
+    IEnumerator Heal()
+    {
+        currentHealth += 5f;
+        isHealing = true;
+        yield return new WaitForSeconds(healCooldown);
+        isHealing = false;
     }
 }

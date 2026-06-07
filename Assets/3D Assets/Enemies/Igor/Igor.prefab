@@ -2147,7 +2147,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 35.6
+      value: 5.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2155,7 +2155,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.3682604
+      value: -0.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2464,7 +2464,7 @@ MonoBehaviour:
   hasPatrolPoint: 0
   attackCooldown: 2
   isOnAttackCooldown: 0
-  damage: 10
+  damage: 15
   attackRange: 1.8
   stopDistance: 2.2
   attackType: 0
@@ -2496,7 +2496,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26dfec57a324ab64d9d24ed527969a02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 35
+  maxHealth: 150
   currentHealth: 0
   isHazed: 0
   isDead: 0
@@ -2534,9 +2534,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc93b5d25e3651b4da0a06a4f1979d61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LookAtPlayerUI
-  target: {fileID: 0}
-  offset: {x: 0, y: 2, z: 0}
-  mainCamera: {fileID: 0}
 --- !u!54 &1983456533278181947
 Rigidbody:
   m_ObjectHideFlags: 0
