@@ -36,8 +36,6 @@ public class CodexUI : MonoBehaviour
 
         entries = CodexManager.Instance.GetUnlockedEntries();
 
-        Debug.Log("Refreshing fixed Codex UI. Entries count: " + entries.Count);
-
         for (int i = 0; i < slotUI.Length; i++)
         {
             int index = i;
@@ -71,6 +69,5 @@ public class CodexUI : MonoBehaviour
         selectedIndex = index;
         infoPanel.ShowEntry(entries[selectedIndex]);
 
-        Debug.Log("Selected codex entry: " + entries[selectedIndex].entryName);
     }
 }

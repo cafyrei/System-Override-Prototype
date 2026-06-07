@@ -24,7 +24,6 @@ public class AttackSpeedPassive : PassiveAbility
         // apply boost
         playerCombat.attackSpeed *= attackSpeedMultiplier;
 
-        Debug.Log("Attack Speed Passive Activated");
     }
 
     public override void Deactivate()
@@ -34,6 +33,5 @@ public class AttackSpeedPassive : PassiveAbility
         // restore original value
         playerCombat.attackSpeed = originalAttackSpeed;
 
-        Debug.Log("Attack Speed Passive Deactivated");
     }
 }

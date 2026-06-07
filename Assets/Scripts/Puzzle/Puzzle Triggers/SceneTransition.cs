@@ -8,9 +8,12 @@ public class SceneTransition : MonoBehaviour
     public Image fadeImage;
     public float fadeDuration = 0.5f;
 
+    Canvas[] canvas;
+
     private void Start()
     {
         SetAlpha(0f);
+         canvas = FindObjectsByType<Canvas>();
     }
 
     public void LoadScene(string sceneName)
@@ -27,6 +30,12 @@ public class SceneTransition : MonoBehaviour
     {
         yield return StartCoroutine(Fade(1f)); // Fade to black
         yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+
+        foreach (var c in canvas)
+        {
+            c.gameObject.SetActive(false);
+        }
+
         yield return StartCoroutine(Fade(0f)); // Fade back in
     }
 
@@ -50,6 +59,12 @@ public class SceneTransition : MonoBehaviour
     {
         yield return StartCoroutine(Fade(1f)); // Fade to black
         yield return SceneManager.UnloadSceneAsync(sceneName);
+
+        foreach (var c in canvas)
+        {
+            c.gameObject.SetActive(true);
+        }
+
         yield return StartCoroutine(Fade(0f)); // Fade back in
     }
 

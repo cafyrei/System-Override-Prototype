@@ -14,7 +14,6 @@ public class Bullet : MonoBehaviour
     }
     void OnTriggerEnter(Collider collision)
     {
-        Debug.Log("Hit: " + collision.name);
 
         if (hasHit) return;
 
@@ -73,14 +72,9 @@ public class Bullet : MonoBehaviour
 
         if (dummy != null)
         {
-            Debug.Log($"Dummy took damage");
-
             dummy.TakeDamage(35f);
             Destroy(gameObject);
             return;
-        } else
-        {
-            Debug.Log("Dummy is NULL");
         }
 
         Destroy(gameObject);

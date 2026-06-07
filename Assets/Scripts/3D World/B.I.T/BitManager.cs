@@ -57,7 +57,6 @@ public class BitManager : MonoBehaviour
 
         // Sets the UI for selected type
     
-        Debug.Log("Switched to: " + type);
         skillSelectorUI.SetModule(type);
     }
 }

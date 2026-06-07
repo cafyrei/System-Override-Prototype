@@ -118,7 +118,6 @@ public class ModuleWheelSelector : MonoBehaviour
 
     private void UpdateSelection()
     {
-        Debug.Log("Wheel has been opened");
         Vector2 lookInput = inputHandler.Look;
 
         // MOUSE MOVEMENT -> VIRTUAL STICK
@@ -160,7 +159,6 @@ public class ModuleWheelSelector : MonoBehaviour
         currentIndex = Mathf.FloorToInt(adjustedAngle / sliceSize);
 
         currentIndex %= moduleTypes.Length;
-        Debug.Log(currentIndex);
 
         // UPDATE PREVIEW
         UpdatePreview(currentIndex);
@@ -225,9 +223,6 @@ public class ModuleWheelSelector : MonoBehaviour
         if (moduleNames == null ||
             moduleIcons == null)
             return;
-
-        // Debug.Log("Module Names Count : " + moduleNames.Length);
-        // Debug.Log("Module Icons Count : " + moduleIcons.Length);
 
         if (index < 0 ||
             index >= moduleNames.Length ||
