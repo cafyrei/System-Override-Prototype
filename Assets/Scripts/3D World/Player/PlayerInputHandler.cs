@@ -46,6 +46,8 @@ public class PlayerInputHandler : MonoBehaviour
 
     public bool MapTap { get; set; }
 
+    public bool CodexTap { get; set; }
+
     [SerializeField] private InputActionAsset inputAction;
 
     private InputAction moveAction;
@@ -66,6 +68,8 @@ public class PlayerInputHandler : MonoBehaviour
     private InputAction enterAction;
     private InputAction nextAction;
     private InputAction prevAction;
+
+    private InputAction codexAction;
 
     private InputAction mapAction;
 
@@ -102,6 +106,9 @@ public class PlayerInputHandler : MonoBehaviour
 
         // Map
         mapAction = map.FindAction("Map");
+
+        // Codex
+        codexAction = map.FindAction("Codex");
 
         enterAction = map.FindAction("Enter");
 
@@ -307,6 +314,8 @@ public class PlayerInputHandler : MonoBehaviour
         // =========================
         mapAction.performed += _ => MapTap = true;
 
+        codexAction.performed += _ => CodexTap = true;
+
     }
 
     private void OnEnable()
@@ -328,6 +337,7 @@ public class PlayerInputHandler : MonoBehaviour
         pauseAction.Enable();
         enterAction.Enable();
         mapAction.Enable();
+        codexAction.Enable();
     }
 
     private void OnDisable()
@@ -349,6 +359,25 @@ public class PlayerInputHandler : MonoBehaviour
         pauseAction.Disable();
         enterAction.Disable();
         mapAction.Disable();
+        codexAction.Disable();
+    }
+
+    public void DisableMenu()
+    {
+        menuAction.Disable();
+        pauseAction.Disable();
+        enterAction.Disable();
+        mapAction.Disable();
+        codexAction.Disable();
+    }
+
+    public void EnableMenu()
+    {
+        menuAction.Enable();
+        pauseAction.Enable();
+        enterAction.Enable();
+        mapAction.Enable();
+        codexAction.Enable();
     }
 
     private void LateUpdate()

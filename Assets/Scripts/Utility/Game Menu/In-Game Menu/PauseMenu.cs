@@ -11,7 +11,8 @@ public enum PauseState
     Option,
     MainMenu,
     Quit,
-    Map
+    Map,
+    Codex
 }
 public class PauseMenu : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private GameObject quitPanel;
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject mapPanel;
+    [SerializeField] private GameObject codexPanel;
 
     
     [Header("Map Components")]
@@ -67,6 +69,12 @@ public class PauseMenu : MonoBehaviour
             input.MapTap = false;
         }
 
+        if (input.CodexTap)
+        {
+            HandleCodexInput();
+            input.CodexTap = false;
+        }
+
         if (input.EnterTap) {
             HandleEnterTap();
             input.EnterTap = false;
@@ -105,6 +113,7 @@ public class PauseMenu : MonoBehaviour
                 {
                     OpenPause(); break;
                 }
+            case PauseState.Codex:
             case PauseState.Map:
                 {
                     Resume(); break;
@@ -115,14 +124,21 @@ public class PauseMenu : MonoBehaviour
     public void HandleMapInput()
     {
         // If map is already open, close it
-        if (currentState == PauseState.Map)
+        switch (currentState)
         {
-            Resume(); return;
+            case PauseState.Map:
+                {
+                    Resume(); return;
+                }
+            case PauseState.Pause:
+                {
+                    OpenPause(); break;
+                }
+            case PauseState.Codex:
+                {
+                    OpenCodex(); break;
+                }
         }
-
-        // Prevent opening map while inside pause menu
-        if (isPaused)
-            return;
 
         isPaused = true;
 
@@ -136,6 +152,38 @@ public class PauseMenu : MonoBehaviour
         SetCursor(true);
 
         StartCoroutine(PauseDelay());
+    }
+
+    public void HandleCodexInput()
+    {
+        switch (currentState)
+        {
+            case PauseState.Map:
+                {
+                    OpenMap(); break;
+                }
+            case PauseState.Pause:
+                {
+                    OpenPause(); break;
+                }
+            case PauseState.Codex:
+                {
+                    Resume(); return;
+                }
+        }
+        isPaused = true;
+
+        OpenCodex();
+
+        playerUI.SetActive(false);
+        objectiveUI.SetActive(false);
+
+        pauseCam.Priority = 100;
+
+        SetCursor(true);
+
+        StartCoroutine(PauseDelay());
+
     }
 
     public void HandleEnterTap()
@@ -237,6 +285,13 @@ public class PauseMenu : MonoBehaviour
         mapPanel.SetActive(true);
     }
 
+    public void OpenCodex()
+    {
+        HideAllPanels();
+        currentState = PauseState.Codex;
+        codexPanel.SetActive(true);
+    }
+
 
 
     void HideAllPanels()
@@ -246,6 +301,7 @@ public class PauseMenu : MonoBehaviour
         quitPanel.SetActive(false);
         mainMenuPanel.SetActive(false);
         mapPanel.SetActive(false);
+        codexPanel.SetActive(false);
     }
 
     // =========================================================
