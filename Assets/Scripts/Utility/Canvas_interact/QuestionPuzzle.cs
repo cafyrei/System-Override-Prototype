@@ -36,7 +36,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         player.SetMovementState(false);
         boothImage.SetActive(true);
 
-        Time.timeScale = 0f;
+        Time.timeScale = 0.001f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -49,7 +49,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             currentQuestion = Instantiate(questionPrefabs[index]);
 
             // Look for the component in children
-            QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true); // 'true' finds even inactive ones
+            QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);
 
             if (ui != null)
             {
