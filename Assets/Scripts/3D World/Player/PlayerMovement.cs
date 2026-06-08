@@ -40,6 +40,8 @@ public class PlayerMovement : MonoBehaviour
     private float currentSpeed;
     private bool canMove = true;
 
+    public bool isInPuzzle = false;
+
     private void Awake()
     {
         input = GetComponent<PlayerInputHandler>();

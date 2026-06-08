@@ -1,6 +1,8 @@
 using TMPro.Examples;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
+using TMPro;
 
 public class PlayerInputHandler : MonoBehaviour
 {
@@ -82,6 +84,7 @@ public class PlayerInputHandler : MonoBehaviour
     private float menuStartTime;
 
     private float aimStartTime;
+    public bool blockGameplayUIInput;
 
 
     private const float tapThreshold = 0.2f;
@@ -320,6 +323,7 @@ public class PlayerInputHandler : MonoBehaviour
 
     private void OnEnable()
     {
+        if (IsTypingInTextBox()) return;
         moveAction.Enable();
         lookAction.Enable();
         jumpAction.Enable();
@@ -380,8 +384,13 @@ public class PlayerInputHandler : MonoBehaviour
         codexAction.Enable();
     }
 
+    void Update()
+    {
+        if (IsTypingInTextBox()) return;
+    }
     private void LateUpdate()
     {
+        if (IsTypingInTextBox()) return;
         Jump = false;
         Attack = false;
         AimTap = false;
@@ -416,5 +425,29 @@ public class PlayerInputHandler : MonoBehaviour
         if (ability2Action == null) Debug.LogError("Ability2 missing");
         if (extraAbilityAction == null) Debug.LogError("ExtraAbility missing");
         if (menuAction == null) Debug.LogError("Menu missing");
+    }
+
+    public bool IsTypingInTextBox()
+    {
+    if (EventSystem.current == null)
+        return false;
+
+    GameObject selectedObject = EventSystem.current.currentSelectedGameObject;
+
+    if (selectedObject == null)
+        return false;
+
+    TMP_InputField inputField = selectedObject.GetComponentInParent<TMP_InputField>();
+
+    return inputField != null && inputField.isFocused;
+    }
+
+    public void ClearUITaps()
+    {
+    PauseTap = false;
+    MapTap = false;
+    CodexTap = false;
+    EnterTap = false;
+    InteractTap = false;
     }
 }

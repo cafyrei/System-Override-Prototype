@@ -26,6 +26,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 
         OpenQuiz();
         ShowQuestion();
+        player.isInPuzzle = true;
     }
 
     void OpenQuiz()
@@ -97,6 +98,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        player.isInPuzzle = false;
     }
 
 }

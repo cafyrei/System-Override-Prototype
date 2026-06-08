@@ -8,6 +8,15 @@ public class EnemyBullet : MonoBehaviour
     void Start()
     {
         Destroy(gameObject, lifeTime);
-        GetComponent<Rigidbody>().linearVelocity = -transform.forward * speed;
+        GetComponent<Rigidbody>().linearVelocity = transform.forward * speed;
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            PlayerHealth health = other.gameObject.GetComponent<PlayerHealth>();
+            health.TakeDamage(10f);
+        }
     }
 }

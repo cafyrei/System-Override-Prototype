@@ -77,8 +77,6 @@ public class ShieldPassive : PassiveAbility
         isShieldActive = true;
         health.isShielded = true;
 
-        Debug.Log("Shield Activated");
-
         // Spawn shield as child of player
         activeShield = Instantiate(shieldPrefab, player);
         activeShield.transform.localPosition = Vector3.zero;

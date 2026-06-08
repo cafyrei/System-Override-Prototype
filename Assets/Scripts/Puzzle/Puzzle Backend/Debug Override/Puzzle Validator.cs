@@ -1,14 +1,24 @@
 using UnityEngine;
 using TMPro;
 using System;
+using System.Linq;
 
 public class PuzzleValidator : MonoBehaviour
 {
     [Header("List of Input Boxes")]
-    [SerializeField] private ItemDataDebugOverride[] activeInputs;
+    public ItemDataDebugOverride[] activeInputs;
 
     [Header("Enemy AI Reference")]
     [SerializeField] private EnemyAI enemyAI;
+
+    private PlayerInputHandler playerInput;
+    private PlayerMovement playerMovement;
+
+    private void Start()
+    {
+        playerInput = FindAnyObjectByType<PlayerInputHandler>();
+        playerMovement = FindAnyObjectByType<PlayerMovement>();
+    }
 
     public void CheckAllAnswers()
     {
@@ -51,11 +61,17 @@ public class PuzzleValidator : MonoBehaviour
         if (isEverythingCorrect)
         {
             enemyAI.OverrideForDuration(15f);
-            Debug.Log("Enemy Override");
+            playerInput.blockGameplayUIInput = false;
+            playerMovement.isInPuzzle = false;
         }
         else
         {
             Debug.Log("Mistakes found in puzzle answers.");
         }
+    }
+
+    public void RetrieveActiveInputs(GameObject root)
+    {
+            activeInputs = root.GetComponentsInChildren<ItemDataDebugOverride>(true).ToArray();
     }
 }

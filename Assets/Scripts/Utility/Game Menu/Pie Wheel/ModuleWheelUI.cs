@@ -6,6 +6,7 @@ public class ModuleWheelSelector : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerInputHandler inputHandler;
+    [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private BitManager bitManager;
 
     [Header("UI")]
@@ -59,6 +60,8 @@ public class ModuleWheelSelector : MonoBehaviour
     {
         if (inputHandler == null)
             return;
+        
+        if (playerMovement.isInPuzzle)return;
 
         bool currentMenuState = inputHandler.MenuHeld;
         // OPEN

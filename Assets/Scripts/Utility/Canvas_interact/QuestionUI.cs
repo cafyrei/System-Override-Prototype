@@ -6,18 +6,15 @@ public class QuestionUI : MonoBehaviour
 
     void Awake()
     {
-        Debug.Log("QuestionUI Awake: " + gameObject.name);
     }
 
     public void Init(QuestionPuzzle qp)
     {
         puzzle = qp;
-        Debug.Log("Init called on: " + gameObject.name);
     }
 
     public void Answer(bool value)
     {
-        Debug.Log("Button Clicked!");
 
         if (puzzle == null)
         {

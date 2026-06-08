@@ -4221,6 +4221,7 @@ GameObject:
   - component: {fileID: 6053498327971213501}
   - component: {fileID: 4564180430766122904}
   - component: {fileID: 3790753784466839693}
+  - component: {fileID: 3761782421804653118}
   m_Layer: 13
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -4236,7 +4237,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3938115702613669906}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.00020799795, y: -0.9881406, z: 0.1535462, w: -0.0013385627}
+  m_LocalRotation: {x: -0.00020798446, y: -0.9881406, z: 0.15354612, w: -0.0013384764}
   m_LocalPosition: {x: 0, y: 3.0814705, z: 3.3380089}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4380,6 +4381,66 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &3761782421804653118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3938115702613669906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.PostProcessLayer
+  volumeTrigger: {fileID: 1371701515366716955}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 8388608
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 0
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
 --- !u!1 &4078334410312899491
 GameObject:
   m_ObjectHideFlags: 0
@@ -4882,6 +4943,7 @@ MonoBehaviour:
   healthBar: {fileID: 5938528247296755701}
   healthBarGhost: {fileID: 8761724037527294595}
   healthText: {fileID: 2838588527750579944}
+  volumeProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
   maxHealth: 100
   currentHealth: 100
   displayedHealth: 0
@@ -4904,6 +4966,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputHandler
   inputAction: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  blockGameplayUIInput: 0
 --- !u!114 &4915627667479488601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4943,6 +5006,7 @@ MonoBehaviour:
   externalDecay: 5
   maxExternalSpeed: 20
   footstepInterval: 0.5
+  isInPuzzle: 0
 --- !u!114 &9140947094628001233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4968,6 +5032,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModuleWheelSelector
   inputHandler: {fileID: 7428947845391969358}
+  playerMovement: {fileID: 7525304590579588728}
   bitManager: {fileID: 1774203211208731074}
   wheelPanel: {fileID: 0}
   selector: {fileID: 0}
@@ -10989,11 +11054,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7317146050514343972, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.0013385626
+      value: -0.0013384764
       objectReference: {fileID: 0}
     - target: {fileID: 7317146050514343972, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.0002079979
+      value: -0.00020798446
       objectReference: {fileID: 0}
     - target: {fileID: 7317146050514343972, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
       propertyPath: m_LocalRotation.y
@@ -11001,7 +11066,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7317146050514343972, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.15354618
+      value: 0.15354612
       objectReference: {fileID: 0}
     - target: {fileID: 7317146050514343972, guid: 304f3baa1db301845bb1882c8064ed95, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

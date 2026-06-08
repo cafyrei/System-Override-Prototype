@@ -58,7 +58,7 @@ public class KnockbackAoEAbility : ActiveAbility
                 (dir * outwardForce) +
                 (Vector3.up * upwardForce);
 
-            ai.Launch(launchForce, 1f);
+            ai.Launch(launchForce, 0.5f);
         }
     }
 

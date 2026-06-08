@@ -17,6 +17,7 @@ public enum PauseState
 public class PauseMenu : MonoBehaviour
 {
     private PlayerInputHandler input;
+    private PlayerMovement player;
 
     private SoundManager soundManager;
 
@@ -48,6 +49,7 @@ public class PauseMenu : MonoBehaviour
     {
         input = GetComponent<PlayerInputHandler>();
         soundManager = GetComponent<SoundManager>();
+        player = GetComponent<PlayerMovement>();
     }
 
     void Start()
@@ -57,7 +59,18 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
-        if (input.PauseTap)
+
+        if(input.IsTypingInTextBox() || input.blockGameplayUIInput || player.isInPuzzle) 
+        {
+            input.MapTap = false;
+            input.PauseTap = false;
+            input.CodexTap = false;
+            input.EnterTap = false;
+            input.PauseTap = false;
+            return;
+        }
+
+        if (input.PauseTap) 
         {
             HandlePauseInput();
             input.PauseTap = false;

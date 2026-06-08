@@ -15,6 +15,9 @@ public class EnemyAI : MonoBehaviour
     Animator animator;
     EnemyHealth enemyHealth;
     Rigidbody rb;
+    PuzzleValidator puzzleValidator;
+
+    PuzzleRandomizer puzzleRandomizer;
 
     [Header("Layers")]
     [SerializeField] LayerMask terrainLayer;
@@ -47,8 +50,11 @@ public class EnemyAI : MonoBehaviour
     [Header("Override Settings")]
     public bool isOverridden;
     [SerializeField] GameObject overridePanelUI;
-    [SerializeField] GameObject overrideProblemUI;
-    [SerializeField] GameObject overrideSolutionUI;
+    GameObject puzzle;
+    GameObject overrideProblemUI;
+    GameObject overrideSolutionUI;
+    // [SerializeField] GameObject overrideProblemUI;
+    // [SerializeField] GameObject overrideSolutionUI;
     private bool wantToOverride;
     private Canvas canvas;
 
@@ -96,10 +102,11 @@ public class EnemyAI : MonoBehaviour
         animator = GetComponent<Animator>();
         enemyHealth = GetComponent<EnemyHealth>();
         rb = GetComponent<Rigidbody>();
+        puzzleRandomizer = GetComponentInChildren<PuzzleRandomizer>();
 
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
-        if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
-        if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
+        // if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
+        // if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
 
         image.gameObject.SetActive(false);
 
@@ -108,8 +115,25 @@ public class EnemyAI : MonoBehaviour
 
     void Start()
     {
+        // Player Rereferences
         playerInput = FindAnyObjectByType<PlayerInputHandler>();
         playerMovement = FindAnyObjectByType<PlayerMovement>();
+
+        // Pick a random puzzle between 2 variations
+        puzzle = puzzleRandomizer.PickRandomPuzzle();
+
+        // Set that puzzle to active and assign their children to designated variables
+        puzzle.transform.gameObject.SetActive(true);
+        overrideProblemUI = puzzle.transform.GetChild(0).gameObject;
+        overrideSolutionUI = puzzle.transform.GetChild(1).gameObject;
+
+
+        // Reference puzzle validator
+        puzzleValidator = GetComponentInChildren<PuzzleValidator>();
+
+        // Setting UIs to inactive
+        overrideProblemUI.SetActive(false);
+        overrideSolutionUI.SetActive(false);
     }
 
     void Update()
@@ -134,14 +158,16 @@ public class EnemyAI : MonoBehaviour
 
                 if (angle <= overrideAngle)
                 {
-                    Debug.Log("Interact");
+                    if (playerInput.IsTypingInTextBox() || playerMovement.isInPuzzle) return;
                     ShowOverrideProblem();
+                    playerMovement.isInPuzzle = true;
                 }
             }
         }
 
         if (overridePanelUI != null)
         {
+            if (playerInput.IsTypingInTextBox()  || playerMovement.isInPuzzle) return;
             overridePanelUI.SetActive(enemyHealth.isHazed && !isOverridden && !wantToOverride);
         }
 
@@ -163,6 +189,7 @@ public class EnemyAI : MonoBehaviour
     }
     public void ShowOverrideProblem()
     {
+        if (playerInput.IsTypingInTextBox() || playerMovement.isInPuzzle) return;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Debug.Log("Camera Transfer");
@@ -171,9 +198,13 @@ public class EnemyAI : MonoBehaviour
         Time.timeScale = 0f;
 
         overridePanelUI.SetActive(false);
+
         overrideProblemUI.SetActive(true);
 
         playerMovement.SetMovementState(false);
+
+        playerInput.blockGameplayUIInput = true;
+        playerInput.ClearUITaps();
     }
 
     IEnumerator ShowOverrideProblemRoutine()
@@ -197,6 +228,7 @@ public class EnemyAI : MonoBehaviour
 
     public void StartSolutionUI(bool wantToOverride)
     {
+
         if (overrideSolutionUI != null)
         {
             if (wantToOverride)
@@ -205,6 +237,7 @@ public class EnemyAI : MonoBehaviour
                 Debug.Log("Player chose to override. Starting override routine.");
 
                 overrideSolutionUI.SetActive(true);
+                puzzleValidator.RetrieveActiveInputs(overrideSolutionUI);
             }
             else
             {
@@ -297,7 +330,6 @@ public class EnemyAI : MonoBehaviour
 
                     if (targetHealth != null)
                     {
-                        Debug.Log($"Attacking {companionTargetEnemy.name} for {damage} damage.");
                         targetHealth.TakeDamage(damage);
                     }
 

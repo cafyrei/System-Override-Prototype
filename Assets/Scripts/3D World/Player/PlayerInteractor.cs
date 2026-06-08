@@ -25,6 +25,8 @@ public class PlayerInteractor : MonoBehaviour
     {
         if (interactorSource == null || input == null) return;
 
+        if (input.IsTypingInTextBox()) return;
+
         DetectInteractable();
 
         if (input.InteractTap && currentTarget != null)

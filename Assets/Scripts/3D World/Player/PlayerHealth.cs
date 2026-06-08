@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -11,6 +13,9 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] Image healthBar;
     [SerializeField] Image healthBarGhost;
     [SerializeField] TextMeshProUGUI healthText;
+    [SerializeField] VolumeProfile volumeProfile;
+    Vignette vignette;
+    Color initialColor;
 
     [Header("Health Points")]
     public float maxHealth = 100f;
@@ -36,6 +41,9 @@ public class PlayerHealth : MonoBehaviour
     void Start()
     {
         displayedHealth = currentHealth;
+        initialColor = healthText.color;
+
+        if (volumeProfile.TryGet<Vignette>(out vignette)) vignette.intensity.Override(0f);
     }
     void Update()
     {
@@ -44,6 +52,8 @@ public class PlayerHealth : MonoBehaviour
             if (isDead) return;
             PlayDeath();
         }
+
+        if (hit) TakeDamage(10f);
 
         if (currentHealth < maxHealth && !isHealing)
         {
@@ -56,7 +66,8 @@ public class PlayerHealth : MonoBehaviour
         healthBar.fillAmount = displayedHealth / maxHealth;
         healthText.text = Mathf.CeilToInt(currentHealth).ToString();
 
-        if (currentHealth <= redBarValue) { healthText.color = Color.red;}
+        if (currentHealth <= redBarValue) { healthText.color = Color.red; }
+        else { healthText.color = initialColor; } 
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit) {
@@ -67,6 +78,7 @@ public class PlayerHealth : MonoBehaviour
             EnemyAnimation animation = hit.gameObject.GetComponentInParent<EnemyAnimation>();
 
             if (enemyAI == null || animation == null) return;
+            if (enemyAI.isOverridden) return;
 
             if (hasHitPlayer) return;
 
@@ -74,17 +86,12 @@ public class PlayerHealth : MonoBehaviour
                 hasHitPlayer = true;
                 StartCoroutine(ResetMeleeHit());
         }
-
-        if (hit.gameObject.CompareTag("Bullet"))
-        {
-            TakeDamage(10f);
-            Destroy(hit.gameObject);
-        }
     }
-    void TakeDamage(float damage)
+    public void TakeDamage(float damage)
     {
         currentHealth -= damage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        StartCoroutine(HitOverlay());
         SoundManager.PlaySound(SoundType.HIT, Random.Range(0.5f,1f));
     }
 
@@ -107,5 +114,12 @@ public class PlayerHealth : MonoBehaviour
         isHealing = true;
         yield return new WaitForSeconds(healCooldown);
         isHealing = false;
+    }
+
+    IEnumerator HitOverlay()
+    {
+        vignette.intensity.Override(0.4f);
+        yield return new WaitForSeconds(0.2f);
+        vignette.intensity.Override(0f);
     }
 }

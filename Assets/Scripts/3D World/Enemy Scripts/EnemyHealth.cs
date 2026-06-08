@@ -12,6 +12,8 @@ public class EnemyHealth : MonoBehaviour
     public bool isHazed;
     public bool isDead;
 
+    float chance = 1f;
+
     [Header("Health Point HUD")]
     [SerializeField] Image healthBar;
 
@@ -55,11 +57,6 @@ public class EnemyHealth : MonoBehaviour
         if (isDead) return;
 
         currentHealth -= damage;
-
-        if (currentHealth <= 0)
-        {
-            EnterHazedState();
-        }
         StartCoroutine(EnemyHit());
     }
 
@@ -67,7 +64,9 @@ public class EnemyHealth : MonoBehaviour
     {
         if (currentHealth <= 0 && !isHazed && !isDead)
         {
-            EnterHazedState();
+            // Enemy has 40% chance of being overriden by player 
+            if (Random.value <= chance) EnterHazedState();
+            else Die();
         }
     }
 
