@@ -20,171 +20,135 @@ public class ModuleWheelSelector : MonoBehaviour
     [SerializeField] private TMP_Text previewText;
     [SerializeField] private Image previewImage;
 
-    [Header("Module Data")]
+    [Header("Modules")]
     [SerializeField] private ModuleType[] moduleTypes;
     [SerializeField] private string[] moduleNames;
     [SerializeField] private Sprite[] moduleIcons;
 
-    [Header("Settings")]
+    [Header("Wheel Settings")]
     [SerializeField] private float selectorDistance = 200f;
-    [SerializeField] private float selectorSmoothTime = 0.05f;
-    [SerializeField] private float animationSpeed = 12f;
+    [SerializeField] private float selectorSmoothSpeed = 15f;
+    [SerializeField] private float cursorSpeed = 1200f;
+    [SerializeField] private float deadzone = 25f;      
+
+    [Header("Time")]
     [SerializeField] private float slowTimeScale = 0.2f;
-    // [SerializeField] private float wheelSensitivity = 0.02f;
-    [SerializeField] private float mouseSpeed = 8f;
-    [SerializeField] private float deadzone = 0.01f;
 
-    [Header("Sounds")]
-    [SerializeField] AudioClip skillSound;
+    [Header("Audio")]
+    [SerializeField] private AudioClip skillSound;
 
-    private int currentIndex;
     private bool wheelOpen;
-    private bool hasPlayedOpenSound;
-    private bool previousMenuState;
+    private Vector2 wheelDirection;
+    private int currentIndex;
 
-    private float defaultSensitivity;
-
-    private Vector2 currentSelectorVelocity;
-
-    // VIRTUAL CURSOR
     private Vector2 virtualCursor;
+    private Vector2 currentSelectorPosition;
 
     private void Start()
     {
+        ValidateSetup();
         wheelPanel.SetActive(false);
-
         ResetPreview();
     }
 
     private void Update()
     {
-        if (inputHandler == null)
+        if (playerMovement != null && playerMovement.isInPuzzle)
             return;
-        
-        if (playerMovement.isInPuzzle)return;
 
-        bool currentMenuState = inputHandler.MenuHeld;
-        // OPEN
-        if (inputHandler.MenuHeld && !wheelOpen)
+        if (inputHandler.MenuHeld)
         {
-            OpenWheel();
-        }
+            if (!wheelOpen)
+                OpenWheel();
 
-        // UPDATE
-        if (wheelOpen)
-        {
             UpdateSelection();
         }
-
-        // CLOSE
-        if (!inputHandler.MenuHeld && wheelOpen)
+        else
         {
-            ConfirmSelection();
-            CloseWheel();
+            if (wheelOpen)
+                CloseWheel();
         }
-        previousMenuState = currentMenuState;
+    }
+
+    private void ValidateSetup()
+    {
+        if (moduleTypes.Length != moduleNames.Length ||
+            moduleTypes.Length != moduleIcons.Length ||
+            moduleTypes.Length != sliceImages.Length)
+        {
+            Debug.LogError("[ModuleWheelSelector] Array lengths do not match!");
+        }
     }
 
     private void OpenWheel()
     {
-        if (!hasPlayedOpenSound)
-        {
-        SoundManager.PlaySound(SoundType.OPEN_SKILL);
-        hasPlayedOpenSound = true;
-        }
+        if (wheelOpen) return;
 
         wheelOpen = true;
-    
         wheelPanel.SetActive(true);
-
-        currentSelectorVelocity = Vector2.zero;
-
-        // RESET CURSOR
-        virtualCursor = Vector2.up * selectorDistance;
 
         Time.timeScale = slowTimeScale;
 
-        Cursor.visible = false;
+        wheelDirection = Vector2.zero;
+        virtualCursor = Vector2.zero;
+        currentSelectorPosition = Vector2.zero;
+        currentIndex = -1;
 
-        UpdatePreview(currentIndex);
+        selector.anchoredPosition = Vector2.zero;
+        ResetPreview();
     }
 
     private void CloseWheel()
     {
+        if (!wheelOpen) return;
+
         wheelOpen = false;
-
         wheelPanel.SetActive(false);
-
         Time.timeScale = 1f;
-        hasPlayedOpenSound = false;
-    }
 
+        if (currentIndex >= 0)
+        {
+            ConfirmSelection();
+        }
+    }
     private void UpdateSelection()
     {
         Vector2 lookInput = inputHandler.Look;
 
-        // MOUSE MOVEMENT -> VIRTUAL STICK
-        virtualCursor += lookInput * mouseSpeed;
+        virtualCursor += lookInput * cursorSpeed * Time.unscaledDeltaTime;
 
-        // LIMIT RANGE
-        virtualCursor = Vector2.ClampMagnitude(
-            virtualCursor,
-            selectorDistance
-        );
+        if (virtualCursor.magnitude > selectorDistance)
+        {
+            virtualCursor = virtualCursor.normalized * selectorDistance;
+        }
 
-        // DEADZONE
         if (virtualCursor.magnitude < deadzone)
         {
-            selector.anchoredPosition = Vector2.Lerp(
-                selector.anchoredPosition,
-                Vector2.zero,
-                Time.unscaledDeltaTime * animationSpeed
-            );
-
+            currentIndex = -1;
+            selector.anchoredPosition = Vector2.zero;
+            ResetPreview();
+            HighlightSlices();
             return;
         }
 
-        Vector2 direction = virtualCursor.normalized;
+        wheelDirection = virtualCursor.normalized;
 
-        // ANGLE
-        float angle = Mathf.Atan2(
-            direction.y,
-            direction.x
-        ) * Mathf.Rad2Deg;
+        float angle = Mathf.Atan2(wheelDirection.x, wheelDirection.y) * Mathf.Rad2Deg;
 
-        angle = (angle + 360f) % 360f;
+        if (angle < 0) angle += 360f;
 
-        float adjustedAngle = (angle + 90f) % 360f;
-
-        // SLICE SIZE
         float sliceSize = 360f / moduleTypes.Length;
+
+        float adjustedAngle = (angle + (sliceSize / 2f)) % 360f;
 
         currentIndex = Mathf.FloorToInt(adjustedAngle / sliceSize);
 
-        currentIndex %= moduleTypes.Length;
+        currentSelectorPosition = Vector2.Lerp(currentSelectorPosition, virtualCursor, Time.unscaledDeltaTime * selectorSmoothSpeed);
+        selector.anchoredPosition = currentSelectorPosition;
 
-        // UPDATE PREVIEW
+        selector.rotation = Quaternion.Euler(0f, 0f, -angle);
+
         UpdatePreview(currentIndex);
-
-        // TARGET POSITION
-        Vector2 targetPosition =
-            direction * selectorDistance;
-
-        // SMOOTH POSITION
-        selector.anchoredPosition = Vector2.SmoothDamp(
-            selector.anchoredPosition,
-            targetPosition,
-            ref currentSelectorVelocity,
-            selectorSmoothTime
-        );
-
-        // SMOOTH ROTATION
-        selector.rotation = Quaternion.Lerp(
-            selector.rotation,
-            Quaternion.Euler(0, 0, angle - 90f),
-            Time.unscaledDeltaTime * 15f
-        );
-
         HighlightSlices();
     }
 
@@ -192,52 +156,21 @@ public class ModuleWheelSelector : MonoBehaviour
     {
         for (int i = 0; i < sliceImages.Length; i++)
         {
-            bool isSelected = i == currentIndex;
+            bool selected = (i == currentIndex);
 
-            Color targetColor =
-                isSelected
-                ? Color.white
-                : Color.gray;
+            Color targetColor = selected ? Color.white : Color.gray;
+            Vector3 targetScale = selected ? Vector3.one * 1.1f : Vector3.one;
 
-            Vector3 targetScale =
-                isSelected
-                ? Vector3.one * 1.1f
-                : Vector3.one;
-
-            // SMOOTH COLOR
-            sliceImages[i].color = Color.Lerp(
-                sliceImages[i].color,
-                targetColor,
-                Time.unscaledDeltaTime * animationSpeed
-            );
-
-            // SMOOTH SCALE
-            sliceImages[i].transform.localScale = Vector3.Lerp(
-                sliceImages[i].transform.localScale,
-                targetScale,
-                Time.unscaledDeltaTime * animationSpeed
-            );
+            sliceImages[i].color = Color.Lerp(sliceImages[i].color, targetColor, Time.unscaledDeltaTime * 12f);
+            sliceImages[i].transform.localScale = Vector3.Lerp(sliceImages[i].transform.localScale, targetScale, Time.unscaledDeltaTime * 12f);
         }
     }
 
     private void UpdatePreview(int index)
     {
+        if (index < 0 || index >= moduleTypes.Length) return;
 
-        if (moduleNames == null ||
-            moduleIcons == null)
-            return;
-
-        if (index < 0 ||
-            index >= moduleNames.Length ||
-            index >= moduleIcons.Length)
-            return;
-
-        // Debug.Log("Preview Updated: " + moduleNames[index]);
-
-        if (previewText != null)
-        {
-            previewText.text = moduleNames[index];
-        }
+        if (previewText != null) previewText.text = moduleNames[index];
 
         if (previewImage != null)
         {
@@ -248,11 +181,7 @@ public class ModuleWheelSelector : MonoBehaviour
 
     private void ResetPreview()
     {
-        if (previewText != null)
-        {
-            previewText.text = "";
-        }
-
+        if (previewText != null) previewText.text = "";
         if (previewImage != null)
         {
             previewImage.sprite = null;
@@ -262,14 +191,13 @@ public class ModuleWheelSelector : MonoBehaviour
 
     private void ConfirmSelection()
     {
-        if (bitManager == null)
-            return;
+        if (bitManager == null || currentIndex < 0 || currentIndex >= moduleTypes.Length) return;
 
-        if (currentIndex < 0 || currentIndex >= moduleTypes.Length)
-            return;
+        bitManager.SwitchModule(moduleTypes[currentIndex]);
 
-        ModuleType selectedModule = moduleTypes[currentIndex];
-
-        bitManager.SwitchModule(selectedModule);
+        if (skillSound != null && Camera.main != null)
+        {
+            AudioSource.PlayClipAtPoint(skillSound, Camera.main.transform.position);
+        }
     }
 }
