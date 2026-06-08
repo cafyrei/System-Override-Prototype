@@ -4,23 +4,45 @@ using TMPro;
 
 public class AbilityCooldownUI : MonoBehaviour
 {
-    [SerializeField] Image image;
-    [SerializeField] Ability skill;
-    [SerializeField] TextMeshProUGUI cooldownText;
+    [Header("UI References")]
+    [SerializeField] private Image image;
+    [SerializeField] private TextMeshProUGUI cooldownText;
 
+    [Header("Ability Setup")]
+    [SerializeField] private Ability skill;
 
-    void Start()
-    {
-    }
     void Update()
     {
-        image.fillAmount = 1f - (skill.GetRemainingCooldown() / skill.cooldown);
+        if (image == null || cooldownText == null || skill == null)
+        {
+            return; 
+        }
 
-        cooldownText.text = ((int)skill.GetRemainingCooldown()).ToString();
-
-        if (image.fillAmount == 1f)
+        float maxCooldown = skill.cooldown;
+        if (maxCooldown <= 0f)
+        {
+            image.fillAmount = 1f;
             cooldownText.alpha = 0f;
-        else
+            return;
+        }
+
+        float remaining = skill.GetRemainingCooldown();
+
+        image.fillAmount = 1f - (remaining / maxCooldown);
+
+        if (remaining > 0f)
+        {
+            cooldownText.text = Mathf.CeilToInt(remaining).ToString();
             cooldownText.alpha = 1f;
+        }
+        else
+        {
+            cooldownText.alpha = 0f;
+        }
+    }
+
+    public void SetTrackedAbility(Ability newSkill)
+    {
+        skill = newSkill;
     }
 }
