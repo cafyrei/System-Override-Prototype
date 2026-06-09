@@ -6,6 +6,13 @@ public class PullAbility : ActiveAbility
     public float radius = 5f;
     public float force = 10f;
     public float delay = 0.1f;
+    
+    [Header("Incapacitation Settings")]
+    [Tooltip("How long the physical pull movement lasts.")]
+    public float pullDuration = 0.3f;
+    [Tooltip("How long the enemy is stunned AFTER arriving.")]
+    public float stunDuration = 1.5f; 
+
     [SerializeField] private LayerMask enemyLayer;
     private Collider[] lastDetectedEnemies;
     private Transform player;
@@ -34,20 +41,20 @@ public class PullAbility : ActiveAbility
 
         Vector3 center = movement.transform.position;
 
-        Collider[] enemies = Physics.OverlapSphere(center, radius, enemyLayer);
+        lastDetectedEnemies = Physics.OverlapSphere(center, radius, enemyLayer);
 
-        foreach (var enemy in enemies)
+        foreach (var enemy in lastDetectedEnemies)
         {
             EnemyAI enemyAI = enemy.GetComponent<EnemyAI>();
 
             if (enemyAI != null)
             {
-                enemyAI.ApplyPull(center, force);
+                enemyAI.ApplyPull(center, force, pullDuration);
+                
+                enemyAI.Stun(pullDuration + stunDuration);
             }
         }
     }
-
-    
 
     void OnDrawGizmosSelected()
     {

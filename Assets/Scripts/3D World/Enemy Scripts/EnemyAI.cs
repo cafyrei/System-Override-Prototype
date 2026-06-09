@@ -476,16 +476,40 @@ public class EnemyAI : MonoBehaviour
         {
             animator.SetBool("Walk", false);
             animator.SetBool("Run", true);
-            navAgent.SetDestination(playerTransform.position);
+
+            float uniqueAngle = (gameObject.GetInstanceID() % 8) * 45f;
+
+            Vector3 offset = Quaternion.Euler(0, uniqueAngle, 0) * Vector3.forward * (attackRange * 0.8f);
+            Vector3 targetPosition = playerTransform.position + offset;
+
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(targetPosition, out hit, 2f, NavMesh.AllAreas))
+            {
+                navAgent.SetDestination(hit.position);
+            }
+            else
+            {
+                navAgent.SetDestination(playerTransform.position);
+            }
         }
     }
-
     void PerformAttack()
     {
         animator.SetBool("Walk", false);
         animator.SetBool("Run", false);
 
-        navAgent.ResetPath();
+        if (navAgent.hasPath)
+        {
+            navAgent.ResetPath();
+        }
+
+        navAgent.avoidancePriority = 40;
+
+        if (playerTransform != null)
+        {
+            transform.LookAt(new Vector3(playerTransform.position.x, transform.position.y, playerTransform.position.z));
+        }
+
         if (playerTransform != null)
         {
             transform.LookAt(new Vector3(playerTransform.position.x, transform.position.y, playerTransform.position.z));
@@ -530,7 +554,7 @@ public class EnemyAI : MonoBehaviour
         isActive = true;
     }
 
-    public void ApplyPull(Vector3 targetPosition, float force, float duration = 0.5f)
+    public void ApplyPull(Vector3 targetPosition, float force, float duration = 0.3f)
     {
         StartCoroutine(PullRoutine(targetPosition, force, duration));
     }
@@ -540,24 +564,14 @@ public class EnemyAI : MonoBehaviour
         if (enemyHealth.isDead || isOverridden)
             yield break;
 
-        navAgent.enabled = false;
-
-        rb.isKinematic = false;
-        rb.linearVelocity = Vector3.zero;
+        PrepareForPhysicsLaunch();
 
         Vector3 direction = (targetPosition - transform.position).normalized;
-
         rb.AddForce(direction * force, ForceMode.Impulse);
 
         yield return new WaitForSeconds(duration);
 
-        rb.linearVelocity = Vector3.zero;
-        rb.isKinematic = true;
-
-        Vector3 currentPos = transform.position;
-
-        navAgent.enabled = true;
-        navAgent.Warp(currentPos);
+        CompletePhysicsLaunch();
     }
 
     public void PrepareForPhysicsLaunch()
