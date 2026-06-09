@@ -16,6 +16,7 @@ public class Objective_Checker : MonoBehaviour
     [Header("UI Panels (Relay Only)")]
     [SerializeField] GameObject warningPanel;
     [SerializeField] GameObject interactPanel;
+    [SerializeField] GameObject successPanel;
 
     private bool objectiveCompleted = false;
 
@@ -56,6 +57,6 @@ public class Objective_Checker : MonoBehaviour
 
                 break;
         }
-
+        
     }
 }

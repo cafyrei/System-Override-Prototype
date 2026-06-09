@@ -3,6 +3,8 @@ using TMPro;
 
 public class HackGameManager : MonoBehaviour
 {
+
+    [SerializeField] private Animator UIAnimations;
     public static HackGameManager Instance;
 
     [Header("Timer")]
@@ -65,9 +67,11 @@ public class HackGameManager : MonoBehaviour
         if (gameEnded) return;
         gameEnded = true;
 
-        // 1. UI and State Updates
         winPanel.SetActive(true);
-        Time.timeScale = 1f; 
+
+        // UIAnimations.SetTrigger("Open");
+
+        Time.timeScale = 1f;
         ObjectiveManager.Instance.NextObjective();
 
         if (player != null)
@@ -87,10 +91,10 @@ public class HackGameManager : MonoBehaviour
 
         // 1. UI and State Updates
         losePanel.SetActive(true);
-        
+
         // WARNING: If you set this to 0f, ensure your Lose Menu UI buttons 
         // set Time.timeScale = 1f; when restarting!
-        Time.timeScale = 0f; 
+        Time.timeScale = 0f;
 
         // 2. Unload scene LAST
         UnloadCurrentScene();
@@ -98,6 +102,8 @@ public class HackGameManager : MonoBehaviour
 
     private void UnloadCurrentScene()
     {
+        UIAnimations.SetTrigger("Close");
+
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
         if (transition != null)
         {
