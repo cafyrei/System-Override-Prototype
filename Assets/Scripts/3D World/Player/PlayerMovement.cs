@@ -158,7 +158,7 @@ public class PlayerMovement : MonoBehaviour
         {
             // Vector3.Dot returns a negative value if the movement direction opposes the player's body facing direction
             float movementDot = Vector3.Dot(transform.forward, direction.normalized);
-            isMovingBackward = movementDot < -0.1f; 
+            isMovingBackward = movementDot < -0.1f;
         }
 
         animator.SetFloat("Vertical", move.y, 0.4f, Time.deltaTime);
@@ -218,10 +218,31 @@ public class PlayerMovement : MonoBehaviour
 
     public Vector3 GetMoveDirection()
     {
-        Vector2 move = input.Move;
-        Vector3 dir = transform.right * move.x + transform.forward * move.y;
+        Vector2 move = canMove ? input.Move : Vector2.zero;
+        Vector3 direction = Vector3.zero;
 
-        return dir.sqrMagnitude > 0.01f ? dir.normalized : transform.forward;
+        if (cameraSwitcher != null && cameraSwitcher.isAiming)
+        {
+            Vector3 forward = transform.forward;
+            Vector3 right = transform.right;
+            forward.y = 0;
+            right.y = 0;
+            direction = right * move.x + forward * move.y;
+        }
+        else if (cameraTransform != null)
+        {
+            Vector3 forward = cameraTransform.forward;
+            Vector3 right = cameraTransform.right;
+            forward.y = 0;
+            right.y = 0;
+            direction = right * move.x + forward * move.y;
+        }
+        else
+        {
+            direction = transform.forward;
+        }
+
+        return direction.sqrMagnitude > 0.001f ? direction.normalized : transform.forward;
     }
 
     public void SetMovementState(bool state)
