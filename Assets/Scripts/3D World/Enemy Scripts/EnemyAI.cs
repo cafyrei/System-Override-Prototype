@@ -4,7 +4,6 @@ using UnityEngine.UI;
 using UnityEngine.AI;
 using Unity.Cinemachine;
 
-
 public class EnemyAI : MonoBehaviour
 {
     #region Variable Declarations
@@ -16,7 +15,6 @@ public class EnemyAI : MonoBehaviour
     EnemyHealth enemyHealth;
     Rigidbody rb;
     PuzzleValidator puzzleValidator;
-
     PuzzleRandomizer puzzleRandomizer;
 
     [Header("Layers")]
@@ -36,7 +34,7 @@ public class EnemyAI : MonoBehaviour
     public float attackRange = 1.8f;
     public float stopDistance = 2.2f;
     public int attackType; // 0 for Melee, 1 for Ranged
-    // If enemy is melee, these two will be null
+    
     [SerializeField] Transform bulletLocation;
     [SerializeField] GameObject bulletPrefab;
 
@@ -53,8 +51,6 @@ public class EnemyAI : MonoBehaviour
     GameObject puzzle;
     GameObject overrideProblemUI;
     GameObject overrideSolutionUI;
-    // [SerializeField] GameObject overrideProblemUI;
-    // [SerializeField] GameObject overrideSolutionUI;
     private bool wantToOverride;
     private Canvas canvas;
 
@@ -94,48 +90,42 @@ public class EnemyAI : MonoBehaviour
         if (navAgent == null) navAgent = GetComponent<NavMeshAgent>();
 
         canvas = GetComponentInChildren<Canvas>();
-
         if (canvas != null)
         {
             canvas.worldCamera = Camera.main;
         }
 
-        // cinemachineCamera = GetComponentInChildren<CinemachineCamera>();
         animator = GetComponent<Animator>();
         enemyHealth = GetComponent<EnemyHealth>();
         rb = GetComponent<Rigidbody>();
         puzzleRandomizer = GetComponentInChildren<PuzzleRandomizer>();
 
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
-        // if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
-        // if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
+        if (image != null) image.gameObject.SetActive(false);
 
-        image.gameObject.SetActive(false);
-
-        navAgent.stoppingDistance = attackRange;
+        if (navAgent != null) navAgent.stoppingDistance = attackRange;
     }
 
     void Start()
     {
-        // Player Rereferences
         playerInput = FindAnyObjectByType<PlayerInputHandler>();
         playerMovement = FindAnyObjectByType<PlayerMovement>();
 
-        // Pick a random puzzle between 2 variations
-        puzzle = puzzleRandomizer.PickRandomPuzzle();
+        if (puzzleRandomizer != null)
+        {
+            puzzle = puzzleRandomizer.PickRandomPuzzle();
+            if (puzzle != null)
+            {
+                puzzle.SetActive(true);
+                overrideProblemUI = puzzle.transform.GetChild(0).gameObject;
+                overrideSolutionUI = puzzle.transform.GetChild(1).gameObject;
+            }
+        }
 
-        // Set that puzzle to active and assign their children to designated variables
-        puzzle.transform.gameObject.SetActive(true);
-        overrideProblemUI = puzzle.transform.GetChild(0).gameObject;
-        overrideSolutionUI = puzzle.transform.GetChild(1).gameObject;
-
-
-        // Reference puzzle validator
         puzzleValidator = GetComponentInChildren<PuzzleValidator>();
 
-        // Setting UIs to inactive
-        overrideProblemUI.SetActive(false);
-        overrideSolutionUI.SetActive(false);
+        if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
+        if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
     }
 
     void Update()
@@ -147,16 +137,12 @@ public class EnemyAI : MonoBehaviour
 
         if (enemyHealth.isHazed && playerInput != null && playerInput.InteractTap)
         {
-            float distanceToPlayer =
-                Vector3.Distance(transform.position, playerTransform.position);
+            float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
             if (distanceToPlayer <= overrideRange)
             {
-                Vector3 directionToEnemy =
-                    (transform.position - playerTransform.position).normalized;
-
-                float angle =
-                    Vector3.Angle(playerTransform.forward, directionToEnemy);
+                Vector3 directionToEnemy = (transform.position - playerTransform.position).normalized;
+                float angle = Vector3.Angle(playerTransform.forward, directionToEnemy);
 
                 if (angle <= overrideAngle)
                 {
@@ -175,7 +161,7 @@ public class EnemyAI : MonoBehaviour
 
         if (enemyHealth.isHazed && !isOverridden)
         {
-            navAgent.ResetPath();
+            if (navAgent.enabled) navAgent.ResetPath();
             return;
         }
 
@@ -189,22 +175,20 @@ public class EnemyAI : MonoBehaviour
             UpdateBehaviorState();
         }
     }
+
     public void ShowOverrideProblem()
     {
         if (playerInput.IsTypingInTextBox() || playerMovement.isInPuzzle) return;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Debug.Log("Camera Transfer");
-        cinemachineCamera.Priority = 5;
+        if (cinemachineCamera != null) cinemachineCamera.Priority = 5;
 
         Time.timeScale = 0f;
-
-        overridePanelUI.SetActive(false);
-
-        overrideProblemUI.SetActive(true);
+        if (overridePanelUI != null) overridePanelUI.SetActive(false);
+        if (overrideProblemUI != null) overrideProblemUI.SetActive(true);
 
         playerMovement.SetMovementState(false);
-
         playerInput.blockGameplayUIInput = true;
         playerInput.ClearUITaps();
     }
@@ -212,7 +196,7 @@ public class EnemyAI : MonoBehaviour
     IEnumerator ShowOverrideProblemRoutine()
     {
         yield return new WaitForSeconds(2f);
-        overrideProblemUI.SetActive(false);
+        if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
     }
 
     public void OverrideForDuration(float duration)
@@ -220,9 +204,9 @@ public class EnemyAI : MonoBehaviour
         StopAllCoroutines();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        overrideSolutionUI.SetActive(false);
+        if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
         Time.timeScale = 1f;
-        cinemachineCamera.Priority = 0;
+        if (cinemachineCamera != null) cinemachineCamera.Priority = 0;
         playerMovement.SetMovementState(true);
 
         StartCoroutine(OverrideRoutine(duration));
@@ -230,16 +214,15 @@ public class EnemyAI : MonoBehaviour
 
     public void StartSolutionUI(bool wantToOverride)
     {
-
         if (overrideSolutionUI != null)
         {
             if (wantToOverride)
             {
-                cinemachineCamera.Priority = 3;
+                if (cinemachineCamera != null) cinemachineCamera.Priority = 3;
                 Debug.Log("Player chose to override. Starting override routine.");
 
                 overrideSolutionUI.SetActive(true);
-                puzzleValidator.RetrieveActiveInputs(overrideSolutionUI);
+                if (puzzleValidator != null) puzzleValidator.RetrieveActiveInputs(overrideSolutionUI);
             }
             else
             {
@@ -251,8 +234,7 @@ public class EnemyAI : MonoBehaviour
     public void Continue()
     {
         wantToOverride = true;
-        overrideProblemUI.SetActive(false);
-
+        if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
         StartSolutionUI(wantToOverride);
     }
 
@@ -260,17 +242,16 @@ public class EnemyAI : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.Locked;
         wantToOverride = false;
-        cinemachineCamera.Priority = 0;
+        if (cinemachineCamera != null) cinemachineCamera.Priority = 0;
         Time.timeScale = 1f;
         playerMovement.SetMovementState(true);
-        overrideProblemUI.SetActive(false);
-
+        if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
     }
 
     IEnumerator OverrideRoutine(float duration)
     {
         isOverridden = true;
-        image.gameObject.SetActive(true);
+        if (image != null) image.gameObject.SetActive(true);
 
         enemyHealth.CancelHazeForOverride();
 
@@ -280,13 +261,11 @@ public class EnemyAI : MonoBehaviour
         animator.SetBool("Walk", false);
         animator.SetBool("Run", false);
 
-        // Override Duration
         float durationTime = duration;
-
         while (durationTime > 0)
         {
             durationTime -= Time.deltaTime;
-            image.fillAmount = durationTime / duration;
+            if (image != null) image.fillAmount = durationTime / duration;
             yield return null;
         }
 
@@ -296,7 +275,7 @@ public class EnemyAI : MonoBehaviour
 
     public void HidePanel()
     {
-        overridePanelUI.SetActive(false);
+        if (overridePanelUI != null) overridePanelUI.SetActive(false);
     }
 
     void PerformCompanionBehavior()
@@ -307,27 +286,25 @@ public class EnemyAI : MonoBehaviour
 
         if (companionTargetEnemy != null)
         {
-
             float distanceToTarget = Vector3.Distance(transform.position, companionTargetEnemy.position);
 
             if (distanceToTarget > engagementRange)
             {
                 animator.SetBool("Walk", false);
                 animator.SetBool("Run", true);
-                navAgent.SetDestination(companionTargetEnemy.position);
+                if (navAgent.enabled) navAgent.SetDestination(companionTargetEnemy.position);
             }
             else
             {
                 animator.SetBool("Walk", false);
                 animator.SetBool("Run", false);
-                navAgent.ResetPath();
+                if (navAgent.enabled) navAgent.ResetPath();
 
                 transform.LookAt(new Vector3(companionTargetEnemy.position.x, transform.position.y, companionTargetEnemy.position.z));
 
                 if (!isOnAttackCooldown)
                 {
                     animator.SetTrigger("Attack" + Random.Range(1, 3));
-
                     EnemyHealth targetHealth = companionTargetEnemy.GetComponent<EnemyHealth>();
 
                     if (targetHealth != null)
@@ -349,13 +326,13 @@ public class EnemyAI : MonoBehaviour
             {
                 animator.SetBool("Run", false);
                 animator.SetBool("Walk", true);
-                navAgent.SetDestination(targetPosition);
+                if (navAgent.enabled) navAgent.SetDestination(targetPosition);
             }
             else
             {
                 animator.SetBool("Walk", false);
                 animator.SetBool("Run", false);
-                navAgent.ResetPath();
+                if (navAgent.enabled) navAgent.ResetPath();
             }
         }
     }
@@ -363,14 +340,8 @@ public class EnemyAI : MonoBehaviour
     void FindClosestEnemy()
     {
         Collider[] nearbyEnemies = Physics.OverlapSphere(transform.position, companionScanRadius, enemyLayerMask);
-
-
-        // // DEBUG: Un-commentif not moving for sphere debug to see anything at all
-        // Debug.Log($"OverlapSphere found {nearbyEnemies.Length} colliders on the assigned layer.");
-
         float closestDistance = Mathf.Infinity;
         Transform bestTarget = null;
-
 
         foreach (Collider col in nearbyEnemies)
         {
@@ -378,17 +349,14 @@ public class EnemyAI : MonoBehaviour
                 continue;
 
             EnemyHealth targetHealth = col.GetComponentInParent<EnemyHealth>();
-
             if (targetHealth == null || targetHealth.isDead || targetHealth.isHazed)
                 continue;
 
             EnemyAI targetAI = col.GetComponentInParent<EnemyAI>();
-
             if (targetAI != null && targetAI.isOverridden)
                 continue;
 
             float distance = Vector3.Distance(transform.position, targetHealth.transform.position);
-
             if (distance < closestDistance)
             {
                 closestDistance = distance;
@@ -415,12 +383,11 @@ public class EnemyAI : MonoBehaviour
 
             if (distanceToPlayer > attackRange)
             {
-                animator.SetBool("Run", true);
-                navAgent.SetDestination(playerTransform.position);
+                // Fix: Force units to keep dynamic ring targets when within engagement bounds
+                PerformChase();
             }
             else
             {
-                navAgent.ResetPath();
                 PerformAttack();
             }
         }
@@ -455,7 +422,7 @@ public class EnemyAI : MonoBehaviour
             FindPatrolPoint();
         }
 
-        if (hasPatrolPoint)
+        if (hasPatrolPoint && navAgent.enabled)
         {
             navAgent.SetDestination(currentPatrolPoint);
             animator.SetBool("Walk", true);
@@ -464,7 +431,7 @@ public class EnemyAI : MonoBehaviour
         if (Vector3.Distance(transform.position, currentPatrolPoint) < 1f)
         {
             hasPatrolPoint = false;
-            navAgent.ResetPath();
+            if (navAgent.enabled) navAgent.ResetPath();
             animator.SetBool("Walk", false);
             animator.SetBool("Run", false);
         }
@@ -477,37 +444,42 @@ public class EnemyAI : MonoBehaviour
             animator.SetBool("Walk", false);
             animator.SetBool("Run", true);
 
-            float uniqueAngle = (gameObject.GetInstanceID() % 8) * 45f;
+            // Fix: Reset avoidance priority back to baseline while actively moving
+            if (navAgent.enabled)
+            {
+                navAgent.avoidancePriority = 50;
+            }
 
-            Vector3 offset = Quaternion.Euler(0, uniqueAngle, 0) * Vector3.forward * (attackRange * 0.8f);
+            float uniqueAngle = (gameObject.GetInstanceID() % 8) * 45f;
+            Vector3 offset = Quaternion.Euler(0, uniqueAngle, 0) * Vector3.forward * (attackRange * 0.9f);
             Vector3 targetPosition = playerTransform.position + offset;
 
             NavMeshHit hit;
             if (NavMesh.SamplePosition(targetPosition, out hit, 2f, NavMesh.AllAreas))
             {
-                navAgent.SetDestination(hit.position);
+                if (navAgent.enabled) navAgent.SetDestination(hit.position);
             }
             else
             {
-                navAgent.SetDestination(playerTransform.position);
+                if (navAgent.enabled) navAgent.SetDestination(playerTransform.position);
             }
         }
     }
+
     void PerformAttack()
     {
         animator.SetBool("Walk", false);
         animator.SetBool("Run", false);
 
-        if (navAgent.hasPath)
+        if (navAgent.enabled && navAgent.hasPath)
         {
             navAgent.ResetPath();
         }
 
-        navAgent.avoidancePriority = 40;
-
-        if (playerTransform != null)
+        // Fix: Boost priority state so running units actively dynamic-route around this combat attacker
+        if (navAgent.enabled)
         {
-            transform.LookAt(new Vector3(playerTransform.position.x, transform.position.y, playerTransform.position.z));
+            navAgent.avoidancePriority = 40;
         }
 
         if (playerTransform != null)
@@ -539,14 +511,16 @@ public class EnemyAI : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, engagementRange);
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, visionRange);
-
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, companionScanRadius);
     }
 
     void Shoot()
     {
-        Instantiate(bulletPrefab, bulletLocation.position, bulletLocation.rotation);
+        if (bulletPrefab != null && bulletLocation != null)
+        {
+            Instantiate(bulletPrefab, bulletLocation.position, bulletLocation.rotation);
+        }
     }
 
     void ActivateEnemy()
@@ -615,7 +589,6 @@ public class EnemyAI : MonoBehaviour
 
         animator.SetBool("Walk", false);
         animator.SetBool("Run", false);
-        // animator.SetTrigger("Stunned");
 
         yield return new WaitForSeconds(duration);
 
