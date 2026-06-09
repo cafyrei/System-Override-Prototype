@@ -150,8 +150,15 @@ public class PlayerMovement : MonoBehaviour
 
         wasGrounded = controller.isGrounded;
 
-        // Check if moving backward or forward
-        bool isMovingBackward = move.y < 0f;
+        // --- FIXED BACKWARD DETECTION LOGIC ---
+        // Instead of checking raw user input, we check if the world direction matches the player's physical orientation.
+        bool isMovingBackward = false;
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            // Vector3.Dot returns a negative value if the movement direction opposes the player's body facing direction
+            float movementDot = Vector3.Dot(transform.forward, direction.normalized);
+            isMovingBackward = movementDot < -0.1f; 
+        }
 
         animator.SetFloat("Vertical", move.y, 0.4f, Time.deltaTime);
         animator.SetFloat("Horizontal", move.x, 0.4f, Time.deltaTime);
@@ -177,7 +184,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (isMovingBackward)
         {
-            targetSpeed *= 0.5f; // Reduce speed when moving backward
+            targetSpeed *= 0.5f;
         }
 
         // Smoothly transition to target speed
