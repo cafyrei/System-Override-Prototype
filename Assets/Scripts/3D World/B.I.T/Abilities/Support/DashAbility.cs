@@ -23,15 +23,25 @@ public class DashAbility : ActiveAbility
 
     public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
     {
+        if (movement == null) return;
+
         if (input.Ability1Tap && CanUse())
         {
             SoundManager.PlaySound(SoundType.DASH_ABILITY);
-            Vector3 dashDir = playerMovement.GetMoveDirection();
+
+            Vector3 dashDir = movement.GetMoveDirection();
 
             dashDir.y = 0f;
+
+            if (dashDir.sqrMagnitude < 0.001f)
+            {
+                dashDir = movement.transform.forward;
+                dashDir.y = 0f;
+            }
+
             dashDir.Normalize();
 
-            playerMovement.AddExternalVelocity(dashDir * dashForce);
+            movement.AddExternalVelocity(dashDir * dashForce);
             Execute();
         }
     }

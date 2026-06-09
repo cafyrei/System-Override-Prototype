@@ -34,12 +34,10 @@ public class PlayerInputHandler : MonoBehaviour
     public bool Ability2HoldReleased { get; private set; }
 
     // Extra Ability
-    public bool ExtraAbility3Tap { get; private set; }
     public bool ExtraAbility3Held { get; private set; }
     public bool ExtraAbilityHoldReleased { get; private set; }
 
     // Menu
-    public bool MenuTap { get; private set; }
     public bool MenuHeld { get; private set; }
     public bool MenuReleased { get; private set; }
 
@@ -249,15 +247,12 @@ public class PlayerInputHandler : MonoBehaviour
             }
         };
 
-        // =========================
         // EXTRA ABILITY
-        // =========================
+
         extraAbilityAction.started += _ =>
         {
             extraAbilityStartTime = Time.time;
             ExtraAbility3Held = true;
-
-            // Debug.Log("Extra Ability STARTED (hold began)");
         };
 
         extraAbilityAction.canceled += _ =>
@@ -266,21 +261,11 @@ public class PlayerInputHandler : MonoBehaviour
 
             float heldTime = Time.time - extraAbilityStartTime;
 
-            if (heldTime < tapThreshold)
-            {
-                ExtraAbility3Tap = true;
-                // Debug.Log("Extra Ability TAP triggered (" + heldTime + "s)");
-            }
-            else
-            {
-                ExtraAbilityHoldReleased = true;
-                // Debug.Log("Extra Ability HOLD released (" + heldTime + "s)");
-            }
+            ExtraAbilityHoldReleased = true;
         };
 
-        // =========================
-        // MENU
-        // =========================
+        //  MENU
+
         menuAction.started += _ =>
         {
             menuStartTime = Time.time;
@@ -293,16 +278,7 @@ public class PlayerInputHandler : MonoBehaviour
 
             float heldTime = Time.time - menuStartTime;
 
-            if (heldTime < tapThreshold)
-            {
-                MenuTap = true;
-                // Debug.Log("Menu TAP");
-            }
-            else
-            {
-                MenuReleased = true;
-                // Debug.Log("Menu HOLD released");
-            }
+            MenuReleased = true;
         };
 
         // =========================
@@ -404,10 +380,8 @@ public class PlayerInputHandler : MonoBehaviour
         Ability2Tap = false;
         Ability2HoldReleased = false;
 
-        ExtraAbility3Tap = false;
         ExtraAbilityHoldReleased = false;
 
-        MenuTap = false;
         MenuReleased = false;
     }
 
@@ -429,25 +403,25 @@ public class PlayerInputHandler : MonoBehaviour
 
     public bool IsTypingInTextBox()
     {
-    if (EventSystem.current == null)
-        return false;
+        if (EventSystem.current == null)
+            return false;
 
-    GameObject selectedObject = EventSystem.current.currentSelectedGameObject;
+        GameObject selectedObject = EventSystem.current.currentSelectedGameObject;
 
-    if (selectedObject == null)
-        return false;
+        if (selectedObject == null)
+            return false;
 
-    TMP_InputField inputField = selectedObject.GetComponentInParent<TMP_InputField>();
+        TMP_InputField inputField = selectedObject.GetComponentInParent<TMP_InputField>();
 
-    return inputField != null && inputField.isFocused;
+        return inputField != null && inputField.isFocused;
     }
 
     public void ClearUITaps()
     {
-    PauseTap = false;
-    MapTap = false;
-    CodexTap = false;
-    EnterTap = false;
-    InteractTap = false;
+        PauseTap = false;
+        MapTap = false;
+        CodexTap = false;
+        EnterTap = false;
+        InteractTap = false;
     }
 }

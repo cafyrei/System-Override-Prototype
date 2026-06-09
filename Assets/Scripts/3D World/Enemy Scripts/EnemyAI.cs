@@ -65,6 +65,8 @@ public class EnemyAI : MonoBehaviour
     [Header("Override Duration Visual")]
     [SerializeField] Image image;
 
+    [Header("Stun States")]
+    public bool isStunned;
 
     [SerializeField] private CinemachineCamera cinemachineCamera;
 
@@ -139,9 +141,9 @@ public class EnemyAI : MonoBehaviour
     void Update()
     {
         if (!isActive) return;
-
         if (enemyHealth.isDead) return;
         if (isBeingPulled) return;
+        if (isStunned) return;
 
         if (enemyHealth.isHazed && playerInput != null && playerInput.InteractTap)
         {
@@ -167,7 +169,7 @@ public class EnemyAI : MonoBehaviour
 
         if (overridePanelUI != null)
         {
-            if (playerInput.IsTypingInTextBox()  || playerMovement.isInPuzzle) return;
+            if (playerInput.IsTypingInTextBox() || playerMovement.isInPuzzle) return;
             overridePanelUI.SetActive(enemyHealth.isHazed && !isOverridden && !wantToOverride);
         }
 
@@ -527,10 +529,10 @@ public class EnemyAI : MonoBehaviour
     {
         isActive = true;
     }
-    
+
     public void ApplyPull(Vector3 targetPosition, float force, float duration = 0.5f)
     {
-    StartCoroutine(PullRoutine(targetPosition, force, duration));
+        StartCoroutine(PullRoutine(targetPosition, force, duration));
     }
 
     private IEnumerator PullRoutine(Vector3 targetPosition, float force, float duration)
@@ -558,23 +560,20 @@ public class EnemyAI : MonoBehaviour
         navAgent.Warp(currentPos);
     }
 
-    public void Launch(Vector3 force, float duration)
+    public void PrepareForPhysicsLaunch()
     {
-        StartCoroutine(LaunchRoutine(force, duration));
-    }
+        if (enemyHealth.isDead) return;
 
-    private IEnumerator LaunchRoutine(Vector3 force, float duration)
-    {
         isBeingPulled = true;
-
         navAgent.enabled = false;
 
         rb.isKinematic = false;
         rb.linearVelocity = Vector3.zero;
+    }
 
-        rb.AddForce(force, ForceMode.Impulse);
-
-        yield return new WaitForSeconds(duration);
+    public void CompletePhysicsLaunch()
+    {
+        if (enemyHealth.isDead) return;
 
         rb.linearVelocity = Vector3.zero;
         rb.isKinematic = true;
@@ -583,5 +582,29 @@ public class EnemyAI : MonoBehaviour
         navAgent.Warp(transform.position);
 
         isBeingPulled = false;
+    }
+
+    public void Stun(float duration)
+    {
+        if (enemyHealth.isDead) return;
+        StartCoroutine(StunRoutine(duration));
+    }
+
+    private IEnumerator StunRoutine(float duration)
+    {
+        isStunned = true;
+
+        if (navAgent.enabled)
+        {
+            navAgent.ResetPath();
+        }
+
+        animator.SetBool("Walk", false);
+        animator.SetBool("Run", false);
+        // animator.SetTrigger("Stunned");
+
+        yield return new WaitForSeconds(duration);
+
+        isStunned = false;
     }
 }
