@@ -21,6 +21,8 @@ public class ArrangeInOrderManager : MonoBehaviour
     private float currentTime;
     private bool isRunning;
 
+    FinalPuzzleChecker checker;
+
     private void Awake()
     {
         if (puzzlePanel == null)
@@ -43,6 +45,7 @@ public class ArrangeInOrderManager : MonoBehaviour
     private void Start()
     {
         player = FindAnyObjectByType<PlayerMovement>();
+        checker = FindAnyObjectByType<FinalPuzzleChecker>();
         StartPuzzle();
     }
 
@@ -198,6 +201,11 @@ public class ArrangeInOrderManager : MonoBehaviour
         if (player != null)
         {
             player.SetMovementState(true);
+        }
+
+        if (checker != null)
+        {
+           checker.PuzzleFinished(true);
         }
     }
 }
