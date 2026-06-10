@@ -1,6 +1,8 @@
 using UnityEngine;
 using System;
 
+// WASTED HOUR : 8 Hours
+
 public class ObjectiveManager : MonoBehaviour
 {
     public static ObjectiveManager Instance;
@@ -8,62 +10,88 @@ public class ObjectiveManager : MonoBehaviour
 
     [SerializeField] private ObjectiveData[] objectives;
 
-    private int currentIndex = 0;
+    public int CurrentIndex { get; set; } = 0;
+    public bool IsTransitioning { get; private set; }
 
     public ObjectiveData CurrentObjective =>
-        objectives.Length > 0 ? objectives[currentIndex] : null;
+        objectives != null && objectives.Length > 0 ? objectives[CurrentIndex] : null;
 
     private void Awake()
     {
         Instance = this;
+
+        if (objectives != null)
+        {
+            foreach (var obj in objectives)
+            {
+                if (obj != null) obj.currentProgress = 0;
+            }
+        }
     }
 
     private void Start()
     {
-        if (CurrentObjective != null)
-        {
-            OnObjectiveChanged?.Invoke(CurrentObjective);
-        }
+        NotifyObjectiveChanged();
     }
 
     public void NextObjective()
     {
-        if (currentIndex >= objectives.Length - 1)
+        if (objectives == null || objectives.Length == 0)
             return;
 
-        currentIndex++;
+        if (CurrentIndex >= objectives.Length - 1)
+            return;
 
-        OnObjectiveChanged?.Invoke(CurrentObjective);
+        CurrentIndex++;
 
-        Debug.Log($"Current Objective: {CurrentObjective.objectiveName}");
+        NotifyObjectiveChanged();
     }
 
     public void SetObjective(int index)
     {
+        if (objectives == null || objectives.Length == 0)
+            return;
+
         if (index < 0 || index >= objectives.Length)
             return;
 
-        currentIndex = index;
+        CurrentIndex = index;
 
-        OnObjectiveChanged?.Invoke(CurrentObjective);
+        NotifyObjectiveChanged();
     }
 
-    public bool CheckObjective(int index) => index == currentIndex;
+    public bool CheckObjective(int index)
+    {
+        return index == CurrentIndex;
+    }
+
 
     public void AddProgress(int amount)
     {
         ObjectiveData objective = CurrentObjective;
 
-        if (objective.objectiveType != ObjectiveType.ShootTarget && objective.objectiveType != ObjectiveType.CollectItem)
+        if (objective == null) return;
+        if (objective.objectiveType != ObjectiveType.ShootTarget &&
+            objective.objectiveType != ObjectiveType.CollectItem)
+            return;
+
+        if (objective.currentProgress >= objective.targetProgress)
             return;
 
         objective.currentProgress += amount;
-
         OnObjectiveChanged?.Invoke(objective);
 
         if (objective.currentProgress >= objective.targetProgress)
         {
             NextObjective();
+        }
+    }
+
+    private void NotifyObjectiveChanged()
+    {
+        if (CurrentObjective != null)
+        {
+            OnObjectiveChanged?.Invoke(CurrentObjective);
         }
     }
 }

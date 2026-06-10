@@ -9,6 +9,11 @@ public class ObjectiveUI : MonoBehaviour
     private void OnEnable()
     {
         ObjectiveManager.OnObjectiveChanged += UpdateUI;
+
+        if (ObjectiveManager.Instance != null)
+        {
+            UpdateUI(ObjectiveManager.Instance.CurrentObjective);
+        }
     }
 
     private void OnDisable()
@@ -16,20 +21,16 @@ public class ObjectiveUI : MonoBehaviour
         ObjectiveManager.OnObjectiveChanged -= UpdateUI;
     }
 
-    private void Start()
-    {
-        if (ObjectiveManager.Instance != null)
-        {
-            UpdateUI(ObjectiveManager.Instance.CurrentObjective);
-        }
-    }
-
     private void UpdateUI(ObjectiveData objective)
     {
-        if (objective == null) return;
+        if (objective == null)
+        {
+            objectiveNameText.text = "No Active Objective";
+            objectiveDescriptionText.text = "";
+            return;
+        }
 
         objectiveNameText.text = objective.objectiveName;
-
         string description = objective.objectiveDescription;
 
         if (objective.targetProgress > 0)

@@ -15,10 +15,10 @@ public class HackGameManager : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject losePanel;
 
+    public static System.Action OnMinigameWon;
     private bool gameEnded;
     private int totalCores;
     private int destroyedCores;
-
     private PlayerMovement player;
 
     private void Awake()
@@ -68,41 +68,27 @@ public class HackGameManager : MonoBehaviour
         gameEnded = true;
 
         winPanel.SetActive(true);
-
-        // UIAnimations.SetTrigger("Open");
-
         Time.timeScale = 1f;
-        ObjectiveManager.Instance.NextObjective();
 
-        if (player != null)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-            player.SetMovementState(true);
-        }
+        OnMinigameWon?.Invoke();
 
-        UnloadCurrentScene();
+        UIAnimations.SetTrigger("Close");
+        Invoke(nameof(UnloadCurrentScene), 1f);
     }
-
     public void Lose()
     {
         if (gameEnded) return;
         gameEnded = true;
 
-        // 1. UI and State Updates
         losePanel.SetActive(true);
-
-        // WARNING: If you set this to 0f, ensure your Lose Menu UI buttons 
-        // set Time.timeScale = 1f; when restarting!
         Time.timeScale = 0f;
 
-        // 2. Unload scene LAST
-        UnloadCurrentScene();
+        Invoke(nameof(UnloadCurrentScene), 1f);
     }
 
     private void UnloadCurrentScene()
     {
-        UIAnimations.SetTrigger("Close");
+        player.SetMovementState(true);
 
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
         if (transition != null)

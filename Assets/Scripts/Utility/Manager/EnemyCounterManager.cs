@@ -44,8 +44,9 @@ public class EnemyCounterManager : MonoBehaviour
 
         if (remainingIgor <= 0)
         {
-            Debug.Log("All enemies defeated! Objective complete.");
             ObjectiveManager.Instance.AddProgress(1);
+
+            ObjectiveManager.Instance.CurrentIndex = 0;
 
             SceneManager.LoadScene("District-1");
             PlayerPrefs.SetInt("districtNumber", 1);
