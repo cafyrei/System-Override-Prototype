@@ -8,12 +8,9 @@ public class SceneTransition : MonoBehaviour
     public Image fadeImage;
     public float fadeDuration = 0.5f;
 
-    Canvas[] canvas;
-
     private void Start()
     {
         SetAlpha(0f);
-         canvas = FindObjectsByType<Canvas>();
     }
 
     public void LoadScene(string sceneName)
@@ -28,15 +25,9 @@ public class SceneTransition : MonoBehaviour
 
     private IEnumerator FadeAndLoad(string sceneName)
     {
-        yield return StartCoroutine(Fade(1f)); // Fade to black
+        yield return Fade(1f);
         yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-
-        foreach (var c in canvas)
-        {
-            c.gameObject.SetActive(false);
-        }
-
-        yield return StartCoroutine(Fade(0f)); // Fade back in
+        yield return Fade(0f);
     }
 
     public void RestartPuzzleScene(string sceneName)
@@ -46,26 +37,21 @@ public class SceneTransition : MonoBehaviour
 
     private IEnumerator FadeAndRestart(string sceneName)
     {
-        yield return StartCoroutine(Fade(1f)); // Fade to black
+        yield return Fade(1f);
 
         yield return SceneManager.UnloadSceneAsync(sceneName);
-
         yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
 
-        yield return StartCoroutine(Fade(0f)); // Fade back in
+        yield return Fade(0f);
     }
 
     private IEnumerator FadeAndUnload(string sceneName)
     {
-        yield return StartCoroutine(Fade(1f)); // Fade to black
+        yield return Fade(1f);
+
         yield return SceneManager.UnloadSceneAsync(sceneName);
 
-        foreach (var c in canvas)
-        {
-            c.gameObject.SetActive(true);
-        }
-
-        yield return StartCoroutine(Fade(0f)); // Fade back in
+        yield return Fade(0f);
     }
 
     private IEnumerator Fade(float targetAlpha)
@@ -81,6 +67,7 @@ public class SceneTransition : MonoBehaviour
             fadeImage.color = c;
             yield return null;
         }
+
         SetAlpha(targetAlpha);
     }
 

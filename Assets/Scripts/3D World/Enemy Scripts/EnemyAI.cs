@@ -34,7 +34,7 @@ public class EnemyAI : MonoBehaviour
     public float attackRange = 1.8f;
     public float stopDistance = 2.2f;
     public int attackType; // 0 for Melee, 1 for Ranged
-    
+
     [SerializeField] Transform bulletLocation;
     [SerializeField] GameObject bulletPrefab;
 
@@ -76,6 +76,7 @@ public class EnemyAI : MonoBehaviour
     [Header("Activation")]
     public static bool isActive = true;
     private bool isBeingPulled;
+    private float uniqueAngle;
 
     #endregion
 
@@ -85,6 +86,7 @@ public class EnemyAI : MonoBehaviour
         {
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
             if (playerObj != null) playerTransform = playerObj.transform;
+            uniqueAngle = Random.Range(0, 8) * 45f;
         }
 
         if (navAgent == null) navAgent = GetComponent<NavMeshAgent>();
@@ -179,12 +181,14 @@ public class EnemyAI : MonoBehaviour
     public void ShowOverrideProblem()
     {
         if (playerInput.IsTypingInTextBox() || playerMovement.isInPuzzle) return;
+        
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        Debug.Log("Camera Transfer");
+
         if (cinemachineCamera != null) cinemachineCamera.Priority = 5;
 
         Time.timeScale = 0f;
+        
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(true);
 
@@ -383,7 +387,6 @@ public class EnemyAI : MonoBehaviour
 
             if (distanceToPlayer > attackRange)
             {
-                // Fix: Force units to keep dynamic ring targets when within engagement bounds
                 PerformChase();
             }
             else
@@ -444,13 +447,11 @@ public class EnemyAI : MonoBehaviour
             animator.SetBool("Walk", false);
             animator.SetBool("Run", true);
 
-            // Fix: Reset avoidance priority back to baseline while actively moving
             if (navAgent.enabled)
             {
                 navAgent.avoidancePriority = 50;
             }
 
-            float uniqueAngle = (gameObject.GetInstanceID() % 8) * 45f;
             Vector3 offset = Quaternion.Euler(0, uniqueAngle, 0) * Vector3.forward * (attackRange * 0.9f);
             Vector3 targetPosition = playerTransform.position + offset;
 

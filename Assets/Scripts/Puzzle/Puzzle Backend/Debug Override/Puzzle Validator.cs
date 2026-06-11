@@ -32,7 +32,6 @@ public class PuzzleValidator : MonoBehaviour
 
         foreach (ItemDataDebugOverride item in activeInputs)
         {
-            // If the cache missed, manually look for the input field right now
             if (item.inputField == null)
             {
                 item.inputField = item.GetComponent<TMP_InputField>();
