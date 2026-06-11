@@ -22,12 +22,6 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
     public bool hasInteractedWith => isDone;
     public bool isDone;
 
-    void Start()
-    {
-        // Initialize Gate color to Red to signify locked state
-        // gateMaterial.color = Color.red;
-    }
-
     private void OnEnable()
     {
         SceneManager.sceneUnloaded += OnSceneUnloaded;
@@ -44,10 +38,6 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
 
         PuzzleSession.doorToOpenID = doorToOpenID;
 
-        // Free the mouse
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
         // Disable the main camera from actual scene, then turns it back on later
         camera.SetActive(false);
         isLoading = true;
@@ -58,15 +48,10 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
         {
             playerMovement.SetMovementState(false);
         }
-        else
-        {
-            Debug.LogWarning("PlayerMovement component not found on player object.");
-        }
 
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
         if (transition == null)
         {
-            Debug.LogError("SceneTransition not found!");
             isLoading = false;
             return;
         }
@@ -87,7 +72,6 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
 
         if (PuzzleStatus.ClearedPuzzles.Contains(buildingID))
         {
-            Debug.Log("Challenge completed! Player can now enter the building.");
 
             PlayerMovement playerMovement = FindAnyObjectByType<PlayerMovement>();
             if (playerMovement != null)
@@ -101,14 +85,9 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
             DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
             ObjectiveManager.Instance.NextObjective();
             isDone = true;
-
-            // lock the mouse
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
         }
         else
         {
-            Debug.Log("Challenge not completed. Player can try again.");
             isLoading = false;
         }
 

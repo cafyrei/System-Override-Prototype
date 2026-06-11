@@ -1,7 +1,11 @@
+using Unity.VectorGraphics;
 using UnityEngine;
 
 public class Objective_Checker : MonoBehaviour
 {
+    // =====================
+    // WASTED HOUR: 2 Hours
+    // =====================
     public enum ObjectiveType
     {
         Gate,
@@ -11,7 +15,7 @@ public class Objective_Checker : MonoBehaviour
     [Header("Configuration")]
     [SerializeField] private ObjectiveType type;
     [SerializeField] private int index;
-    [SerializeField] private MonoBehaviour building;
+    [SerializeField] private Behaviour building;
 
     [Header("UI Panels (Relay Only)")]
     [SerializeField] private GameObject warningPanel;
@@ -26,34 +30,25 @@ public class Objective_Checker : MonoBehaviour
     private void OnEnable()
     {
         ObjectiveManager.OnObjectiveChanged += HandleObjectiveChanged;
-        HackGameManager.OnMinigameWon += HandleMinigameVictory;
     }
 
     private void OnDisable()
     {
         ObjectiveManager.OnObjectiveChanged -= HandleObjectiveChanged;
-        HackGameManager.OnMinigameWon -= HandleMinigameVictory;
-    }
-
-    private void HandleMinigameVictory()
-    {
-        if (type == ObjectiveType.Relay && ObjectiveManager.Instance.CheckObjective(index))
-        {
-            CompleteRelay();
-        }
     }
 
     private void Start()
     {
         if (building != null)
             building.enabled = false;
-
-        UpdateState(); // force initial sync
     }
 
-    private void HandleObjectiveChanged(ObjectiveData currentObjective)
+    private void HandleObjectiveChanged(ObjectiveData obj)
     {
-        UpdateState();
+        if (type == ObjectiveType.Relay)
+            UpdateRelay();
+        else
+            UpdateState();
     }
 
     private void UpdateState()
@@ -61,12 +56,12 @@ public class Objective_Checker : MonoBehaviour
         if (ObjectiveManager.Instance == null)
             return;
 
-        bool isCurrentObjective = ObjectiveManager.Instance.CheckObjective(index);
+        bool isCurrent = ObjectiveManager.Instance.CheckObjective(index);
 
         switch (type)
         {
             case ObjectiveType.Gate:
-                UpdateGate(isCurrentObjective);
+                UpdateGate(isCurrent);
                 break;
 
             case ObjectiveType.Relay:
@@ -75,16 +70,20 @@ public class Objective_Checker : MonoBehaviour
         }
     }
 
-    private void UpdateGate(bool isCurrentObjective)
+    void Update()
     {
-        if (building != null)
-            building.enabled = isCurrentObjective;
-
-        if (markingObject != null)
-            markingObject.SetActive(isCurrentObjective);
+        Debug.Log($"Current Index: {ObjectiveManager.Instance.CurrentIndex}");
     }
 
-    // Wasted Hours: 6 Hours and 30mins
+
+    private void UpdateGate(bool isCurrent)
+    {
+        if (building != null)
+            building.enabled = isCurrent;
+
+        if (markingObject != null)
+            markingObject.SetActive(isCurrent);
+    }
 
     private void UpdateRelay()
     {
@@ -95,50 +94,25 @@ public class Objective_Checker : MonoBehaviour
 
         lastKnownIndex = currentIndex;
 
-        // 2. Turn off all panels first to clear previous states safely
         if (warningPanel != null) warningPanel.SetActive(false);
         if (interactPanel != null) interactPanel.SetActive(false);
         if (successPanel != null) successPanel.SetActive(false);
 
-        // 3. Determine state strictly based on index progression
-        if (index < currentIndex) // 1 < 0
+        if (index < currentIndex)
         {
-            // Past objective
             if (successPanel != null) successPanel.SetActive(true);
+            // if (warningPanel != null) Destroy(warningPanel);
             if (building != null) building.enabled = false;
-            Debug.Log($"{gameObject.name} | Success");
-
         }
-        else if (index == currentIndex) // 1 == 1
+        else if (index == currentIndex)
         {
-            // Current active objective
             if (interactPanel != null) interactPanel.SetActive(true);
             if (building != null) building.enabled = true;
         }
-        else // 1 < 2
+        else
         {
-            // Future objective
-
-            Debug.Log($"{gameObject.name} | index={index} | current={currentIndex}");
-
-            Debug.Log("Else hit");
             if (warningPanel != null) warningPanel.SetActive(true);
             if (building != null) building.enabled = false;
         }
-    }
-
-
-    public void CompleteRelay()
-    {
-        if (type != ObjectiveType.Relay)
-            return;
-
-        if (ObjectiveManager.Instance == null)
-            return;
-
-        if (!ObjectiveManager.Instance.CheckObjective(index))
-            return;
-
-        ObjectiveManager.Instance.NextObjective();
     }
 }

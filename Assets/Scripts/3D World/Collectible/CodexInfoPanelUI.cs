@@ -13,12 +13,10 @@ public class CodexInfoPanelUI : MonoBehaviour
         {
             entryImage.sprite = null;
             entryImage.enabled = false;
-            entryNameText.text = "";
             return;
         }
 
         entryImage.enabled = true;
         entryImage.sprite = entry.entrySprite;
-        entryNameText.text = entry.entryName;
     }
 }

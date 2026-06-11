@@ -14,9 +14,6 @@ public class ItemSlot : MonoBehaviour, IDropHandler
     private void Awake()
     {
         placeholderImage = GetComponent<RawImage>();
-
-        if (placeholderImage == null)
-            Debug.Log("No Image Place Holder Found");
     }
 
     public void OnDrop(PointerEventData eventData)
@@ -31,8 +28,6 @@ public class ItemSlot : MonoBehaviour, IDropHandler
             Transform oldItem = transform.GetChild(0);
 
             oldItem.SetParent(dragScript.defaultHomePanel);
-
-            Debug.Log("Slot occupied: Moving " + oldItem.name + " back to home.");
         }
 
         dragScript.SetInSlot(transform);
@@ -55,8 +50,6 @@ public class ItemSlot : MonoBehaviour, IDropHandler
         if (transform.childCount == 0) return false;
 
         ItemData itemData = transform.GetChild(0).GetComponent<ItemData>();
-
-        Debug.Log(itemData.value + " + " + correctAnswer);
 
         if (itemData != null)
         {

@@ -9,7 +9,6 @@ public class ObjectiveManager : MonoBehaviour
     public static event Action<ObjectiveData> OnObjectiveChanged;
 
     [SerializeField] private ObjectiveData[] objectives;
-
     public int CurrentIndex { get; set; } = 0;
     public bool IsTransitioning { get; private set; }
 
@@ -43,7 +42,7 @@ public class ObjectiveManager : MonoBehaviour
             return;
 
         CurrentIndex++;
-
+        Debug.Log("Objective Index Now: " + CurrentIndex);
         NotifyObjectiveChanged();
     }
 

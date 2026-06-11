@@ -133,11 +133,7 @@ public class ArrangeInOrderManager : MonoBehaviour
 
         if (success)
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-
             DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
-            // Debug.Log("Door Open");
         }
 
         StartCoroutine(EndPuzzleRoutine(success));

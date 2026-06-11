@@ -26,8 +26,6 @@ public class TelephoneBooth : MonoBehaviour, IInteractable, InteractInterface
         player.SetMovementState(false);
         boothImage.SetActive(true);
         Time.timeScale = 0f;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
         isDone = true;
 
     }
@@ -37,10 +35,7 @@ public class TelephoneBooth : MonoBehaviour, IInteractable, InteractInterface
         player.SetMovementState(true);
         boothImage.SetActive(false);
         Time.timeScale = 1f;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
         
         ObjectiveManager.Instance.AddProgress(1);
-        Debug.Log("CLICKED");
     }
 }

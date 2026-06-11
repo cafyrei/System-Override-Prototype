@@ -44,7 +44,7 @@ public class FinalPuzzleChecker : MonoBehaviour
             // Freeze the world
             Time.timeScale = 0f;
 
-            // Show mouse
+            // Show mouse REAACTIVATE
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }

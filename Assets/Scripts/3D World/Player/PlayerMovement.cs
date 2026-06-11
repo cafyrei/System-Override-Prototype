@@ -247,6 +247,9 @@ public class PlayerMovement : MonoBehaviour
 
     public void SetMovementState(bool state)
     {
+        Cursor.visible = !state;
+        Cursor.lockState = !state ? CursorLockMode.None : CursorLockMode.Locked; // Release Mouse | Hide Mouse
+
         canMove = state;
         canAim = state;
 

@@ -37,8 +37,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         boothImage.SetActive(true);
 
         Time.timeScale = 0.001f;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
     }
 
     void ShowQuestion()
@@ -55,10 +53,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             {
                 ui.Init(this);
             }
-            else
-            {
-                Debug.LogError("Could not find QuestionUI on instantiated prefab!");
-            }
         }
 
         currentQuestion.SetActive(true);
@@ -68,8 +62,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         if (!canAnswer || isDone) return;
 
         canAnswer = false;
-
-        Debug.Log(isCorrect ? "Correct!" : "Wrong!");
 
         if (isCorrect)
         {
@@ -96,8 +88,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         boothImage.SetActive(false);
 
         Time.timeScale = 1f;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
         player.isInPuzzle = false;
     }
 

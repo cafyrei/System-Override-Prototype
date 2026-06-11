@@ -21,8 +21,6 @@ public class MemoryChip : MonoBehaviour
         player.SetMovementState(false);
         canvas.SetActive(true);
         Time.timeScale = 0f;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
         input.DisableMenu();
     }
     
@@ -32,8 +30,6 @@ public class MemoryChip : MonoBehaviour
         player.SetMovementState(true);
         canvas.SetActive(false);
         Time.timeScale = 1f;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
         input.EnableMenu();
         CodexManager.Instance.UnlockEntry(codexEntry);
         

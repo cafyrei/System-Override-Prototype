@@ -29,10 +29,6 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
         if (transition != null)
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            
-            
             transition.LoadScene(puzzleSceneName);
         }
     }
