@@ -5,46 +5,55 @@ using UnityEngine.UI;
 
 public class LoadingScreen : MonoBehaviour
 {
-
     public static LoadingScreen Instance;
-    [SerializeField] GameObject loadingScreen;
-    [SerializeField] Slider slider;
-    void Awake()
+
+    [Header("Loading UI")]
+    [SerializeField] private GameObject loadingScreen;
+    [SerializeField] private Slider slider;
+
+    private void Awake()
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);
+            return;
         }
-        else
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void Start()
+    {
+        if (loadingScreen != null)
         {
-            Instance = this;
-            DontDestroyOnLoad(this.gameObject);
+            loadingScreen.SetActive(false);
+        }
+    }
+
+    public void SwitchToScene(string sceneName)
+    {
+        Debug.Log("Switching to scene: " + sceneName);
+
+        if (loadingScreen == null || slider == null)
+        {
+            Debug.LogError("LoadingScreen or Slider is not assigned in the Inspector.");
+            return;
         }
 
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    void Start()
-    {
-        loadingScreen.SetActive(false);
-    }
-
-    public void SwitchToScene (string sceneName)
-    {
-        Debug.Log("Switching to scene: " + sceneName);  
         loadingScreen.SetActive(true);
         slider.value = 0f;
-        StartCoroutine(SwitchToSceneAsync(sceneName));
 
+        StartCoroutine(SwitchToSceneAsync(sceneName));
     }
 
-    IEnumerator SwitchToSceneAsync(string sceneName)
+    private IEnumerator SwitchToSceneAsync(string sceneName)
     {
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
 
         while (!asyncLoad.isDone)
         {
-            slider.value = asyncLoad.progress;
+            slider.value = asyncLoad.progress / 0.9f;
             yield return null;
         }
 
@@ -52,13 +61,4 @@ public class LoadingScreen : MonoBehaviour
 
         loadingScreen.SetActive(false);
     }
-
-    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-{
-    // re-find UI references in the new scene
-    loadingScreen = GameObject.Find("LoadingScreen");
-    slider = GameObject.Find("Slider").GetComponent<Slider>();
-
-    loadingScreen.SetActive(false);
-}
 }

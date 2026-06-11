@@ -44,9 +44,6 @@ public class MainMenuScript : MonoBehaviour
             HandleESCInput();
             input.PauseTap = false;
         }
-
-        Debug.Log($"Fundamental Panel State: {fundamentalsPanel.activeInHierarchy}");
-        Debug.Log($"Game Programming Panel State: {gameProgrammingPanel.activeInHierarchy}");
     }
 
     public void StartGame()
@@ -147,5 +144,12 @@ public class MainMenuScript : MonoBehaviour
     }
 
     public void OpenWebsite() => Application.OpenURL("https://system-override.kesug.com/?fbclid=IwY2xjawSP8qZleHRuA2FlbQIxMQBzcnRjBmFwcF9pZAEwAAEeqFu8_gvXQbit_SlO5eZ44X__KfNJE0xfoR2TiuHsfdVMYygxPK3_-8L4Ra0_aem_se4m4HmEBTu0hmEEQRyOyg&i=1");
+#endregion
+
+#region Sound Functions
+
+    public void PlayHoverSound() => SoundManager.PlaySound(SoundType.BTN_HOVER);
+
+    public void PlayClickSound() => SoundManager.PlaySound(SoundType.BTN_CLICK);
 #endregion
 }

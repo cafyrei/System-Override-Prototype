@@ -34,6 +34,7 @@ public class EnemyAI : MonoBehaviour
     public float attackRange = 1.8f;
     public float stopDistance = 2.2f;
     public int attackType; // 0 for Melee, 1 for Ranged
+    private float uniqueAngle;
     
     [SerializeField] Transform bulletLocation;
     [SerializeField] GameObject bulletPrefab;
@@ -126,6 +127,8 @@ public class EnemyAI : MonoBehaviour
 
         if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
         if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
+
+        uniqueAngle = (Random.Range(0,5)) *  45f;
     }
 
     void Update()
@@ -450,7 +453,7 @@ public class EnemyAI : MonoBehaviour
                 navAgent.avoidancePriority = 50;
             }
 
-            float uniqueAngle = (gameObject.GetInstanceID() % 8) * 45f;
+            // uniqueAngle = (gameObject.GetInstanceID() % 8) * 45f;
             Vector3 offset = Quaternion.Euler(0, uniqueAngle, 0) * Vector3.forward * (attackRange * 0.9f);
             Vector3 targetPosition = playerTransform.position + offset;
 
