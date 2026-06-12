@@ -24,12 +24,9 @@ public class LevelManager : MonoBehaviour
 
     void SpawnRandomLayout()
     {
-        int randomIndex =
-            Random.Range(0, layouts.Length);
+        int randomIndex = Random.Range(0, layouts.Length);
 
-        currentLayout =
-            Instantiate(layouts[randomIndex]);
-
+        currentLayout = Instantiate(layouts[randomIndex]);
 
         Debug.Log("Spawned Layout: " + currentLayout.name + "index" + randomIndex);
         SetupLayout();
@@ -37,41 +34,37 @@ public class LevelManager : MonoBehaviour
 
     void SetupLayout()
     {
-        SpawnPoint[] points =
-            currentLayout.GetComponentsInChildren<SpawnPoint>();
+        SpawnPoint[] points = currentLayout.GetComponentsInChildren<SpawnPoint>();
 
         foreach (SpawnPoint point in points)
         {
             switch (point.spawnType)
             {
                 case SpawnType.Core:
-
                     Instantiate(
                         corePrefab,
                         point.transform.position,
-                        Quaternion.identity
+                        Quaternion.identity,
+                        currentLayout.transform
                     );
-
                     break;
 
                 case SpawnType.Breakable:
-
                     Instantiate(
                         breakablePrefab,
                         point.transform.position,
-                        Quaternion.identity
+                        Quaternion.identity,
+                        currentLayout.transform
                     );
-
                     break;
 
                 case SpawnType.Unbreakable:
-
                     Instantiate(
                         wallPrefab,
                         point.transform.position,
-                        Quaternion.identity
+                        Quaternion.identity,
+                        currentLayout.transform
                     );
-
                     break;
             }
         }
