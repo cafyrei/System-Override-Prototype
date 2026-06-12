@@ -45,6 +45,5 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
     {
         isDone = true;
         Debug.Log($"Puzzle {puzzleSceneName} marked as completed successfully.");
-        GameResultBus.Win();
     }
 }

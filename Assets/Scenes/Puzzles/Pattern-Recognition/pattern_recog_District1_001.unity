@@ -1006,6 +1006,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
   fadeImage: {fileID: 1300298155}
   fadeDuration: 0.5
+  canvas: []
 --- !u!4 &912693949
 Transform:
   m_ObjectHideFlags: 0
@@ -1358,6 +1359,14 @@ MonoBehaviour:
   waitTime: 0
   player: {fileID: 1033871075}
   eyePoint: {fileID: 928825855}
+  showVisionCone: 1
+  visionConeMeshFilter: {fileID: 0}
+  visionConeRenderer: {fileID: 0}
+  visionConeMaterial: {fileID: 2100000, guid: dce2b171e1b95ed4ab6f708df462e75c, type: 2}
+  coneSegments: 24
+  coneObstacleMask:
+    serializedVersion: 2
+    m_Bits: 16384
   detectionRange: 10
   viewAngle: 90
   visionMask:
@@ -3373,6 +3382,14 @@ MonoBehaviour:
   waitTime: 0
   player: {fileID: 1033871075}
   eyePoint: {fileID: 1671441554}
+  showVisionCone: 1
+  visionConeMeshFilter: {fileID: 0}
+  visionConeRenderer: {fileID: 0}
+  visionConeMaterial: {fileID: 2100000, guid: dce2b171e1b95ed4ab6f708df462e75c, type: 2}
+  coneSegments: 24
+  coneObstacleMask:
+    serializedVersion: 2
+    m_Bits: 16384
   detectionRange: 10
   viewAngle: 90
   visionMask:

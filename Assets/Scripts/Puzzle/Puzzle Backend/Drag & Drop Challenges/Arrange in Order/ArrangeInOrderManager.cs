@@ -131,9 +131,14 @@ public class ArrangeInOrderManager : MonoBehaviour
 
         bool success = CheckWinCondition();
 
-        if (success && !string.IsNullOrEmpty(PuzzleSession.doorToOpenID))
+        if (success)
         {
-            DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
+            if (!string.IsNullOrEmpty(PuzzleSession.doorToOpenID))
+            {
+                DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
+            }
+
+            GameResultBus.Win();
         }
 
         StartCoroutine(EndPuzzleRoutine(success));
