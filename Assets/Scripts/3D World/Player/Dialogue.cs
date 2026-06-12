@@ -33,7 +33,7 @@ public class Dialogue : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (input.Attack)
+        if (input.AttackTap)
         {
             if (textComponent.text == lines[index])
             {
