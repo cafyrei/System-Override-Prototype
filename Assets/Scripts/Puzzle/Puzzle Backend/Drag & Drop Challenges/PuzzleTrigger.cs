@@ -23,7 +23,7 @@ public class EnemyPuzzleTrigger : MonoBehaviour
     {
         Debug.Log("Puzzle Triggered");
 
-        Time.timeScale = 0.2f;
+        Time.timeScale = 0f;
 
         GameObject panelInstance =
             Instantiate(puzzlePanelPrefab);

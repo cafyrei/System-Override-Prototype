@@ -36,8 +36,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 
         player.SetMovementState(false);
         boothImage.SetActive(true);
-
-        Time.timeScale = 0.001f;
     }
 
     void ShowQuestion()

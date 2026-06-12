@@ -5,6 +5,7 @@ public class HackGameManager : MonoBehaviour
 {
     [SerializeField] private Animator UIAnimations;
     private PlayerMovement player;
+    private PlayerInputHandler playerInput;
     public static HackGameManager Instance;
 
     [Header("Timer")]
@@ -88,6 +89,7 @@ public class HackGameManager : MonoBehaviour
             Destroy(GameLayout); 
         }
 
+        player.isInPuzzle = false;
         Time.timeScale = 1f;
         Invoke(nameof(UnloadCurrentScene), 1f);
     }
