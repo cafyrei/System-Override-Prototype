@@ -46,7 +46,7 @@ public class FuturisticPistol : MonoBehaviour
     private ParticleSystem chargeParticleSystem;
     private Light chargeLight;
 
-    private bool isCharging;
+    // private bool isCharging;
     private float chargeTimer;
 
     private AudioSource localAudioSource;
@@ -210,9 +210,9 @@ public class FuturisticPistol : MonoBehaviour
         if (!state)
         {
             isAiming = false;
-            isCharging = false;
+            // isCharging = false;
 
-            animator.SetBool("Aim", false);
+            // animator.SetBool("Aim", false);
             aimRig.weight = 0f;
 
             ResetChargeState();

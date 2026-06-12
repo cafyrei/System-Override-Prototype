@@ -88,14 +88,28 @@ public class HackGameManager : MonoBehaviour
     }
 
     private void UnloadCurrentScene()
+{
+    if (player != null)
     {
         player.SetMovementState(true);
-
-        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
-        if (transition != null)
-        {
-            string sceneName = gameObject.scene.name;
-            transition.UnloadScene(sceneName);
-        }
+        player.isInPuzzle = false;
     }
+
+    PlayerInputHandler input = FindAnyObjectByType<PlayerInputHandler>();
+
+    if (input != null)
+    {
+        input.blockGameplayUIInput = false;
+        input.EnableMenu();
+        input.ClearUITaps();
+    }
+
+    SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+
+    if (transition != null)
+    {
+        string sceneName = gameObject.scene.name;
+        transition.UnloadScene(sceneName);
+    }
+}
 }

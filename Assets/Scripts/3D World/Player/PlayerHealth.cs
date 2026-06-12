@@ -1,27 +1,31 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Player-Related")]
-    [SerializeField] Animator animator;
+    [SerializeField] private Animator animator;
+
     [Header("User Interface")]
-    [SerializeField] Image healthBar;
-    [SerializeField] Image healthBarGhost;
-    [SerializeField] TextMeshProUGUI healthText;
-    [SerializeField] VolumeProfile volumeProfile;
-    Vignette vignette;
-    Color initialColor;
+    [SerializeField] private Image healthBar;
+    [SerializeField] private Image healthBarGhost;
+    [SerializeField] private TextMeshProUGUI healthText;
+    [SerializeField] private VolumeProfile volumeProfile;
+
+    private Vignette vignette;
+    private Color initialColor;
 
     [Header("Health Points")]
     public float maxHealth = 100f;
     public float currentHealth = 100f;
-    float healCooldown = 20f;
-    bool isHealing = false;
+
+    [SerializeField] private float healCooldown = 20f;
+    [SerializeField] private float healAmount = 5f;
+
+    private float nextHealTime;
 
     [Header("HP Animation")]
     public float displayedHealth;
@@ -32,94 +36,257 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("Booleans")]
     public bool isShielded;
-    private bool hasHitPlayer = false;
-
     public bool hit;
-    bool isDead;
 
-    private float meleeHitCooldown = 0.8f;
-    void Start()
+    private bool isDead;
+
+    [Header("Melee Hit Cooldown")]
+    [SerializeField] private float meleeHitCooldown = 0.8f;
+    private bool hasHitPlayer;
+    private float nextMeleeHitTime;
+
+    [Header("Hit Overlay")]
+    [SerializeField] private float hitOverlayIntensity = 0.4f;
+    [SerializeField] private float hitOverlayDuration = 0.2f;
+
+    private bool hitOverlayActive;
+    private float hitOverlayEndTime;
+
+    private int lastHealthTextValue = -1;
+    private bool lastLowHealthState;
+
+    private static readonly int DeathHash = Animator.StringToHash("Death");
+
+    private void Start()
     {
         displayedHealth = currentHealth;
-        initialColor = healthText.color;
+        easeHealth = currentHealth;
 
-        if (volumeProfile.TryGet<Vignette>(out vignette)) vignette.intensity.Override(0f);
-    }
-    void Update()
-    {
-        if (currentHealth <= 0)
+        if (healthText != null)
         {
-            if (isDead) return;
+            initialColor = healthText.color;
+        }
+
+        if (volumeProfile != null && volumeProfile.TryGet(out vignette))
+        {
+            vignette.intensity.Override(0f);
+        }
+
+        nextHealTime = Time.time + healCooldown;
+
+        RefreshHealthText(true);
+        RefreshHealthColor(true);
+        RefreshHealthBars(true);
+    }
+
+    private void Update()
+    {
+        if (hit)
+        {
+            hit = false;
+            TakeDamage(10f);
+        }
+
+        if (!isDead && currentHealth <= 0f)
+        {
             PlayDeath();
         }
 
-        if (hit) TakeDamage(10f);
-
-        if (currentHealth < maxHealth && !isHealing)
+        if (!isDead)
         {
-            StartCoroutine(Heal());
+            HandleAutoHeal();
         }
+
+        HandleHealthBarAnimation();
+        HandleHitOverlayTimer();
+        HandleMeleeCooldown();
+    }
+
+    private void HandleAutoHeal()
+    {
+        if (currentHealth >= maxHealth)
+            return;
+
+        if (Time.time < nextHealTime)
+            return;
+
+        Heal(healAmount);
+        nextHealTime = Time.time + healCooldown;
+    }
+
+    private void Heal(float amount)
+    {
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0f, maxHealth);
+
+        RefreshHealthText(false);
+        RefreshHealthColor(false);
+    }
+
+    private void HandleHealthBarAnimation()
+    {
+        if (Mathf.Approximately(displayedHealth, currentHealth) &&
+            Mathf.Approximately(easeHealth, displayedHealth))
+        {
+            return;
+        }
+
         displayedHealth = Mathf.Lerp(displayedHealth, currentHealth, Time.deltaTime * lerpSpeed);
         easeHealth = Mathf.Lerp(easeHealth, displayedHealth, Time.deltaTime * lerpSpeedGhost);
 
-        healthBarGhost.fillAmount = easeHealth / maxHealth;
-        healthBar.fillAmount = displayedHealth / maxHealth;
-        healthText.text = Mathf.CeilToInt(currentHealth).ToString();
+        if (Mathf.Abs(displayedHealth - currentHealth) < 0.01f)
+            displayedHealth = currentHealth;
 
-        if (currentHealth <= redBarValue) { healthText.color = Color.red; }
-        else { healthText.color = initialColor; } 
+        if (Mathf.Abs(easeHealth - displayedHealth) < 0.01f)
+            easeHealth = displayedHealth;
+
+        RefreshHealthBars(false);
     }
 
-    private void OnControllerColliderHit(ControllerColliderHit hit) {
-        
-        if (hit.gameObject.CompareTag("Hand"))
+    private void RefreshHealthBars(bool force)
+    {
+        float displayedFill = displayedHealth / maxHealth;
+        float ghostFill = easeHealth / maxHealth;
+
+        if (healthBar != null)
         {
-            EnemyAI enemyAI = hit.gameObject.GetComponentInParent<EnemyAI>();
-            EnemyAnimation animation = hit.gameObject.GetComponentInParent<EnemyAnimation>();
+            if (force || !Mathf.Approximately(healthBar.fillAmount, displayedFill))
+                healthBar.fillAmount = displayedFill;
+        }
 
-            if (enemyAI == null || animation == null) return;
-            if (enemyAI.isOverridden) return;
-
-            if (hasHitPlayer) return;
-
-                TakeDamage(enemyAI.damage);
-                hasHitPlayer = true;
-                StartCoroutine(ResetMeleeHit());
+        if (healthBarGhost != null)
+        {
+            if (force || !Mathf.Approximately(healthBarGhost.fillAmount, ghostFill))
+                healthBarGhost.fillAmount = ghostFill;
         }
     }
+
+    private void RefreshHealthText(bool force)
+    {
+        if (healthText == null)
+            return;
+
+        int healthValue = Mathf.CeilToInt(currentHealth);
+
+        if (!force && healthValue == lastHealthTextValue)
+            return;
+
+        lastHealthTextValue = healthValue;
+
+        healthText.SetText("{0}", healthValue);
+    }
+
+    private void RefreshHealthColor(bool force)
+    {
+        if (healthText == null)
+            return;
+
+        bool isLowHealth = currentHealth <= redBarValue;
+
+        if (!force && isLowHealth == lastLowHealthState)
+            return;
+
+        lastLowHealthState = isLowHealth;
+        healthText.color = isLowHealth ? Color.red : initialColor;
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hitInfo)
+    {
+        if (hasHitPlayer)
+            return;
+
+        if (!hitInfo.gameObject.CompareTag("Hand"))
+            return;
+
+        EnemyAI enemyAI = hitInfo.gameObject.GetComponentInParent<EnemyAI>();
+
+        if (enemyAI == null)
+            return;
+
+        if (enemyAI.isOverridden)
+            return;
+
+        TakeDamage(enemyAI.damage);
+
+        hasHitPlayer = true;
+        nextMeleeHitTime = Time.time + meleeHitCooldown;
+    }
+
+    private void HandleMeleeCooldown()
+    {
+        if (!hasHitPlayer)
+            return;
+
+        if (Time.time < nextMeleeHitTime)
+            return;
+
+        hasHitPlayer = false;
+    }
+
     public void TakeDamage(float damage)
     {
+        if (isDead)
+            return;
+
+        if (isShielded)
+            return;
+
         currentHealth -= damage;
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-        StartCoroutine(HitOverlay());
-        SoundManager.PlaySound(SoundType.HIT, Random.Range(0.5f,1f));
+        currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
+
+        nextHealTime = Time.time + healCooldown;
+
+        StartHitOverlay();
+
+        SoundManager.PlaySound(SoundType.HIT, Random.Range(0.5f, 1f));
+
+        RefreshHealthText(false);
+        RefreshHealthColor(false);
+
+        if (currentHealth <= 0f)
+        {
+            PlayDeath();
+        }
     }
 
-    void PlayDeath()
+    private void PlayDeath()
     {
-            animator.SetBool("Death", true);
-            SoundManager.PlaySound(SoundType.DEATH);
-            isDead = true;
+        if (isDead)
+            return;
+
+        if (animator != null)
+        {
+            animator.SetBool(DeathHash, true);
+        }
+
+        SoundManager.PlaySound(SoundType.DEATH);
+
+        isDead = true;
     }
 
-    IEnumerator ResetMeleeHit()
+    private void StartHitOverlay()
     {
-    yield return new WaitForSeconds(meleeHitCooldown);
-    hasHitPlayer = false;
+        if (vignette == null)
+            return;
+
+        hitOverlayActive = true;
+        hitOverlayEndTime = Time.time + hitOverlayDuration;
+
+        vignette.intensity.Override(hitOverlayIntensity);
     }
 
-    IEnumerator Heal()
+    private void HandleHitOverlayTimer()
     {
-        currentHealth = Mathf.Clamp(currentHealth + 5f, 0, maxHealth);
-        isHealing = true;
-        yield return new WaitForSeconds(healCooldown);
-        isHealing = false;
-    }
+        if (!hitOverlayActive)
+            return;
 
-    IEnumerator HitOverlay()
-    {
-        vignette.intensity.Override(0.4f);
-        yield return new WaitForSeconds(0.2f);
-        vignette.intensity.Override(0f);
+        if (Time.time < hitOverlayEndTime)
+            return;
+
+        hitOverlayActive = false;
+
+        if (vignette != null)
+        {
+            vignette.intensity.Override(0f);
+        }
     }
 }

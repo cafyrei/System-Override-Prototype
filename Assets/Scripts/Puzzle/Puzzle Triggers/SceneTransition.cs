@@ -10,9 +10,11 @@ public class SceneTransition : MonoBehaviour
     [Header("Canvas to Disable during puzzle")]
     [SerializeField] GameObject[] canvas;
 
+    PlayerInputHandler player;
     private void Start()
     {
         SetAlpha(0f);
+        player = FindAnyObjectByType<PlayerInputHandler>();
     }
 
     public void LoadScene(string sceneName)
@@ -28,12 +30,26 @@ public class SceneTransition : MonoBehaviour
     private IEnumerator FadeAndLoad(string sceneName)
     {
         yield return Fade(1f);
+
         yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+
         foreach (GameObject c in canvas)
         {
-            if (c != null) 
-                c.gameObject.SetActive(false);
+            if (c != null)
+                c.SetActive(false);
         }
+
+        if (player == null)
+        {
+            player = FindAnyObjectByType<PlayerInputHandler>();
+        }
+
+        if (player != null)
+        {
+            player.blockGameplayUIInput = true;
+            player.ClearUITaps();
+        }
+
         yield return Fade(0f);
     }
 
@@ -57,11 +73,14 @@ public class SceneTransition : MonoBehaviour
         yield return Fade(1f);
 
         yield return SceneManager.UnloadSceneAsync(sceneName);
+
         foreach (GameObject c in canvas)
         {
-            if (c != null) 
-                c.gameObject.SetActive(true);
+            if (c != null)
+                c.SetActive(true);
         }
+
+        RestoreGameplayUIInput();
 
         yield return Fade(0f);
     }
@@ -88,5 +107,20 @@ public class SceneTransition : MonoBehaviour
         Color c = fadeImage.color;
         c.a = a;
         fadeImage.color = c;
+    }
+
+    private void RestoreGameplayUIInput()
+    {
+        if (player == null)
+        {
+            player = FindAnyObjectByType<PlayerInputHandler>();
+        }
+
+        if (player != null)
+        {
+            player.blockGameplayUIInput = false;
+            player.EnableMenu();
+            player.ClearUITaps();
+        }
     }
 }

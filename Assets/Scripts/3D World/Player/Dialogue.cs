@@ -23,7 +23,7 @@ public class Dialogue : MonoBehaviour
 
         // Movement State Activation
         playerMovement.SetMovementState(false);
-        futuristicPistol.SetAimState(false);
+        // futuristicPistol.SetAimState(false);
 
         // UI State Activation
         PlayerUI.SetActive(false);

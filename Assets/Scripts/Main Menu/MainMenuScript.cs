@@ -52,7 +52,11 @@ public class MainMenuScript : MonoBehaviour
 
         // if player has not finished tutorial stage first
         if (PlayerPrefs.GetInt("districtNumber") <= 0)
+        {
             LoadingScreen.Instance.SwitchToScene("Tutorial Stage 1");
+            return;
+        }
+            
 
         LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
     }

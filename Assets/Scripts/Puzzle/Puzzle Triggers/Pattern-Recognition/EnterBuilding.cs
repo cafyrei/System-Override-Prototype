@@ -47,6 +47,7 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
         if (playerMovement != null)
         {
             playerMovement.SetMovementState(false);
+            Time.timeScale = 1f;
         }
 
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();

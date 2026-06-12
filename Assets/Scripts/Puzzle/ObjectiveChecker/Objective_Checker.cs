@@ -70,11 +70,6 @@ public class Objective_Checker : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        Debug.Log($"Current Index: {ObjectiveManager.Instance.CurrentIndex}");
-    }
-
 
     private void UpdateGate(bool isCurrent)
     {

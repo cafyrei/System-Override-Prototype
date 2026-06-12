@@ -82,8 +82,6 @@ public class CodexManager : MonoBehaviour
                 unlockedEntries.Add(foundEntry);
             }
         }
-
-        Debug.Log("Loaded Codex Entries: " + unlockedEntries.Count);
     }
 
     public void ResetCodex()
@@ -95,7 +93,5 @@ public class CodexManager : MonoBehaviour
         PlayerPrefs.Save();
 
         OnCodexUpdated?.Invoke();
-
-        Debug.Log("Codex Reset");
     }
 }

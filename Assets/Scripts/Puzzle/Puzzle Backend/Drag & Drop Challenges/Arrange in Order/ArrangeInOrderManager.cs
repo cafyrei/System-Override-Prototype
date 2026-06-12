@@ -199,9 +199,21 @@ public class ArrangeInOrderManager : MonoBehaviour
             player.SetMovementState(true);
         }
 
-        if (checker != null)
+        if (PuzzleSession.currentPuzzleInteract != null)
         {
-           checker.PuzzleFinished(true);
+            PuzzleSession.currentPuzzleInteract.MarkAsCompleted();
         }
-    }
+
+        if (PuzzleSession.isFinalPuzzle)
+        {
+            if (checker != null)
+            {
+                checker.PuzzleFinished(true);
+            }
+            else
+            {
+                Debug.LogWarning("[ArrangeInOrderManager] Puzzle is final, but no FinalPuzzleChecker was found.");
+            }
+        }
+            }
 }
