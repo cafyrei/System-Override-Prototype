@@ -61,7 +61,8 @@ public class FinalPuzzleChecker : MonoBehaviour
 
     public void ProceedDistrict()
     {
-        LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
+        // LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
+        LoadingScreen.Instance.SwitchToScene("District-2");
     }
 
     public void MainMenu()
