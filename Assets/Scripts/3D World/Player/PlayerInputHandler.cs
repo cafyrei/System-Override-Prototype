@@ -13,7 +13,11 @@ public class PlayerInputHandler : MonoBehaviour
 
     public bool Jump { get; private set; }
     public bool Sprint { get; private set; }
-    public bool Attack { get; private set; }
+    public bool AttackTap { get; private set; }
+    public bool AttackHeld { get; private set; }
+    public bool AttackHoldReleased { get; private set; }
+
+    private float attackStartTime;
 
     public bool InteractTap { get; private set; }
     public bool InteractHold { get; private set; }
@@ -140,7 +144,47 @@ public class PlayerInputHandler : MonoBehaviour
         sprintAction.performed += _ => Sprint = true;
         sprintAction.canceled += _ => Sprint = false;
 
-        attackAction.performed += _ => Attack = true;
+        attackAction.started += _ =>
+        {
+            attackStartTime = Time.time;
+            AttackHeld = true;
+        };
+
+        attackAction.canceled += _ =>
+        {
+            AttackHeld = false;
+
+            float heldTime = Time.time - attackStartTime;
+
+            if (heldTime < tapThreshold)
+            {
+                AttackTap = true;
+            }
+            else
+            {
+                AttackHoldReleased = true;
+            }
+        }; attackAction.started += _ =>
+        {
+            attackStartTime = Time.time;
+            AttackHeld = true;
+        };
+
+        attackAction.canceled += _ =>
+        {
+            AttackHeld = false;
+
+            float heldTime = Time.time - attackStartTime;
+
+            if (heldTime < tapThreshold)
+            {
+                AttackTap = true;
+            }
+            else
+            {
+                AttackHoldReleased = true;
+            }
+        };
 
         // Interact
         interactAction.performed += ctx =>
@@ -389,7 +433,8 @@ public class PlayerInputHandler : MonoBehaviour
     {
         if (IsTypingInTextBox()) return;
         Jump = false;
-        Attack = false;
+        AttackTap = false;
+        AttackHoldReleased = false;
         AimTap = false;
         AimReleased = false;
 

@@ -80,7 +80,6 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
             this.enabled = false;
             GetComponent<Collider>().enabled = false;
 
-            // Activate camera again as player goes back to main world
             camera.SetActive(true);
             DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
             ObjectiveManager.Instance.NextObjective();
