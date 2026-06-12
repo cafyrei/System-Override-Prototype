@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6668092477996355005}
   - component: {fileID: 1863410751993314126}
   - component: {fileID: 6141105065538824506}
-  m_Layer: 5
+  m_Layer: 29
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -89,13 +89,13 @@ GameObject:
   - component: {fileID: 8473123427839161045}
   - component: {fileID: 4363886698171654175}
   - component: {fileID: 424380894569188447}
-  m_Layer: 5
+  m_Layer: 29
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6598378682285980155
 RectTransform:
   m_ObjectHideFlags: 0
@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 2459229907958140693}
   - component: {fileID: 8223338935918566289}
   - component: {fileID: 5373166548503353569}
-  m_Layer: 5
+  m_Layer: 29
   m_Name: Tip Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -267,7 +267,7 @@ GameObject:
   - component: {fileID: 3951307951427490756}
   - component: {fileID: 6635654918344472187}
   - component: {fileID: 3161013827944879832}
-  m_Layer: 5
+  m_Layer: 29
   m_Name: Okay BTN
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -397,7 +397,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.830002
+      value: 11.296
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -439,6 +439,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Memory Chip
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
+      propertyPath: m_Layer
+      value: 29
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
+      propertyPath: m_TagString
+      value: Pull
+      objectReference: {fileID: 0}
+    - target: {fileID: 8843197734968276709, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
+      propertyPath: m_Layer
+      value: 29
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -455,6 +467,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9086604902857915510}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6586330817647708512}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1725220583343343422}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4368066054125498516}
   m_SourcePrefab: {fileID: 100100000, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
 --- !u!1 &5910968320106212720 stripped
 GameObject:
@@ -496,7 +517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   canvas: {fileID: 6372824754402808307}
-  codexEntry: {fileID: 11400000, guid: 88533eb8b84201746adb6806976673c9, type: 2}
+  codexEntry: {fileID: 11400000, guid: c014352b351d9764eaaa3e7e13b52e1b, type: 2}
 --- !u!65 &9086604902857915510
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -518,6 +539,60 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 0.35}
   m_Center: {x: 0, y: 1.62, z: 0}
+--- !u!114 &6586330817647708512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5910968320106212720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf2f6a301564af841a32e7f0ead1476d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PullableItem
+  pullSpeedMultiplier: 1
+--- !u!54 &1725220583343343422
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5910968320106212720}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &4368066054125498516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5910968320106212720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cb719c42c592954a8cc7bc3fd010754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Highlightable
+  player: {fileID: 0}
+  revealDistance: 10
 --- !u!4 &6434565186680846282 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}

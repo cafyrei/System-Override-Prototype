@@ -30,7 +30,6 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
         if (player != null)
         {
             player.SetMovementState(false);
-            player.isInPuzzle = true;
             Time.timeScale = 1f;
         }
 

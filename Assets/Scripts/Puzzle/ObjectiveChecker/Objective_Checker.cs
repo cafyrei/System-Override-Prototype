@@ -69,8 +69,6 @@ public class Objective_Checker : MonoBehaviour
                 break;
         }
     }
-
-
     private void UpdateGate(bool isCurrent)
     {
         if (building != null)
