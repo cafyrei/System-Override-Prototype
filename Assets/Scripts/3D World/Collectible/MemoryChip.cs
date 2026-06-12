@@ -3,39 +3,77 @@ using UnityEngine;
 public class MemoryChip : MonoBehaviour
 {
     [Header("Canvas")]
-    [SerializeField] GameObject canvas;
+    [SerializeField] private GameObject canvas;
 
     [Header("Codex")]
-    [SerializeField] CodexEntry codexEntry;
+    [SerializeField] private CodexEntry codexEntry;
 
-    PlayerMovement player;
-    PlayerInputHandler input;
-    void Start()
+    private PlayerMovement player;
+    private PlayerInputHandler input;
+
+    private bool collected = false;
+
+    private void Start()
     {
-        player = FindAnyObjectByType<PlayerMovement>();
-        input = FindAnyObjectByType<PlayerInputHandler>();
+        if (canvas != null)
+        {
+            canvas.SetActive(false);
+        }
     }
-    void OnTriggerEnter(Collider other)
+
+    private void OnTriggerEnter(Collider other)
     {
-        if (!other.gameObject.CompareTag("Player")) return;
+        if (collected) return;
+        if (!other.CompareTag("Player")) return;
+        SoundManager.PlaySound(SoundType.COLLECTIBLE_PICKUP);
+
+        player = other.GetComponentInParent<PlayerMovement>();
+        input = other.GetComponentInParent<PlayerInputHandler>();
+
+        if (player == null || input == null) return;
+
         player.SetMovementState(false);
-        canvas.SetActive(true);
-        Time.timeScale = 0f;
         input.DisableMenu();
+
+        if (canvas != null)
+        {
+            canvas.SetActive(true);
+        }
+
+
     }
-    
+
     public void OnButtonClick()
     {
-        ObjectiveManager.Instance.AddProgress(1);
-        player.SetMovementState(true);
-        canvas.SetActive(false);
-        Time.timeScale = 1f;
-        input.EnableMenu();
-        CodexManager.Instance.UnlockEntry(codexEntry);
-        
-        // Add logic to add to codex
+        if (collected) return;
+
+        collected = true;
+
+        if (ObjectiveManager.Instance != null)
+        {
+            ObjectiveManager.Instance.AddProgress(1);
+        }
+
+        if (CodexManager.Instance != null && codexEntry != null)
+        {
+            CodexManager.Instance.UnlockEntry(codexEntry);
+        }
+
+        if (player != null)
+        {
+            player.SetMovementState(true);
+        }
+
+        if (input != null)
+        {
+            input.EnableMenu();
+        }
+
+        if (canvas != null)
+        {
+            canvas.SetActive(false);
+        }
+
         gameObject.SetActive(false);
     }
-
-
 }

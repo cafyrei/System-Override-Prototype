@@ -110,7 +110,7 @@ public class PlayerHealth : MonoBehaviour
 
     IEnumerator Heal()
     {
-        currentHealth += 5f;
+        currentHealth = Mathf.Clamp(currentHealth + 5f, 0, maxHealth);
         isHealing = true;
         yield return new WaitForSeconds(healCooldown);
         isHealing = false;

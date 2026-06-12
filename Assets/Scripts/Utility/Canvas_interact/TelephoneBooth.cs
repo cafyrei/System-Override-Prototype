@@ -25,7 +25,6 @@ public class TelephoneBooth : MonoBehaviour, IInteractable, InteractInterface
         
         player.SetMovementState(false);
         boothImage.SetActive(true);
-        Time.timeScale = 0f;
         isDone = true;
 
     }
@@ -34,7 +33,6 @@ public class TelephoneBooth : MonoBehaviour, IInteractable, InteractInterface
     {
         player.SetMovementState(true);
         boothImage.SetActive(false);
-        Time.timeScale = 1f;
         
         ObjectiveManager.Instance.AddProgress(1);
     }

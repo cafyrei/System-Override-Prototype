@@ -58603,6 +58603,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7661138952912799402, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: chargeVfxPrefab
+      value: 
+      objectReference: {fileID: 6425914545151928206, guid: d790ad1615998b74cb6a042c79ae6c14, type: 3}
+    - target: {fileID: 7661138952912799402, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: chargeMaxLoopClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 3ecabfcf9d64b3c4ea45b52bfc689ab3, type: 3}
+    - target: {fileID: 7661138952912799402, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: chargingSoundClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 24cf06fdf22b7e84c9b4be13348447cf, type: 3}
     - target: {fileID: 8235393864700119966, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -58617,16 +58629,68 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: soundList.Array.size
-      value: 15
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[7].name
+      value: CHARGING
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[8].name
+      value: CHARGED_SHOOT
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[9].name
+      value: OPEN_SKILL
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[10].name
+      value: SELECT_SKILL
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[11].name
+      value: PULL_ABILITY
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[12].name
+      value: KNOCKUP_ABILITY
       objectReference: {fileID: 0}
     - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: soundList.Array.data[13].name
-      value: BTN_CLICK
+      value: CARRY_ABILITY
       objectReference: {fileID: 0}
     - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: soundList.Array.data[14].name
+      value: DASH_ABILITY
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[15].name
+      value: BTN_CLICK
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[16].name
       value: BTN_HOVER
       objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[17].name
+      value: COLLECTIBLE_PICKUP
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[18].name
+      value: INTERACT_PROMPT
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: soundList.Array.data[19].name
+      value: OPEN_QUIZ
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: 'soundList.Array.data[7].sounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 24cf06fdf22b7e84c9b4be13348447cf, type: 3}
+    - target: {fileID: 9030203842618602291, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: 'soundList.Array.data[8].sounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b1703c55e418bb47b428037fd7c9809, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 4455117018357480139, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
@@ -79668,6 +79732,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79d06b7f232afe84789a35a16e4715b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodexManager
+  allEntries: []
 --- !u!64 &1092688759
 MeshCollider:
   m_ObjectHideFlags: 0

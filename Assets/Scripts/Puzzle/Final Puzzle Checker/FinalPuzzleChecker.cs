@@ -41,9 +41,6 @@ public class FinalPuzzleChecker : MonoBehaviour
             player.SetMovementState(false);
             player.isInPuzzle = true;
 
-            // Freeze the world
-            Time.timeScale = 0f;
-
             // Show mouse REAACTIVATE
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;

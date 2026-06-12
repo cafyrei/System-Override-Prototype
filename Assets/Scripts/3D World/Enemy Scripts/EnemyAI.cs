@@ -188,8 +188,6 @@ public class EnemyAI : MonoBehaviour
         Cursor.visible = true;
 
         if (cinemachineCamera != null) cinemachineCamera.Priority = 5;
-
-        Time.timeScale = 0f;
         
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(true);
@@ -211,7 +209,6 @@ public class EnemyAI : MonoBehaviour
 
         Cursor.visible = false;
         if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
-        Time.timeScale = 1f;
         if (cinemachineCamera != null) cinemachineCamera.Priority = 0;
         playerMovement.SetMovementState(true);
 
@@ -249,7 +246,6 @@ public class EnemyAI : MonoBehaviour
 
         wantToOverride = false;
         if (cinemachineCamera != null) cinemachineCamera.Priority = 0;
-        Time.timeScale = 1f;
         playerMovement.SetMovementState(true);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
         playerMovement.isInPuzzle = false;

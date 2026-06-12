@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(AudioSource))] // Automatically adds a local AudioSource to the gun object
+[RequireComponent(typeof(AudioSource))]
 public class FuturisticPistol : MonoBehaviour
 {
     [Header("Bullet Instantiation")]
@@ -34,11 +34,11 @@ public class FuturisticPistol : MonoBehaviour
     [SerializeField] private float maxChargeTime = 3f;
 
     [Header("Charge Audio Customization")]
-    [SerializeField] private AudioClip chargingSoundClip; // Assign your CHARGING audio clip here in the Inspector!
+    [SerializeField] private AudioClip chargingSoundClip; 
     [SerializeField] private AudioClip chargeMaxLoopClip;
 
     [Header("Charge Visual Customization")]
-    [SerializeField] private GameObject chargeVfxPrefab; // Drag your VFX_ChargeVortex Prefab here!
+    [SerializeField] private GameObject chargeVfxPrefab;
     [SerializeField] private float maxLightIntensity = 5f;
     [SerializeField] private float maxParticleEmission = 150f;
 
@@ -49,7 +49,6 @@ public class FuturisticPistol : MonoBehaviour
     private bool isCharging;
     private float chargeTimer;
 
-    // Local audio tracking fields
     private AudioSource localAudioSource;
     private bool isChargingSFXPlaying;
 
@@ -62,10 +61,9 @@ public class FuturisticPistol : MonoBehaviour
 
         impulseSource = GetComponent<CinemachineCollisionImpulseSource>();
 
-        // Setup the local audio source safely
         localAudioSource = GetComponent<AudioSource>();
         localAudioSource.playOnAwake = false;
-        localAudioSource.loop = true; // Make sure it loops smoothly while holding
+        localAudioSource.loop = true; 
 
         if (image != null)
         {
@@ -79,7 +77,7 @@ public class FuturisticPistol : MonoBehaviour
         bool aimInput = player.canAim && inputHandler.AimHeld;
 
         if (aimInput && !isAiming)
-            SoundManager.PlaySound(SoundType.AIM, 0.3f); // Uses your original SoundManager safely
+            SoundManager.PlaySound(SoundType.AIM, 0.3f); 
 
         isAiming = aimInput;
 
@@ -110,7 +108,7 @@ public class FuturisticPistol : MonoBehaviour
             }
         }
 
-        // 1. NORMAL SHOT 
+        // NORMAL SHOT 
         if (aimInput &&
             inputHandler.AttackTap &&
             chargeTimer < chargeThreshold &&
@@ -125,10 +123,8 @@ public class FuturisticPistol : MonoBehaviour
 
         if (isActuallyCharging)
         {
-            // FIX: Clamp the chargeTimer so it stops increasing but maintains max value
             chargeTimer = Mathf.Min(chargeTimer + Time.deltaTime, maxChargeTime);
 
-            // Enforce a 1-frame timing gap rule so tap fires don't generate bleed audio click artifacts
             if (!isChargingSFXPlaying && chargingSoundClip != null && chargeTimer > Time.deltaTime)
             {
                 float savedVolume = PlayerPrefs.GetFloat("gameVolume", 1f);
@@ -139,7 +135,6 @@ public class FuturisticPistol : MonoBehaviour
                 isChargingSFXPlaying = true;
             }
 
-            // Trigger the inward anime swirling vortex update
             if (chargeTimer > Time.deltaTime)
             {
                 UpdateChargeVisuals();
@@ -151,7 +146,7 @@ public class FuturisticPistol : MonoBehaviour
             StopChargeVFX();
         }
 
-        // 3. CHARGED SHOT
+        // CHARGED SHOT
         if (aimInput && inputHandler.AttackHoldReleased && Time.time >= nextFireTime)
         {
             if (chargeTimer >= chargeThreshold)
@@ -175,7 +170,6 @@ public class FuturisticPistol : MonoBehaviour
 
     private void UpdateChargeVisuals()
     {
-        // Instantiate the energy field container if it does not yet exist under the nozzle transform path
         if (activeChargeVfxInstance == null && chargeVfxPrefab != null)
         {
             activeChargeVfxInstance = Instantiate(chargeVfxPrefab, firePoint.position, firePoint.rotation, firePoint);
@@ -185,13 +179,11 @@ public class FuturisticPistol : MonoBehaviour
 
         float chargeRatio = Mathf.Clamp01(chargeTimer / maxChargeTime);
 
-        // Turn up core point illumination values over execution lifetime
         if (chargeLight != null)
         {
             chargeLight.intensity = chargeRatio * maxLightIntensity;
         }
 
-        // Increase particle collection count and scale vector velocities aggressively as weapon approaches max cap
         if (chargeParticleSystem != null)
         {
             var emission = chargeParticleSystem.emission;
@@ -243,7 +235,7 @@ public class FuturisticPistol : MonoBehaviour
     private void ExecuteChargedShot(float cooldown)
     {
         StopChargeSFX();
-        StopChargeVFX(); // Instantly tears down the vortex particles before the heavy sound plays
+        StopChargeVFX();
 
         animator.SetTrigger("Shoot");
         FireChargedShot();
