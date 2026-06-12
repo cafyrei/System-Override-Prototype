@@ -35,8 +35,6 @@ public class CodexManager : MonoBehaviour
         SaveUnlockedEntries();
 
         OnCodexUpdated?.Invoke();
-
-        Debug.Log("Unlocked Codex Entry: " + entry.entryName);
     }
 
     public List<CodexEntry> GetUnlockedEntries()
@@ -82,8 +80,6 @@ public class CodexManager : MonoBehaviour
                 unlockedEntries.Add(foundEntry);
             }
         }
-
-        Debug.Log("Loaded Codex Entries: " + unlockedEntries.Count);
     }
 
     public void ResetCodex()

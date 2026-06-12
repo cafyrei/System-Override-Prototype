@@ -131,7 +131,7 @@ public class ArrangeInOrderManager : MonoBehaviour
 
         bool success = CheckWinCondition();
 
-        if (success)
+        if (success && !string.IsNullOrEmpty(PuzzleSession.doorToOpenID))
         {
             DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
         }
@@ -166,9 +166,12 @@ public class ArrangeInOrderManager : MonoBehaviour
             Debug.Log("[ArrangeInOrderManager] Player failed puzzle.");
             string sceneName = gameObject.scene.name;
 
-            yield return new WaitForSecondsRealtime(1.2f); // Dito adjust time para sa preshow
+            yield return new WaitForSecondsRealtime(1.2f);
 
-            if (puzzlePanel != null) puzzlePanel.SetActive(false);
+            if (puzzlePanel != null)
+            {
+                puzzlePanel.SetActive(false);
+            }
 
             if (transition != null)
             {
@@ -182,11 +185,12 @@ public class ArrangeInOrderManager : MonoBehaviour
             yield break;
         }
 
-        Debug.Log("[ArrangeInOrderManager] Puzzle completed successfully.");
-
         yield return new WaitForSecondsRealtime(0.8f);
 
-        if (puzzlePanel != null) puzzlePanel.SetActive(false);
+        if (puzzlePanel != null)
+        {
+            puzzlePanel.SetActive(false);
+        }
 
         if (transition != null)
         {
@@ -194,14 +198,26 @@ public class ArrangeInOrderManager : MonoBehaviour
             transition.UnloadScene(sceneName);
         }
 
-        if (player != null)
+        if (PuzzleSession.isFinalPuzzle)
         {
-            player.SetMovementState(true);
+            if (checker != null)
+            {
+                checker.PuzzleFinished(true);
+            }
+            else
+            {
+                Debug.LogWarning("[ArrangeInOrderManager] Final puzzle completed, but FinalPuzzleChecker was not found.");
+            }
+        }
+        else
+        {
+            if (player != null)
+            {
+                player.SetMovementState(true);
+                player.isInPuzzle = false;
+            }
         }
 
-        if (checker != null)
-        {
-           checker.PuzzleFinished(true);
-        }
+        PuzzleSession.isFinalPuzzle = false;
     }
 }

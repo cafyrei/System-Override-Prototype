@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
@@ -6,8 +5,12 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
     [SerializeField] private string puzzleSceneName;
     [SerializeField] private string doorToOpenID;
 
+    [Header("Puzzle Type")]
+    [SerializeField] private bool isFinalPuzzle;
+
     public bool hasInteractedWith => isDone;
     public bool isDone; 
+
     public void Interact()
     {
         if (this.enabled == false) return;
@@ -19,15 +22,19 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
         }
 
         PuzzleSession.doorToOpenID = doorToOpenID;
+        PuzzleSession.isFinalPuzzle = isFinalPuzzle;
 
         PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
+
         if (player != null)
         {
             player.SetMovementState(false);
+            player.isInPuzzle = true;
             Time.timeScale = 1f;
         }
 
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+
         if (transition != null)
         {
             transition.LoadScene(puzzleSceneName);

@@ -47,6 +47,7 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
         if (playerMovement != null)
         {
             playerMovement.SetMovementState(false);
+            playerMovement.isInPuzzle = true;
             Time.timeScale = 1f;
         }
 
@@ -77,6 +78,7 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
             PlayerMovement playerMovement = FindAnyObjectByType<PlayerMovement>();
             if (playerMovement != null)
                 playerMovement.SetMovementState(true);
+                playerMovement.isInPuzzle = false;
 
             this.enabled = false;
             GetComponent<Collider>().enabled = false;

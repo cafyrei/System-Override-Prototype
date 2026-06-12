@@ -40,10 +40,6 @@ public class FinalPuzzleChecker : MonoBehaviour
             // Restrict Player movement
             player.SetMovementState(false);
             player.isInPuzzle = true;
-
-            // Show mouse REAACTIVATE
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
         }
     }
 
@@ -61,8 +57,8 @@ public class FinalPuzzleChecker : MonoBehaviour
 
     public void ProceedDistrict()
     {
-        // LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
-        LoadingScreen.Instance.SwitchToScene("District-2");
+        // This would error if played in stage 1
+        LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
     }
 
     public void MainMenu()
