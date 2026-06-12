@@ -1,18 +1,10 @@
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using System.Collections;
 using TMPro;
 
 public enum PauseState
 {
-    None,
-    Pause,
-    Option,
-    MainMenu,
-    Quit,
-    Map,
-    Codex
+    None, Pause, Option, MainMenu, Quit, Map, Codex
 }
 public class PauseMenu : MonoBehaviour
 {
@@ -31,8 +23,9 @@ public class PauseMenu : MonoBehaviour
 
     
     [Header("Map Components")]
-    public TextMeshProUGUI objectiveName;
-    public TextMeshProUGUI objectiveDescription;
+    [SerializeField] private TextMeshProUGUI objectiveName;
+    [SerializeField] private TextMeshProUGUI objectiveDescription;
+    private ObjectiveData currentObjective;
 
     [Header("HUD")]
     [SerializeField] private GameObject playerUI;
@@ -55,6 +48,21 @@ public class PauseMenu : MonoBehaviour
     void Start()
     {
         HideAllPanels();
+
+        if (ObjectiveManager.Instance != null)
+        {
+            currentObjective = ObjectiveManager.Instance.CurrentObjective;
+        }
+    }
+
+    private void OnEnable()
+    {
+    ObjectiveManager.OnObjectiveChanged += HandleObjectiveChanged;
+    }
+
+    private void OnDisable()
+    {
+    ObjectiveManager.OnObjectiveChanged -= HandleObjectiveChanged;
     }
 
     void Update()
@@ -66,7 +74,6 @@ public class PauseMenu : MonoBehaviour
             input.PauseTap = false;
             input.CodexTap = false;
             input.EnterTap = false;
-            input.PauseTap = false;
             return;
         }
 
@@ -92,21 +99,11 @@ public class PauseMenu : MonoBehaviour
             HandleEnterTap();
             input.EnterTap = false;
         }
-
-        objectiveName.text = objectiveUI.GetComponent<ObjectiveUI>().objectiveNameText.text;
-        objectiveDescription.text = objectiveUI.GetComponent<ObjectiveUI>().objectiveDescriptionText.text;
     }
 
 
     private void HandlePauseInput()
     {
-        // If map is open, ESC closes it
-        if (currentState == PauseState.Map)
-        {
-            HideAllPanels();
-            Resume();
-            return;
-        }
         if (!isPaused)
         {
             Pause(); return;
@@ -134,69 +131,28 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    public void HandleMapInput()
+        public void HandleMapInput()
     {
-        // If map is already open, close it
-        switch (currentState)
+        if (currentState == PauseState.Map)
         {
-            case PauseState.Map:
-                {
-                    Resume(); return;
-                }
-            case PauseState.Pause:
-                {
-                    OpenPause(); break;
-                }
-            case PauseState.Codex:
-                {
-                    OpenCodex(); break;
-                }
+            Resume();
+            return;
         }
 
-        isPaused = true;
-
+        EnterPausedMode();
         OpenMap();
-
-        playerUI.SetActive(false);
-        objectiveUI.SetActive(false);
-
-        pauseCam.Priority = 100;
-
-        SetCursor(true);
-
-        StartCoroutine(PauseDelay());
     }
 
-    public void HandleCodexInput()
+   public void HandleCodexInput()
     {
-        switch (currentState)
+        if (currentState == PauseState.Codex)
         {
-            case PauseState.Map:
-                {
-                    OpenMap(); break;
-                }
-            case PauseState.Pause:
-                {
-                    OpenPause(); break;
-                }
-            case PauseState.Codex:
-                {
-                    Resume(); return;
-                }
+            Resume();
+            return;
         }
-        isPaused = true;
 
+        EnterPausedMode();
         OpenCodex();
-
-        playerUI.SetActive(false);
-        objectiveUI.SetActive(false);
-
-        pauseCam.Priority = 100;
-
-        SetCursor(true);
-
-        StartCoroutine(PauseDelay());
-
     }
 
     public void HandleEnterTap()
@@ -221,19 +177,17 @@ public class PauseMenu : MonoBehaviour
     public void Pause()
     {
         isPaused = true;
+        currentState = PauseState.Pause;
 
         pauseCam.Priority = 100;
 
+        HideAllPanels();
         pausePanel.SetActive(true);
 
         playerUI.SetActive(false);
         objectiveUI.SetActive(false);
 
-        SetCursor(true);
-
-        StartCoroutine(PauseDelay());
-
-        currentState = PauseState.Pause;
+        player.SetMovementState(false);
     }
 
     public void Resume()
@@ -249,16 +203,10 @@ public class PauseMenu : MonoBehaviour
         playerUI.SetActive(true);
         objectiveUI.SetActive(true);
 
-        SetCursor(false);
+        // SetCursor(false);
+        player.SetMovementState(true);
 
-        Time.timeScale = 1f;
-    }
-
-    IEnumerator PauseDelay()
-    {
-        yield return new WaitForSecondsRealtime(0.15f);
-
-        Time.timeScale = 0f;
+        // Time.timeScale = 1f;
     }
 
     // =========================================================
@@ -295,6 +243,9 @@ public class PauseMenu : MonoBehaviour
     {
         HideAllPanels();
         currentState = PauseState.Map;
+
+        RefreshMapObjectiveText();
+
         mapPanel.SetActive(true);
     }
 
@@ -317,29 +268,52 @@ public class PauseMenu : MonoBehaviour
         codexPanel.SetActive(false);
     }
 
+    private void HandleObjectiveChanged(ObjectiveData objective)
+    {
+        currentObjective = objective;
+
+        if (currentState == PauseState.Map)
+        {
+            RefreshMapObjectiveText();
+        }
+    }
+
+    private void RefreshMapObjectiveText()
+    {
+        if (currentObjective == null)
+        {
+            objectiveName.text = "";
+            objectiveDescription.text = "";
+            return;
+        }
+
+        objectiveName.text = currentObjective.objectiveName;
+
+        string description = currentObjective.objectiveDescription;
+
+        if (currentObjective.targetProgress > 0)
+        {
+            description += $"\n\nPROGRESS: {currentObjective.currentProgress}/{currentObjective.targetProgress}";
+        }
+
+        objectiveDescription.text = description;
+    }
+
+    private void EnterPausedMode()
+    {
+        isPaused = true;
+
+        playerUI.SetActive(false);
+        objectiveUI.SetActive(false);
+
+        pauseCam.Priority = 100;
+
+        player.SetMovementState(false);
+    }
+
     // =========================================================
     // BUTTON FUNCTIONS
     // =========================================================
 
     public void QuitGame() => Application.Quit();
-
-    // public void LoadMainMenu()
-    // {
-    //     Time.timeScale = 1f;
-
-    //     // SceneManager.LoadScene("MainMenu");
-    // }
-
-    // =========================================================
-    // UTILITIES
-    // =========================================================
-
-    void SetCursor(bool visible)
-    {
-        Cursor.visible = visible;
-
-        Cursor.lockState = visible
-            ? CursorLockMode.None
-            : CursorLockMode.Locked;
-    }
 }

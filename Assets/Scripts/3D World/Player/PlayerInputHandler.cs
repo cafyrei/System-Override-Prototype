@@ -284,16 +284,36 @@ public class PlayerInputHandler : MonoBehaviour
         // =========================
         // PAUSE MENU
         // =========================
-        pauseAction.performed += _ => PauseTap = true;
+        pauseAction.performed += ctx =>
+        {
+            if (ShouldBlockCommands()) return;
+            PauseTap = true;
+        };
 
-        enterAction.performed += _ => EnterTap = true;
+        mapAction.performed += ctx =>
+        {
+            if (ShouldBlockCommands()) return;
+            MapTap = true;
+        };
 
-        // =========================
-        // MAP MENU
-        // =========================
-        mapAction.performed += _ => MapTap = true;
+        codexAction.performed += ctx =>
+        {
+            if (ShouldBlockCommands()) return;
+            CodexTap = true;
+        };
 
-        codexAction.performed += _ => CodexTap = true;
+        enterAction.performed += ctx =>
+        {
+            if (ShouldBlockCommands()) return;
+            EnterTap = true;
+        };
+
+        // interactAction.performed += ctx =>
+        // {
+        //     if (ShouldBlockCommands()) return;
+        //     InteractTap = true;
+        //     InteractHold = true;
+        // };
 
     }
 
@@ -342,6 +362,11 @@ public class PlayerInputHandler : MonoBehaviour
         codexAction.Disable();
     }
 
+    private bool ShouldBlockCommands()
+    {
+        return IsTypingInTextBox() || blockGameplayUIInput;
+    }
+
     public void DisableMenu()
     {
         menuAction.Disable();
@@ -359,11 +384,7 @@ public class PlayerInputHandler : MonoBehaviour
         mapAction.Enable();
         codexAction.Enable();
     }
-
-    void Update()
-    {
-        if (IsTypingInTextBox()) return;
-    }
+    
     private void LateUpdate()
     {
         if (IsTypingInTextBox()) return;

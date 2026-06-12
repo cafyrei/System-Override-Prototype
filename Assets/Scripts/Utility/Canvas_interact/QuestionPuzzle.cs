@@ -23,6 +23,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     public void Interact()
     {
         if (isDone) return;
+        SoundManager.PlaySound(SoundType.OPEN_QUIZ, 0.3f);
 
         OpenQuiz();
         ShowQuestion();

@@ -249,6 +249,7 @@ public class PlayerMovement : MonoBehaviour
     {
         Cursor.visible = !state;
         Cursor.lockState = !state ? CursorLockMode.None : CursorLockMode.Locked; // Release Mouse | Hide Mouse
+        Time.timeScale = state ? 1f : 0f; // If True, Resume world time. If False, Pause world time
 
         canMove = state;
         canAim = state;

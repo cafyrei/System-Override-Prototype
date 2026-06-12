@@ -41,6 +41,7 @@ public class LookAtPlayerUI : MonoBehaviour
 
         if (distance < distanceThreshold)
         {
+            SoundManager.PlaySound(SoundType.INTERACT_PROMPT, 0.05f);
             rectTransform.localScale = Vector3.Lerp(
                 rectTransform.localScale,
                 promptSize,

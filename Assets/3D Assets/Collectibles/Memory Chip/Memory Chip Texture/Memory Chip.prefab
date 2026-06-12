@@ -245,7 +245,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 84e21988472fc9d4ba66c8dff0cd0ab6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a7b23df3a83084742960e0af87edcb59, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -283,16 +283,16 @@ RectTransform:
   m_GameObject: {fileID: 8773050703370773400}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.72498, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6668092477996355005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -186.2, y: 54.4}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 153.8}
   m_SizeDelta: {x: 100, y: 20}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &3951307951427490756
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -314,15 +314,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 5a6b17d2b4576834195e46549138319b, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -397,7 +397,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.83
+      value: 10.830002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -405,7 +405,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.05
+      value: -6.049999
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -496,6 +496,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   canvas: {fileID: 6372824754402808307}
+  codexEntry: {fileID: 11400000, guid: 88533eb8b84201746adb6806976673c9, type: 2}
 --- !u!65 &9086604902857915510
 BoxCollider:
   m_ObjectHideFlags: 0
