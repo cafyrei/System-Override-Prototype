@@ -69,24 +69,6 @@ public class PlayerHealth : MonoBehaviour
         if (currentHealth <= redBarValue) { healthText.color = Color.red; }
         else { healthText.color = initialColor; } 
     }
-
-    private void OnControllerColliderHit(ControllerColliderHit hit) {
-        
-        if (hit.gameObject.CompareTag("Hand"))
-        {
-            EnemyAI enemyAI = hit.gameObject.GetComponentInParent<EnemyAI>();
-            EnemyAnimation animation = hit.gameObject.GetComponentInParent<EnemyAnimation>();
-
-            if (enemyAI == null || animation == null) return;
-            if (enemyAI.isOverridden) return;
-
-            if (hasHitPlayer) return;
-
-                TakeDamage(enemyAI.damage);
-                hasHitPlayer = true;
-                StartCoroutine(ResetMeleeHit());
-        }
-    }
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
@@ -102,11 +84,13 @@ public class PlayerHealth : MonoBehaviour
             isDead = true;
     }
 
-    IEnumerator ResetMeleeHit()
+    public IEnumerator ResetMeleeHit()
     {
-    yield return new WaitForSeconds(meleeHitCooldown);
-    hasHitPlayer = false;
+        yield return new WaitForSeconds(meleeHitCooldown);
+        hasHitPlayer = false;
     }
+
+    public void PlayResetMeleeHit() => StartCoroutine(ResetMeleeHit());
 
     IEnumerator Heal()
     {

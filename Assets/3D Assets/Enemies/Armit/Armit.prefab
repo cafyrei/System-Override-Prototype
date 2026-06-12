@@ -5012,8 +5012,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 32768
   patrolRadius: 10
-  currentPatrolPoint: {x: 0, y: 0, z: 0}
-  hasPatrolPoint: 0
+  patrolStoppingDistance: 0.2
+  patrolPointReachDistance: 0.6
+  patrolWaitTime: 1
+  patrolSampleAttempts: 12
+  patrolSampleDistance: 3
   attackCooldown: 1
   isOnAttackCooldown: 0
   damage: 8
@@ -5031,6 +5034,7 @@ MonoBehaviour:
   overrideAngle: 45
   overrideRange: 3
   image: {fileID: 6749822725061381552}
+  isStunned: 0
   cinemachineCamera: {fileID: 8756815013625625600}
   companionTargetEnemy: {fileID: 0}
   companionScanRadius: 15
@@ -5209,6 +5213,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
   enemy: {fileID: 2311889229828333485}
+  enemyHealth: {fileID: 6049869677291572430}
 --- !u!4 &4240472448733869824 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}

@@ -3747,11 +3747,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1
+      value: -7.38
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.2670403
+      value: 0.62
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3998,6 +3998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
   enemy: {fileID: 4949881256881418506}
+  enemyHealth: {fileID: 6304307474800008000}
 --- !u!4 &6038289350370511859 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
@@ -4087,8 +4088,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 32768
   patrolRadius: 10
-  currentPatrolPoint: {x: 0, y: 0, z: 0}
-  hasPatrolPoint: 0
+  patrolStoppingDistance: 0.2
+  patrolPointReachDistance: 0.6
+  patrolWaitTime: 1
+  patrolSampleAttempts: 12
+  patrolSampleDistance: 3
   attackCooldown: 2
   isOnAttackCooldown: 0
   damage: 15
@@ -4106,6 +4110,7 @@ MonoBehaviour:
   overrideAngle: 45
   overrideRange: 3
   image: {fileID: 3777132074204443065}
+  isStunned: 0
   cinemachineCamera: {fileID: 8768730304966569737}
   companionTargetEnemy: {fileID: 0}
   companionScanRadius: 15
