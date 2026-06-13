@@ -57,6 +57,8 @@ public class EnemyAI : MonoBehaviour
     [Header("Override Settings")]
     public bool isOverridden;
     [SerializeField] GameObject overridePanelUI;
+    private float overrideChance = 40f;
+    private bool canBeOverriden;
     GameObject puzzle;
     GameObject overrideProblemUI;
     GameObject overrideSolutionUI;
@@ -159,6 +161,8 @@ public class EnemyAI : MonoBehaviour
         if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
 
         uniqueAngle = (Random.Range(0,5)) *  45f;
+
+        canBeOverriden = Random.Range(0,100) <= overrideChance;
     }
 
     void Update()
@@ -167,6 +171,12 @@ public class EnemyAI : MonoBehaviour
         if (enemyHealth.isDead) return;
         if (isBeingPulled) return;
         if (isStunned) return;
+        
+        if (enemyHealth.isHazed && !canBeOverriden)
+        {
+            enemyHealth.Die();
+            return;
+        }
 
         if (enemyHealth.isHazed && playerInput != null && playerInput.InteractTap)
         {

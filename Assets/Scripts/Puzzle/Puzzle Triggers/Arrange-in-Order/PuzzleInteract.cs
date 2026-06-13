@@ -10,10 +10,14 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
 
     public bool hasInteractedWith => isDone;
     public bool isDone; 
+    public bool alreadyClicked = false;
 
     public void Interact()
     {
         if (this.enabled == false) return;
+        if (alreadyClicked) return;
+
+        alreadyClicked = true;
         
         if (isDone)
         {
