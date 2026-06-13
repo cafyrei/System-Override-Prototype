@@ -18,7 +18,6 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
 
     public static string activeBuildingID;
     PlayerMovement playerMovement;
-
     public bool hasInteractedWith => isDone;
     public bool isDone;
 
@@ -51,6 +50,7 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
             Time.timeScale = 1f;
         }
 
+
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
         if (transition == null)
         {
@@ -77,8 +77,11 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
 
             PlayerMovement playerMovement = FindAnyObjectByType<PlayerMovement>();
             if (playerMovement != null)
+            {
                 playerMovement.SetMovementState(true);
                 playerMovement.isInPuzzle = false;
+            }
+
 
             this.enabled = false;
             GetComponent<Collider>().enabled = false;
@@ -87,12 +90,12 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
             DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
             ObjectiveManager.Instance.NextObjective();
             isDone = true;
+
+            gameObject.SetActive(false);
         }
         else
         {
             isLoading = false;
         }
-
-        gameObject.SetActive(false);
     }
 }

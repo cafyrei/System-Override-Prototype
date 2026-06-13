@@ -28,12 +28,15 @@ public class SceneTransition : MonoBehaviour
     private IEnumerator FadeAndLoad(string sceneName)
     {
         yield return Fade(1f);
-        yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+
         foreach (GameObject c in canvas)
         {
             if (c != null) 
                 c.gameObject.SetActive(false);
         }
+
+        yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+
         yield return Fade(0f);
     }
 
@@ -56,12 +59,13 @@ public class SceneTransition : MonoBehaviour
     {
         yield return Fade(1f);
 
-        yield return SceneManager.UnloadSceneAsync(sceneName);
         foreach (GameObject c in canvas)
         {
             if (c != null) 
                 c.gameObject.SetActive(true);
         }
+
+        yield return SceneManager.UnloadSceneAsync(sceneName);
 
         yield return Fade(0f);
     }
