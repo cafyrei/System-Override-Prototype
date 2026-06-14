@@ -119,7 +119,7 @@ public class FuturisticPistol : MonoBehaviour
             }
         }
 
-        // NORMAL SHOT (Tap fire)
+        // NORMAL SHOT 
         if (aimInput &&
             inputHandler.AttackTap &&
             chargeTimer < chargeThreshold &&
@@ -145,7 +145,6 @@ public class FuturisticPistol : MonoBehaviour
             StopChargeVFX();
         }
 
-        // RELEASE SHOT (Charged Shot vs Railgun)
         if (aimInput && inputHandler.AttackHoldReleased && Time.time >= nextFireTime)
         {
             if (chargeTimer >= maxChargeTime)
@@ -176,7 +175,6 @@ public class FuturisticPistol : MonoBehaviour
         float savedVolume = PlayerPrefs.GetFloat("gameVolume", 1f);
         localAudioSource.volume = savedVolume;
 
-        // Switch to max charge looping sound if fully charged
         if (chargeTimer >= maxChargeTime)
         {
             if (!isMaxChargeLoopPlaying && chargeMaxLoopClip != null)
@@ -193,7 +191,7 @@ public class FuturisticPistol : MonoBehaviour
         else if (!isChargingSFXPlaying && !isMaxChargeLoopPlaying && chargingSoundClip != null)
         {
             localAudioSource.clip = chargingSoundClip;
-            localAudioSource.loop = false; // Usually charging builds up and ends or loops into the next phase
+            localAudioSource.loop = false;
             localAudioSource.Play();
             isChargingSFXPlaying = true;
         }
@@ -258,24 +256,22 @@ public class FuturisticPistol : MonoBehaviour
     {
         ResetChargeState();
 
-        // Triggers massive screen shake and animations
         if (impulseSource != null)
         {
             impulseSource.GenerateImpulse(firePoint.forward * railgunCameraImpulseForce);
         }
 
-        animator.SetTrigger("Shoot"); // Replace with a "RailgunRecoil" trigger if you have one!
+        animator.SetTrigger("Shoot");
         FireRailgunBeam();
         OnShoot?.Invoke();
 
-        // Give the railgun a longer operational cooldown multiplier if desired
         nextFireTime = Time.time + (cooldown * 1.5f);
     }
 
     private void FireRailgunBeam()
     {
         Debug.Log("RAILGUN DISCHARGED!");
-        SoundManager.PlaySound(SoundType.CHARGED_SHOOT); // Swap out for a unique sound if available
+        SoundManager.PlaySound(SoundType.CHARGED_SHOOT); 
 
         Vector3 beamEndPosition = firePoint.position + (firePoint.forward * railgunRange);
 
