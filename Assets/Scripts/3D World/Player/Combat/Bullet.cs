@@ -14,22 +14,13 @@ public class Bullet : MonoBehaviour
     }
     void OnTriggerEnter(Collider collision)
     {
-
         if (hasHit) return;
 
         hasHit = true;
 
-        if (collision.CompareTag("Enemy"))
+        if (collision.GetComponentInParent<IDamageable>() is IDamageable target)
         {
-            EnemyHealth health = collision.GetComponent<EnemyHealth>();
-            EnemyAI enemyAI = collision.GetComponent<EnemyAI>();
-
-            if (enemyAI != null && enemyAI.isOverridden)
-                return;
-
-            if (health != null)
-                health.TakeDamage(20f);
-
+            target.TakeDamage(20f);
             Destroy(gameObject);
             return;
         }
@@ -64,15 +55,6 @@ public class Bullet : MonoBehaviour
                 message
             );
 
-            Destroy(gameObject);
-            return;
-        }
-
-        DummyHealth dummy = collision.GetComponentInParent<DummyHealth>();
-
-        if (dummy != null)
-        {
-            dummy.TakeDamage(35f);
             Destroy(gameObject);
             return;
         }

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(AudioSource))]
 public class FuturisticPistol : MonoBehaviour
 {
-    [Header("Bullet Instantiation")]
+    [Header("Bullet Instantiation (Normal Shot)")]
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform firePoint;
     [SerializeField] private float baseFireRate = 1f;
@@ -28,13 +28,22 @@ public class FuturisticPistol : MonoBehaviour
     [SerializeField] private Image image;
     [SerializeField] private Color cooldownColor = Color.white;
     [SerializeField] private Color chargingColor = Color.cyan;
+    [SerializeField] private Color maxChargeColor = Color.red; // Visual indicator for fully charged
 
     [Header("Charge Gun Settings")]
     [SerializeField] private float chargeThreshold = 0.5f;
     [SerializeField] private float maxChargeTime = 3f;
 
+    [Header("Railgun Settings (Max Charge)")]
+    [SerializeField] private LineRenderer railgunBeamPrefab; // Prefab with a LineRenderer and a script to fade it out
+    [SerializeField] private GameObject railgunImpactVfxPrefab; // Impact explosion sparks/smoke
+    [SerializeField] private float railgunRange = 100f;
+    [SerializeField] private float railgunDamage = 100f; // Pass this to your damage system
+    [SerializeField] private LayerMask hittableLayers;
+    [SerializeField] private float railgunCameraImpulseForce = 2f; // Make the screen shake violent
+
     [Header("Charge Audio Customization")]
-    [SerializeField] private AudioClip chargingSoundClip; 
+    [SerializeField] private AudioClip chargingSoundClip;
     [SerializeField] private AudioClip chargeMaxLoopClip;
 
     [Header("Charge Visual Customization")]
@@ -46,11 +55,11 @@ public class FuturisticPistol : MonoBehaviour
     private ParticleSystem chargeParticleSystem;
     private Light chargeLight;
 
-    private bool isCharging;
     private float chargeTimer;
 
     private AudioSource localAudioSource;
     private bool isChargingSFXPlaying;
+    private bool isMaxChargeLoopPlaying;
 
     private void Start()
     {
@@ -63,7 +72,7 @@ public class FuturisticPistol : MonoBehaviour
 
         localAudioSource = GetComponent<AudioSource>();
         localAudioSource.playOnAwake = false;
-        localAudioSource.loop = true; 
+        localAudioSource.loop = true;
 
         if (image != null)
         {
@@ -77,7 +86,7 @@ public class FuturisticPistol : MonoBehaviour
         bool aimInput = player.canAim && inputHandler.AimHeld;
 
         if (aimInput && !isAiming)
-            SoundManager.PlaySound(SoundType.AIM, 0.3f); 
+            SoundManager.PlaySound(SoundType.AIM, 0.3f);
 
         isAiming = aimInput;
 
@@ -93,11 +102,13 @@ public class FuturisticPistol : MonoBehaviour
 
         float finalFireRate = baseFireRate / combat.attackSpeed;
 
+        // UI Crosshair Updates
         if (image != null)
         {
             if (aimInput && inputHandler.AttackHeld && Time.time >= nextFireTime)
             {
-                image.color = chargingColor;
+                // Turn red if fully charged, otherwise use charging color
+                image.color = (chargeTimer >= maxChargeTime) ? maxChargeColor : chargingColor;
                 image.fillAmount = Mathf.Clamp01(chargeTimer / maxChargeTime);
             }
             else
@@ -108,7 +119,7 @@ public class FuturisticPistol : MonoBehaviour
             }
         }
 
-        // NORMAL SHOT 
+        // NORMAL SHOT (Tap fire)
         if (aimInput &&
             inputHandler.AttackTap &&
             chargeTimer < chargeThreshold &&
@@ -117,28 +128,16 @@ public class FuturisticPistol : MonoBehaviour
             ExecuteNormalShot(finalFireRate);
         }
 
-        bool isActuallyCharging = aimInput &&
-                                  inputHandler.AttackHeld &&
-                                  Time.time >= nextFireTime;
+        // CHARGING LOGIC
+        bool isActuallyCharging = aimInput && inputHandler.AttackHeld && Time.time >= nextFireTime;
 
         if (isActuallyCharging)
         {
             chargeTimer = Mathf.Min(chargeTimer + Time.deltaTime, maxChargeTime);
 
-            if (!isChargingSFXPlaying && chargingSoundClip != null && chargeTimer > Time.deltaTime)
-            {
-                float savedVolume = PlayerPrefs.GetFloat("gameVolume", 1f);
-                localAudioSource.volume = savedVolume;
+            UpdateChargeAudio();
+            UpdateChargeVisuals();
 
-                localAudioSource.clip = chargingSoundClip;
-                localAudioSource.Play();
-                isChargingSFXPlaying = true;
-            }
-
-            if (chargeTimer > Time.deltaTime)
-            {
-                UpdateChargeVisuals();
-            }
         }
         else
         {
@@ -146,10 +145,14 @@ public class FuturisticPistol : MonoBehaviour
             StopChargeVFX();
         }
 
-        // CHARGED SHOT
+        // RELEASE SHOT (Charged Shot vs Railgun)
         if (aimInput && inputHandler.AttackHoldReleased && Time.time >= nextFireTime)
         {
-            if (chargeTimer >= chargeThreshold)
+            if (chargeTimer >= maxChargeTime)
+            {
+                ExecuteRailgunShot(finalFireRate);
+            }
+            else if (chargeTimer >= chargeThreshold)
             {
                 ExecuteChargedShot(finalFireRate);
             }
@@ -165,6 +168,34 @@ public class FuturisticPistol : MonoBehaviour
             {
                 ResetChargeState();
             }
+        }
+    }
+
+    private void UpdateChargeAudio()
+    {
+        float savedVolume = PlayerPrefs.GetFloat("gameVolume", 1f);
+        localAudioSource.volume = savedVolume;
+
+        // Switch to max charge looping sound if fully charged
+        if (chargeTimer >= maxChargeTime)
+        {
+            if (!isMaxChargeLoopPlaying && chargeMaxLoopClip != null)
+            {
+                localAudioSource.Stop();
+                localAudioSource.clip = chargeMaxLoopClip;
+                localAudioSource.loop = true;
+                localAudioSource.Play();
+                isMaxChargeLoopPlaying = true;
+                isChargingSFXPlaying = false;
+            }
+        }
+        // Otherwise play standard build-up sound
+        else if (!isChargingSFXPlaying && !isMaxChargeLoopPlaying && chargingSoundClip != null)
+        {
+            localAudioSource.clip = chargingSoundClip;
+            localAudioSource.loop = false; // Usually charging builds up and ends or loops into the next phase
+            localAudioSource.Play();
+            isChargingSFXPlaying = true;
         }
     }
 
@@ -205,44 +236,75 @@ public class FuturisticPistol : MonoBehaviour
         }
     }
 
-    public void SetAimState(bool state)
-    {
-        if (!state)
-        {
-            isAiming = false;
-            isCharging = false;
-
-            animator.SetBool("Aim", false);
-            aimRig.weight = 0f;
-
-            ResetChargeState();
-        }
-    }
-
     private void ExecuteNormalShot(float cooldown)
     {
-        StopChargeSFX();
-        StopChargeVFX();
-
+        ResetChargeState();
         animator.SetTrigger("Shoot");
         Shoot();
         OnShoot?.Invoke();
-
         nextFireTime = Time.time + cooldown;
-        ResetChargeState();
     }
 
     private void ExecuteChargedShot(float cooldown)
     {
-        StopChargeSFX();
-        StopChargeVFX();
-
+        ResetChargeState();
         animator.SetTrigger("Shoot");
         FireChargedShot();
         OnShoot?.Invoke();
-
         nextFireTime = Time.time + cooldown;
+    }
+
+    private void ExecuteRailgunShot(float cooldown)
+    {
         ResetChargeState();
+
+        // Triggers massive screen shake and animations
+        if (impulseSource != null)
+        {
+            impulseSource.GenerateImpulse(firePoint.forward * railgunCameraImpulseForce);
+        }
+
+        animator.SetTrigger("Shoot"); // Replace with a "RailgunRecoil" trigger if you have one!
+        FireRailgunBeam();
+        OnShoot?.Invoke();
+
+        // Give the railgun a longer operational cooldown multiplier if desired
+        nextFireTime = Time.time + (cooldown * 1.5f);
+    }
+
+    private void FireRailgunBeam()
+    {
+        Debug.Log("RAILGUN DISCHARGED!");
+        SoundManager.PlaySound(SoundType.CHARGED_SHOOT); // Swap out for a unique sound if available
+
+        Vector3 beamEndPosition = firePoint.position + (firePoint.forward * railgunRange);
+
+        Debug.DrawRay(firePoint.position, firePoint.forward * railgunRange, Color.red, 1f);
+
+        // Raycast to calculate hit scanning
+        if (Physics.Raycast(firePoint.position, firePoint.forward, out RaycastHit hit, railgunRange, hittableLayers))
+        {
+            beamEndPosition = hit.point;
+
+            if (hit.collider.GetComponentInParent<IDamageable>() is IDamageable target)
+            {
+                target.TakeDamage(100f);
+            }
+            
+
+            // Spawn Impact VFX
+            if (railgunImpactVfxPrefab != null)
+            {
+                Instantiate(railgunImpactVfxPrefab, hit.point, Quaternion.LookRotation(hit.normal));
+            }
+        }
+
+        if (railgunBeamPrefab != null)
+        {
+            LineRenderer beamInstance = Instantiate(railgunBeamPrefab, firePoint.position, Quaternion.identity);
+            beamInstance.SetPosition(0, firePoint.position);
+            beamInstance.SetPosition(1, beamEndPosition);
+        }
     }
 
     private void ResetChargeState()
@@ -258,29 +320,36 @@ public class FuturisticPistol : MonoBehaviour
 
     private void StopChargeSFX()
     {
-        if (isChargingSFXPlaying)
+        if (isChargingSFXPlaying || isMaxChargeLoopPlaying)
         {
             localAudioSource.Stop();
             isChargingSFXPlaying = false;
+            isMaxChargeLoopPlaying = false;
         }
     }
 
     private void Shoot()
     {
         SoundManager.PlaySound(SoundType.SHOOT);
-
-        Instantiate(
-            bulletPrefab,
-            firePoint.position,
-            firePoint.rotation);
-
-        impulseSource?.GenerateImpulse();
+        Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        impulseSource?.GenerateImpulse(Vector3.one * 0.3f);
     }
 
     private void FireChargedShot()
     {
-        Debug.Log("CHARGED SHOT!");
         SoundManager.PlaySound(SoundType.CHARGED_SHOOT);
-        impulseSource?.GenerateImpulse();
+        Instantiate(bulletPrefab, firePoint.position, firePoint.rotation); // Maybe a bigger bullet prefab?
+        impulseSource?.GenerateImpulse(Vector3.one * 0.7f);
+    }
+
+    public void SetAimState(bool state)
+    {
+        if (!state)
+        {
+            isAiming = false;
+            animator.SetBool("Aim", false);
+            aimRig.weight = 0f;
+            ResetChargeState();
+        }
     }
 }
