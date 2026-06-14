@@ -5,113 +5,216 @@ using TMPro;
 
 public enum SoundType
 {
-    LOCOMOTION, JUMP, LAND, HIT, DEATH,
-    SHOOT, AIM, CHARGING, CHARGED_SHOOT, 
+    R_FOOT, L_FOOT, JUMP, LAND, HIT, DEATH,
+    SHOOT, AIM, CHARGED_SHOOT,
     OPEN_SKILL, SELECT_SKILL, PULL_ABILITY, KNOCKUP_ABILITY, CARRY_ABILITY, DASH_ABILITY,
     BTN_CLICK, BTN_HOVER,
-    COLLECTIBLE_PICKUP, INTERACT_PROMPT, OPEN_QUIZ
+    COLLECTIBLE_PICKUP, INTERACT_PROMPT, OPEN_QUIZ,
+    IGOR_LEFT_FOOT, IGOR_RIGHT_FOOT,
+
+    R_FOOT_WALK, L_FOOT_WALK
 }
 
-[RequireComponent(typeof(AudioSource)), ExecuteInEditMode]
-
+[RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour
 {
-
-    [Header("Sound List")]
+    [Header("Sound Database")]
     [SerializeField] private SoundList[] soundList;
+
+    [Header("3D Audio Prefab")]
+    [SerializeField] private AudioSource soundFXPrefab;
+
+    [Header("Pool Settings")]
+    [SerializeField] private int poolSize = 40;
+
+    [Header("Safety (IMPORTANT for 50+ bots)")]
+    [SerializeField] private int maxSimultaneousSounds = 25;
+
+    [Header("UI")]
     [SerializeField] private Slider slider;
     [SerializeField] private TextMeshProUGUI sliderText;
+
     private static SoundManager instance;
-    private AudioSource audioSource;
+    private AudioSource audioSource2D;
+
+    private AudioSource[] pool;
+    private int poolIndex;
+    private float masterVolume = 1f;
+    private int active3DSoundCount;
 
     void Awake()
     {
-        instance = this;
-        audioSource = GetComponent<AudioSource>();
-    }
-
-    void Start ()
-    {
-        if (!PlayerPrefs.HasKey("gameVolume"))
+        if (instance != null && instance != this)
         {
-            PlayerPrefs.SetFloat("gameVolume", 1f);
-            Load();
-        }
-        else
-        {
-            Load();
-        }
-    }
-
-
-    public static void PlaySound(SoundType sound, float volume = 1f)
-    {
-        if (instance == null)
-        {
-            Debug.LogError("SoundManager instance is NULL");
+            Destroy(gameObject);
             return;
         }
 
+        instance = this;
+        audioSource2D = GetComponent<AudioSource>();
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnValidate()
+    {
+        SyncEnumNames();
+    }
+
+    void Start()
+    {
+        masterVolume = PlayerPrefs.GetFloat("gameVolume", 1f);
+
+        if (slider != null)
+            slider.value = masterVolume;
+
+        UpdateVolumeText();
+
+        // Instantiate structural array
+        pool = new AudioSource[poolSize];
+        for (int i = 0; i < poolSize; i++)
+        {
+            pool[i] = CreatePoolObject();
+        }
+    }
+
+    void Update()
+    {
+        // Zero-allocation loop counting actively playing audio sources
+        int currentActiveCount = 0;
+
+        for (int i = 0; i < poolSize; i++)
+        {
+            if (pool[i].gameObject.activeInHierarchy)
+            {
+                if (!pool[i].isPlaying)
+                {
+                    pool[i].gameObject.SetActive(false);
+                }
+                else
+                {
+                    currentActiveCount++;
+                }
+            }
+        }
+
+        active3DSoundCount = currentActiveCount;
+    }
+
+    // =========================
+    // 2D SOUND
+    // =========================
+    public static void PlaySound(SoundType sound, float volumeScale = 1f)
+    {
+        if (instance == null) return;
+
+        AudioClip clip = instance.GetRandomClip(sound);
+        if (clip == null) return;
+
+        instance.audioSource2D.PlayOneShot(clip, volumeScale * instance.masterVolume);
+    }
+
+    // =========================
+    // 3D SOUND
+    // =========================
+    public static void Play3DSound(SoundType sound, Vector3 position, float volumeScale = 1f)
+    {
+        if (instance == null) return;
+
+        // Efficient capping mechanism 
+        if (instance.active3DSoundCount >= instance.maxSimultaneousSounds)
+            return;
+
+        AudioClip clip = instance.GetRandomClip(sound);
+        if (clip == null) return;
+
+        AudioSource src = instance.GetPooledSource();
+
+        src.transform.position = position;
+        src.gameObject.SetActive(true);
+
+        src.clip = clip;
+        src.volume = volumeScale * instance.masterVolume;
+        src.Play();
+    }
+
+    // =========================
+    // POOL (O(1))
+    // =========================
+    private AudioSource GetPooledSource()
+    {
+        AudioSource src = pool[poolIndex];
+
+        poolIndex = (poolIndex + 1) % poolSize;
+
+        return src;
+    }
+
+    private AudioSource CreatePoolObject()
+    {
+        AudioSource src = Instantiate(soundFXPrefab, transform);
+        src.gameObject.SetActive(false);
+        return src;
+    }
+
+    // =========================
+    // AUDIO CLIP RETRIEVAL
+    // =========================
+    private AudioClip GetRandomClip(SoundType sound)
+    {
         int index = (int)sound;
 
-        if (index < 0 || index >= instance.soundList.Length)
-        {
-            Debug.LogError($"Sound index out of range: {sound}");
-            return;
-        }
+        if (index < 0 || index >= soundList.Length)
+            return null;
 
-        AudioClip[] clips = instance.soundList[index].Sounds;
+        AudioClip[] clips = soundList[index].Sounds;
 
         if (clips == null || clips.Length == 0)
-        {
-            Debug.LogWarning($"No audio clips assigned for sound: {sound}");
-            return;
-        }
+            return null;
 
-        AudioClip randomClip = clips[UnityEngine.Random.Range(0, clips.Length)];
-
-        if (randomClip == null)
-        {
-            Debug.LogWarning($"Null clip found in sound: {sound}");
-            return;
-        }
-
-        instance.audioSource.PlayOneShot(randomClip, volume);
+        return clips[UnityEngine.Random.Range(0, clips.Length)];
     }
 
-    void OnEnable()
-    {
-        string[] names = Enum.GetNames(typeof(SoundType));
-        Array.Resize(ref soundList, names.Length);
-        for (int i = 0; i < soundList.Length; i++)
-        {
-            soundList[i].name = names[i];
-        }
-    }
-
-
-    // OPTION SETTINGS
+    // =========================
+    // VOLUME MANAGEMENT
+    // =========================
     public void ChangeVolume()
     {
-        audioSource.volume = slider.value;
-        sliderText.text = Mathf.Ceil(slider.value * 100).ToString();
+        if (slider == null) return;
+
+        masterVolume = slider.value;
+        audioSource2D.volume = masterVolume;
+
+        UpdateVolumeText();
+        Save();
     }
 
-    private void Load()
+    private void UpdateVolumeText()
     {
-        slider.value = PlayerPrefs.GetFloat("gameVolume");
+        if (sliderText != null)
+            sliderText.text = Mathf.Ceil(masterVolume * 100).ToString();
     }
 
-    public void Save()
+    public void Save() => PlayerPrefs.SetFloat("gameVolume", masterVolume);
+
+    // =========================
+    // EDITOR ENUM TOOLS
+    // =========================
+    [ContextMenu("Sync Enum Names")]
+    private void SyncEnumNames()
     {
-        PlayerPrefs.SetFloat("gameVolume",  slider.value);
+        string[] names = Enum.GetNames(typeof(SoundType));
+
+        Array.Resize(ref soundList, names.Length);
+
+        for (int i = 0; i < soundList.Length; i++)
+            soundList[i].name = names[i];
     }
 }
 
 [Serializable]
 public struct SoundList
 {
-    public AudioClip[] Sounds { get => sounds; }
-    [SerializeField] public string name;
+    public string name;
     [SerializeField] private AudioClip[] sounds;
+    public AudioClip[] Sounds => sounds;
 }

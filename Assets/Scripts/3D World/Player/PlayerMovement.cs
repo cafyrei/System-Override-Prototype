@@ -106,23 +106,6 @@ public class PlayerMovement : MonoBehaviour
         else if (direction.sqrMagnitude > 0.001f)
         {
             direction.Normalize();
-            if (direction.sqrMagnitude > 0.001f && controller.isGrounded)
-            {
-                footstepTimer -= Time.deltaTime;
-
-                if (footstepTimer <= 0f)
-                {
-                    SoundManager.PlaySound(SoundType.LOCOMOTION, Random.Range(0.5f, 1f));
-
-                    footstepTimer = input.Sprint
-                        ? footstepInterval * 0.6f
-                        : footstepInterval;
-                }
-            }
-            else
-            {
-                footstepTimer = 0f;
-            }
 
             Quaternion toRotation = Quaternion.LookRotation(direction, Vector3.up);
             transform.rotation = Quaternion.Slerp(transform.rotation, toRotation, 10f * Time.deltaTime);
@@ -151,18 +134,16 @@ public class PlayerMovement : MonoBehaviour
 
         wasGrounded = controller.isGrounded;
 
-        // --- FIXED BACKWARD DETECTION LOGIC ---
-        // Instead of checking raw user input, we check if the world direction matches the player's physical orientation.
         bool isMovingBackward = false;
         if (direction.sqrMagnitude > 0.001f)
         {
-            // Vector3.Dot returns a negative value if the movement direction opposes the player's body facing direction
             float movementDot = Vector3.Dot(transform.forward, direction.normalized);
             isMovingBackward = movementDot < -0.1f;
         }
 
         animator.SetFloat("Vertical", move.y, 0.4f, Time.deltaTime);
         animator.SetFloat("Horizontal", move.x, 0.4f, Time.deltaTime);
+        animator.SetFloat("IsMoving", move.magnitude);
 
         // Ground check
         if (controller.isGrounded && verticalVelocity < 0)

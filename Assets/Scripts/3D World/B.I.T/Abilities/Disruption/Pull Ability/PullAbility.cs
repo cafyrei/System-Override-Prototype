@@ -94,6 +94,7 @@ public class PullAbility : ActiveAbility
 
     private IEnumerator PullRoutine(PlayerMovement movement)
     {
+        SoundManager.PlaySound(SoundType.PULL_ABILITY);
         isCasting = true;
 
         yield return new WaitForSeconds(delay);
