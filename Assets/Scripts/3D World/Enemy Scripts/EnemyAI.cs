@@ -9,9 +9,9 @@ public class EnemyAI : MonoBehaviour
     #region Variable Declarations
 
     [Header("References")]
-    [SerializeField] Transform playerTransform;
-    NavMeshAgent navAgent;
-    Animator animator;
+    public Transform playerTransform;
+    public NavMeshAgent navAgent;
+    public Animator animator;
     EnemyHealth enemyHealth;
     Rigidbody rb;
     PuzzleValidator puzzleValidator;
@@ -43,7 +43,7 @@ public class EnemyAI : MonoBehaviour
     public float attackRange = 1.8f;
     public float stopDistance = 2.2f;
     public int attackType; // 0 for Melee, 1 for Ranged
-    
+
     [SerializeField] Transform bulletLocation;
     [SerializeField] GameObject bulletPrefab;
 
@@ -57,7 +57,7 @@ public class EnemyAI : MonoBehaviour
     [Header("Override Settings")]
     public bool isOverridden;
     [SerializeField] GameObject overridePanelUI;
-    private float overrideChance = 40f;
+    private float overrideChance = 100f;
     private bool canBeOverriden;
     GameObject puzzle;
     GameObject overrideProblemUI;
@@ -91,7 +91,7 @@ public class EnemyAI : MonoBehaviour
 
     #endregion
 
-    void Awake()
+    protected virtual void Awake()
     {
         navAgent = GetComponent<NavMeshAgent>();
 
@@ -160,9 +160,9 @@ public class EnemyAI : MonoBehaviour
         if (overrideProblemUI != null) overrideProblemUI.SetActive(false);
         if (overrideSolutionUI != null) overrideSolutionUI.SetActive(false);
 
-        uniqueAngle = (Random.Range(0,5)) *  45f;
+        uniqueAngle = (Random.Range(0, 5)) * 45f;
 
-        canBeOverriden = Random.Range(0,100) <= overrideChance;
+        canBeOverriden = Random.Range(0, 100) <= overrideChance;
     }
 
     void Update()
@@ -171,7 +171,7 @@ public class EnemyAI : MonoBehaviour
         if (enemyHealth.isDead) return;
         if (isBeingPulled) return;
         if (isStunned) return;
-        
+
         if (enemyHealth.isHazed && !canBeOverriden)
         {
             enemyHealth.Die();
@@ -222,12 +222,12 @@ public class EnemyAI : MonoBehaviour
     public void ShowOverrideProblem()
     {
         if (playerInput.IsTypingInTextBox() || playerMovement.isInPuzzle) return;
-        
+
 
         Cursor.visible = true;
 
         if (cinemachineCamera != null) cinemachineCamera.Priority = 5;
-        
+
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(true);
 
@@ -534,11 +534,11 @@ public class EnemyAI : MonoBehaviour
         animator.SetBool("Walk", navAgent.velocity.sqrMagnitude > 0.05f);
     }
 
-    void PerformChase()
+    protected virtual void PerformChase()
     {
         if (playerTransform != null)
         {
-            animator.SetBool("Walk", false);
+            animator.SetBool("Walk", true);
             animator.SetBool("Run", true);
 
             if (navAgent.enabled && navAgent.isOnNavMesh)
@@ -569,7 +569,7 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    void PerformAttack()
+    protected virtual void PerformAttack()
     {
         animator.SetBool("Walk", false);
         animator.SetBool("Run", false);
