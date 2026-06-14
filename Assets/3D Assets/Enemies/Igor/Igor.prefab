@@ -253,7 +253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleValidator
   activeInputs: []
-  enemyAI: {fileID: 4949881256881418506}
+  enemyAI: {fileID: 2331311792092324079}
 --- !u!1 &1288798160309622834
 GameObject:
   m_ObjectHideFlags: 0
@@ -498,8 +498,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4949881256881418506}
-        m_TargetAssemblyTypeName: EnemyAI, Assembly-CSharp
+      - m_Target: {fileID: 2331311792092324079}
+        m_TargetAssemblyTypeName: IgorAI, Assembly-CSharp
         m_MethodName: Continue
         m_Mode: 1
         m_Arguments:
@@ -1621,8 +1621,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4949881256881418506}
-        m_TargetAssemblyTypeName: EnemyAI, Assembly-CSharp
+      - m_Target: {fileID: 2331311792092324079}
+        m_TargetAssemblyTypeName: IgorAI, Assembly-CSharp
         m_MethodName: Continue
         m_Mode: 1
         m_Arguments:
@@ -2412,8 +2412,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4949881256881418506}
-        m_TargetAssemblyTypeName: EnemyAI, Assembly-CSharp
+      - m_Target: {fileID: 2331311792092324079}
+        m_TargetAssemblyTypeName: IgorAI, Assembly-CSharp
         m_MethodName: Cancel
         m_Mode: 1
         m_Arguments:
@@ -2894,8 +2894,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4949881256881418506}
-        m_TargetAssemblyTypeName: EnemyAI, Assembly-CSharp
+      - m_Target: {fileID: 2331311792092324079}
+        m_TargetAssemblyTypeName: IgorAI, Assembly-CSharp
         m_MethodName: Cancel
         m_Mode: 1
         m_Arguments:
@@ -3936,22 +3936,19 @@ PrefabInstance:
       addedObject: {fileID: 2801142049917661408}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4949881256881418506}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 6304307474800008000}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7936542062786687387}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 733184334517029884}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1983456533278181947}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4799024135752276685}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2331311792092324079}
     - targetCorrespondingSourceObject: {fileID: -3303441697385506570, guid: 7cf679359d96e3c43a174ebdb8c57339, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2440418203490533735}
@@ -3997,7 +3994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a453382f18c7ab843a5166121da4e0cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
-  enemy: {fileID: 4949881256881418506}
+  enemy: {fileID: 2331311792092324079}
   enemyHealth: {fileID: 6304307474800008000}
 --- !u!4 &6038289350370511859 stripped
 Transform:
@@ -4065,55 +4062,6 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &4949881256881418506
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6379208687011729737}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84d538b3fd239d74388fc17c44b585ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  playerTransform: {fileID: 0}
-  terrainLayer:
-    serializedVersion: 2
-    m_Bits: 2147483648
-  playerLayerMask:
-    serializedVersion: 2
-    m_Bits: 8192
-  enemyLayerMask:
-    serializedVersion: 2
-    m_Bits: 32768
-  patrolRadius: 10
-  patrolStoppingDistance: 0.2
-  patrolPointReachDistance: 0.6
-  patrolWaitTime: 1
-  patrolSampleAttempts: 12
-  patrolSampleDistance: 3
-  attackCooldown: 2
-  isOnAttackCooldown: 0
-  damage: 15
-  attackRange: 3
-  stopDistance: 2.2
-  attackType: 0
-  bulletLocation: {fileID: 4278135530480138088}
-  bulletPrefab: {fileID: 0}
-  visionRange: 20
-  engagementRange: 3
-  isPlayerVisible: 0
-  isPlayerInRange: 0
-  isOverridden: 0
-  overridePanelUI: {fileID: 1288798160309622834}
-  overrideAngle: 45
-  overrideRange: 3
-  image: {fileID: 3777132074204443065}
-  isStunned: 0
-  cinemachineCamera: {fileID: 8768730304966569737}
-  companionTargetEnemy: {fileID: 0}
-  companionScanRadius: 15
 --- !u!114 &6304307474800008000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4152,18 +4100,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.33, y: 1.42, z: 1.62}
   m_Center: {x: 0, y: 2.85, z: 0}
---- !u!114 &733184334517029884
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6379208687011729737}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc93b5d25e3651b4da0a06a4f1979d61, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LookAtPlayerUI
 --- !u!54 &1983456533278181947
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4206,3 +4142,63 @@ MonoBehaviour:
   puzzleSets:
   - {fileID: 5037683474308543866}
   - {fileID: 774436132981226923}
+--- !u!114 &2331311792092324079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6379208687011729737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a60c2bbf7523ce6429f191f9f5fcd100, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IgorAI
+  playerTransform: {fileID: 0}
+  navAgent: {fileID: 0}
+  animator: {fileID: 0}
+  terrainLayer:
+    serializedVersion: 2
+    m_Bits: 2147483648
+  playerLayerMask:
+    serializedVersion: 2
+    m_Bits: 8192
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 32768
+  patrolRadius: 10
+  patrolStoppingDistance: 0.2
+  patrolPointReachDistance: 0.6
+  patrolWaitTime: 1
+  patrolSampleAttempts: 12
+  patrolSampleDistance: 3
+  attackCooldown: 1
+  isOnAttackCooldown: 0
+  damage: 0
+  attackRange: 1.8
+  stopDistance: 2.2
+  attackType: 0
+  bulletLocation: {fileID: 4278135530480138088}
+  bulletPrefab: {fileID: 0}
+  visionRange: 20
+  engagementRange: 5
+  isPlayerVisible: 0
+  isPlayerInRange: 0
+  isOverridden: 0
+  overridePanelUI: {fileID: 1288798160309622834}
+  overrideAngle: 45
+  overrideRange: 3
+  image: {fileID: 3777132074204443065}
+  isStunned: 0
+  cinemachineCamera: {fileID: 8768730304966569737}
+  companionTargetEnemy: {fileID: 0}
+  companionScanRadius: 15
+  specialAttackCooldown: 5
+  leapForceUp: 8
+  leapForceForward: 20
+  leapRange: 20
+  smashRadius: 3.5
+  smashDamage: 25
+  damageableLayers:
+    serializedVersion: 2
+    m_Bits: 2147483648
