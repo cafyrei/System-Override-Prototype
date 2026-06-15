@@ -189,6 +189,7 @@ public class EveTutorialScript : MonoBehaviour
         }
 
         playerMovement.SetMovementState(false);
+        Time.timeScale = 1f;
         futuristicPistol.SetAimState(false);
 
         mainCamera.DefaultBlend =

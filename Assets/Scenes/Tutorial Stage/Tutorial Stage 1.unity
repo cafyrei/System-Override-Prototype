@@ -5076,19 +5076,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.68028885
+      value: 0.6804628
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.10570937
+      value: 0.10573643
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.7166803
+      value: -0.7165152
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.1113642
+      value: 0.11133857
+      objectReference: {fileID: 0}
+    - target: {fileID: 1559517290550254072, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: m_Value
+      value: 0.10567859
       objectReference: {fileID: 0}
     - target: {fileID: 2357601378205855099, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: selector
@@ -5216,19 +5220,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4990003677378575178, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.68028885
+      value: 0.6804628
       objectReference: {fileID: 0}
     - target: {fileID: 4990003677378575178, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.10570936
+      value: 0.105736405
       objectReference: {fileID: 0}
     - target: {fileID: 4990003677378575178, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.71668035
+      value: -0.7165152
       objectReference: {fileID: 0}
     - target: {fileID: 4990003677378575178, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.11136421
+      value: 0.11133855
       objectReference: {fileID: 0}
     - target: {fileID: 5443705521429771142, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9165,6 +9169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleInteract
   puzzleSceneName: arrange_inorder_BASE
   doorToOpenID: labDoor02
+  isFinalPuzzle: 0
   isDone: 0
 --- !u!65 &1536333050
 BoxCollider:
@@ -11308,6 +11313,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
   fadeImage: {fileID: 3014063298342804356}
   fadeDuration: 1
+  canvas:
+  - {fileID: 880306860}
+  - {fileID: 878038652}
+  - {fileID: 6681568810404626435}
 --- !u!4 &1813418801
 Transform:
   m_ObjectHideFlags: 0
@@ -15474,6 +15483,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleInteract
   puzzleSceneName: arrange_inorder_BASE
   doorToOpenID: labDoor01
+  isFinalPuzzle: 0
   isDone: 0
 --- !u!65 &8753663554051890802
 BoxCollider:

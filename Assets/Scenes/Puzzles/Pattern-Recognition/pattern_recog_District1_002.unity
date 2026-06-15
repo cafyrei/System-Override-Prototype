@@ -1006,6 +1006,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
   fadeImage: {fileID: 1300298155}
   fadeDuration: 0.5
+  canvas: []
 --- !u!4 &912693949
 Transform:
   m_ObjectHideFlags: 0
@@ -1356,6 +1357,8 @@ MonoBehaviour:
   - {fileID: 592648941}
   - {fileID: 1937683815}
   waitTime: 0
+  patrolPointSampleRadius: 1.5
+  reachedDistancePadding: 0.2
   player: {fileID: 1033871075}
   eyePoint: {fileID: 928825855}
   detectionRange: 10
@@ -1363,9 +1366,19 @@ MonoBehaviour:
   visionMask:
     serializedVersion: 2
     m_Bits: 24576
+  showVisionCone: 1
+  visionConeMeshFilter: {fileID: 0}
+  visionConeRenderer: {fileID: 0}
+  visionConeMaterial: {fileID: 2100000, guid: dce2b171e1b95ed4ab6f708df462e75c, type: 2}
+  coneSegments: 24
+  coneObstacleMask:
+    serializedVersion: 2
+    m_Bits: 16384
   patrolSpeed: 2
   chaseSpeed: 4
+  agentStoppingDistance: 0.1
   searchDuration: 3
+  loseSightDelay: 1
 --- !u!195 &1016479036
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -3371,6 +3384,8 @@ MonoBehaviour:
   - {fileID: 1271154674}
   - {fileID: 1895542816}
   waitTime: 0
+  patrolPointSampleRadius: 1.5
+  reachedDistancePadding: 0.2
   player: {fileID: 1033871075}
   eyePoint: {fileID: 1671441554}
   detectionRange: 10
@@ -3378,9 +3393,19 @@ MonoBehaviour:
   visionMask:
     serializedVersion: 2
     m_Bits: 24576
+  showVisionCone: 1
+  visionConeMeshFilter: {fileID: 0}
+  visionConeRenderer: {fileID: 0}
+  visionConeMaterial: {fileID: 2100000, guid: dce2b171e1b95ed4ab6f708df462e75c, type: 2}
+  coneSegments: 24
+  coneObstacleMask:
+    serializedVersion: 2
+    m_Bits: 16384
   patrolSpeed: 2
   chaseSpeed: 4
+  agentStoppingDistance: 0.1
   searchDuration: 3
+  loseSightDelay: 1
 --- !u!195 &2054306952
 NavMeshAgent:
   m_ObjectHideFlags: 0

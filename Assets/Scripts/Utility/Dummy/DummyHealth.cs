@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DummyHealth : MonoBehaviour
+public class DummyHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] private float maxHealth = 100f;
     private float currentHealth;
@@ -16,13 +16,6 @@ public class DummyHealth : MonoBehaviour
             Debug.LogError("DummyManager not found in the scene!");
         }   
     }
-
-    void Update()
-    {
-        Debug.Log($"Dummy Health: {currentHealth}/{maxHealth}");
-        Debug.Log($"Remaining Dummies: {dummyManager.remainingDummies} / 7");
-    }
-
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;

@@ -2,10 +2,14 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Unity.Cinemachine;
 
 public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource voiceSource;
 
     [Header("UI")]
     [SerializeField] private GameObject dialoguePanel;
@@ -14,6 +18,9 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private Image speakerImage;
 
     private Coroutine dialogueRoutine;
+
+    // Tracks the currently active cutscene camera
+    private CinemachineCamera currentCutsceneCamera;
 
     private void Awake()
     {
@@ -24,7 +31,9 @@ public class DialogueManager : MonoBehaviour
     public void StartDialogue(DialogueData dialogueData)
     {
         if (dialogueRoutine != null)
+        {
             StopCoroutine(dialogueRoutine);
+        }
 
         dialogueRoutine = StartCoroutine(AutoDialogue(dialogueData));
     }
@@ -35,12 +44,32 @@ public class DialogueManager : MonoBehaviour
 
         foreach (DialogueLine line in dialogueData.lines)
         {
+            if (!string.IsNullOrEmpty(line.cutsceneCameraID))
+            {
+                CutsceneCameraRegistry.Instance.Activate(line.cutsceneCameraID);
+            }
+
             speakerNameText.text = line.speakerName;
             dialogueText.text = line.text;
             speakerImage.sprite = line.speakerImage;
 
-            yield return new WaitForSeconds(line.displayTime);
+            float waitTime = line.displayTime;
+
+            if (line.voiceClip != null)
+            {
+                voiceSource.Stop();
+                voiceSource.clip = line.voiceClip;
+                voiceSource.Play();
+
+                waitTime = Mathf.Max(waitTime, line.voiceClip.length);
+            }
+
+            yield return new WaitForSeconds(waitTime);
         }
+
+        voiceSource.Stop();
+
+        CutsceneCameraRegistry.Instance.ResetToDefault();
 
         dialoguePanel.SetActive(false);
         dialogueRoutine = null;

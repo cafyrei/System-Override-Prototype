@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using UnityEngine.SceneManagement;
 
 public class FinalPuzzleChecker : MonoBehaviour
 {
@@ -69,7 +70,9 @@ public class FinalPuzzleChecker : MonoBehaviour
 
     public void ProceedDistrict()
     {
-        LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
+        // This would error if played in stage 1
+        // LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
+        SceneManager.LoadScene("District-2");
     }
 
     public void MainMenu()

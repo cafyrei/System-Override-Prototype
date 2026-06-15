@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EnemyHealth : MonoBehaviour
+public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [Header("Enemy Health")]
     public float maxHealth = 100f;
@@ -28,12 +28,12 @@ public class EnemyHealth : MonoBehaviour
         animator = GetComponent<Animator>();
         enemyAI = GetComponent<EnemyAI>();
         material = GetComponentInChildren<Renderer>().material;
-        
-        if(null == healthBar)
+
+        if (null == healthBar)
         {
             Debug.LogError("Health bar reference is missing on " + gameObject.name);
         }
-        
+
     }
 
     void Update()
@@ -48,7 +48,7 @@ public class EnemyHealth : MonoBehaviour
             healthBar.fillAmount = 0f;
             return;
         }
-        
+
         healthBar.fillAmount = currentHealth / maxHealth;
     }
 
@@ -65,6 +65,8 @@ public class EnemyHealth : MonoBehaviour
         if (currentHealth <= 0 && !isHazed && !isDead)
         {
             // Enemy has 40% chance of being overriden by player 
+
+            ObjectiveManager.Instance.AddProgress(1);
             if (Random.value <= chance) EnterHazedState();
             else Die();
         }
@@ -92,9 +94,9 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = maxHealth;
 
         animator.SetBool("Hazed", false);
-        animator.SetBool("Death", false);
 
-        animator.Play("Run");
+        animator.SetBool("Walk", true);
+        animator.SetBool("Run", true);
     }
 
     public void Die()
@@ -102,7 +104,7 @@ public class EnemyHealth : MonoBehaviour
         isDead = true;
         isHazed = false;
         animator.SetBool("Hazed", false);
-        animator.SetBool("Death", true);
+        animator.SetTrigger("Death");
         enemyAI.HidePanel();
 
         UnityEngine.AI.NavMeshAgent agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
@@ -113,7 +115,6 @@ public class EnemyHealth : MonoBehaviour
 
     IEnumerator DeathRoutine()
     {
-        ObjectiveManager.Instance.AddProgress(1);
         yield return new WaitForSeconds(3f);
         Destroy(gameObject);
     }

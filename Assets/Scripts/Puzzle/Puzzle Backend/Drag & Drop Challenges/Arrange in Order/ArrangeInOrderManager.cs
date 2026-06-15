@@ -133,7 +133,12 @@ public class ArrangeInOrderManager : MonoBehaviour
 
         if (success)
         {
-            DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
+            if (!string.IsNullOrEmpty(PuzzleSession.doorToOpenID))
+            {
+                DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
+            }
+
+            GameResultBus.Win();
         }
 
         StartCoroutine(EndPuzzleRoutine(success));
@@ -166,9 +171,12 @@ public class ArrangeInOrderManager : MonoBehaviour
             Debug.Log("[ArrangeInOrderManager] Player failed puzzle.");
             string sceneName = gameObject.scene.name;
 
-            yield return new WaitForSecondsRealtime(1.2f); // Dito adjust time para sa preshow
+            yield return new WaitForSecondsRealtime(1.2f);
 
-            if (puzzlePanel != null) puzzlePanel.SetActive(false);
+            if (puzzlePanel != null)
+            {
+                puzzlePanel.SetActive(false);
+            }
 
             if (transition != null)
             {
@@ -182,26 +190,17 @@ public class ArrangeInOrderManager : MonoBehaviour
             yield break;
         }
 
-        Debug.Log("[ArrangeInOrderManager] Puzzle completed successfully.");
-
         yield return new WaitForSecondsRealtime(0.8f);
 
-        if (puzzlePanel != null) puzzlePanel.SetActive(false);
+        if (puzzlePanel != null)
+        {
+            puzzlePanel.SetActive(false);
+        }
 
         if (transition != null)
         {
             string sceneName = gameObject.scene.name;
             transition.UnloadScene(sceneName);
-        }
-
-        if (player != null)
-        {
-            player.SetMovementState(true);
-        }
-
-        if (PuzzleSession.currentPuzzleInteract != null)
-        {
-            PuzzleSession.currentPuzzleInteract.MarkAsCompleted();
         }
 
         if (PuzzleSession.isFinalPuzzle)
@@ -212,8 +211,18 @@ public class ArrangeInOrderManager : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("[ArrangeInOrderManager] Puzzle is final, but no FinalPuzzleChecker was found.");
+                Debug.LogWarning("[ArrangeInOrderManager] Final puzzle completed, but FinalPuzzleChecker was not found.");
             }
         }
+        else
+        {
+            if (player != null)
+            {
+                player.SetMovementState(true);
+                player.isInPuzzle = false;
             }
+        }
+
+        PuzzleSession.isFinalPuzzle = false;
+    }
 }

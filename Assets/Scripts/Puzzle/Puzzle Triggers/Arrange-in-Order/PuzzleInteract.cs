@@ -9,12 +9,16 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
     [SerializeField] private bool isFinalPuzzle;
 
     public bool hasInteractedWith => isDone;
-    public bool isDone;
+    public bool isDone; 
+    public bool alreadyClicked = false;
 
     public void Interact()
     {
-        if (!enabled) return;
+        if (this.enabled == false) return;
+        if (alreadyClicked) return;
 
+        alreadyClicked = true;
+        
         if (isDone)
         {
             Debug.Log($"The puzzle for scene '{puzzleSceneName}' has already been completed!");
@@ -23,13 +27,13 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
 
         PuzzleSession.doorToOpenID = doorToOpenID;
         PuzzleSession.isFinalPuzzle = isFinalPuzzle;
-        PuzzleSession.currentPuzzleInteract = this;
 
         PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
 
         if (player != null)
         {
             player.SetMovementState(false);
+            player.isInPuzzle = true;
             Time.timeScale = 1f;
         }
 

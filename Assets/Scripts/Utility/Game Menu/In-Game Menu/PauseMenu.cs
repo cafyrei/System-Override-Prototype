@@ -41,7 +41,7 @@ public class PauseMenu : MonoBehaviour
     void Awake()
     {
         input = GetComponent<PlayerInputHandler>();
-        soundManager = GetComponent<SoundManager>();
+        soundManager = FindAnyObjectByType<SoundManager>();
         player = GetComponent<PlayerMovement>();
     }
 

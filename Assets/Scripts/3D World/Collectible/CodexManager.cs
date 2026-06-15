@@ -35,8 +35,6 @@ public class CodexManager : MonoBehaviour
         SaveUnlockedEntries();
 
         OnCodexUpdated?.Invoke();
-
-        Debug.Log("Unlocked Codex Entry: " + entry.entryName);
     }
 
     public List<CodexEntry> GetUnlockedEntries()

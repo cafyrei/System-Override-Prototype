@@ -4,6 +4,7 @@ public class EnemyBullet : MonoBehaviour
 {
     public float speed = 50f;
     public float lifeTime = 20f;
+    public float damage = 10f;
 
     void Start()
     {
@@ -16,7 +17,8 @@ public class EnemyBullet : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             PlayerHealth health = other.gameObject.GetComponent<PlayerHealth>();
-            health.TakeDamage(10f);
+            health.TakeDamage(damage);
+            Destroy(gameObject);
         }
     }
 }
