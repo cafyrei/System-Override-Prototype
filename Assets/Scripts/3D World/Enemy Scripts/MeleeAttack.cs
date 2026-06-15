@@ -7,8 +7,6 @@ public class MeleeAttack : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log($"Overriden : {enemy.isOverridden} || isHazed: {enemyHealth.isHazed} || isDead: {enemyHealth.isDead}");
-
         if (other.gameObject.CompareTag("Player"))
         {
 

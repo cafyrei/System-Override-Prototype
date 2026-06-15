@@ -13,7 +13,7 @@ public class EnemyAI : MonoBehaviour
     public NavMeshAgent navAgent;
     public Animator animator;
     EnemyHealth enemyHealth;
-    Rigidbody rb;
+    protected Rigidbody rb;
     PuzzleValidator puzzleValidator;
     PuzzleRandomizer puzzleRandomizer;
 
