@@ -16,8 +16,6 @@ public class IgorAI : EnemyAI
 
     private bool isSpecialOnCooldown;
     private bool isLeaping;
-    private Rigidbody rb;
-
     protected override void Awake()
     {
         base.Awake();

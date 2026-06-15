@@ -30,8 +30,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float maxExternalSpeed = 20f;
 
     [Header("Audio Settings")]
-    private float footstepTimer;
-    [SerializeField] private float footstepInterval = 0.5f;
     private bool wasGrounded;
     private bool hasJumped;
 

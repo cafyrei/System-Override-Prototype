@@ -65,6 +65,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (currentHealth <= 0 && !isHazed && !isDead)
         {
             // Enemy has 40% chance of being overriden by player 
+
+            ObjectiveManager.Instance.AddProgress(1);
             if (Random.value <= chance) EnterHazedState();
             else Die();
         }
@@ -113,7 +115,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     IEnumerator DeathRoutine()
     {
-        ObjectiveManager.Instance.AddProgress(1);
         yield return new WaitForSeconds(3f);
         Destroy(gameObject);
     }

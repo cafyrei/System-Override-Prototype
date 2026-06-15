@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Unity.Cinemachine;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -18,6 +19,9 @@ public class DialogueManager : MonoBehaviour
 
     private Coroutine dialogueRoutine;
 
+    // Tracks the currently active cutscene camera
+    private CinemachineCamera currentCutsceneCamera;
+
     private void Awake()
     {
         Instance = this;
@@ -27,7 +31,9 @@ public class DialogueManager : MonoBehaviour
     public void StartDialogue(DialogueData dialogueData)
     {
         if (dialogueRoutine != null)
+        {
             StopCoroutine(dialogueRoutine);
+        }
 
         dialogueRoutine = StartCoroutine(AutoDialogue(dialogueData));
     }
@@ -38,6 +44,11 @@ public class DialogueManager : MonoBehaviour
 
         foreach (DialogueLine line in dialogueData.lines)
         {
+            if (!string.IsNullOrEmpty(line.cutsceneCameraID))
+            {
+                CutsceneCameraRegistry.Instance.Activate(line.cutsceneCameraID);
+            }
+
             speakerNameText.text = line.speakerName;
             dialogueText.text = line.text;
             speakerImage.sprite = line.speakerImage;
@@ -57,6 +68,9 @@ public class DialogueManager : MonoBehaviour
         }
 
         voiceSource.Stop();
+
+        CutsceneCameraRegistry.Instance.ResetToDefault();
+
         dialoguePanel.SetActive(false);
         dialogueRoutine = null;
     }

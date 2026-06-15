@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Cinemachine;
 
 [CreateAssetMenu(menuName = "Dialogue/Dialogue Data")]
 public class DialogueData : ScriptableObject
@@ -18,4 +19,6 @@ public class DialogueLine
     public float displayTime = 3f;
 
     public AudioClip voiceClip;
+
+    public string cutsceneCameraID;
 }

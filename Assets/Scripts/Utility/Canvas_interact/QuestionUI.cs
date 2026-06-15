@@ -29,7 +29,7 @@ public class QuestionUI : MonoBehaviour
         parentImage.color = c;
 
         if (inputHandler == null)
-            Debug.Log("Input Handler for Question panel is null");
+            Debug.Log("Input Handler for  panel is null");
     }
 
     public void Init(QuestionPuzzle qp)
