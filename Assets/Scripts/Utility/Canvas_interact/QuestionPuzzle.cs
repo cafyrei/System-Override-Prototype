@@ -1,10 +1,13 @@
 using UnityEngine;
 using System.Collections;
+using Unity.Cinemachine;
 
 public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 {
     [SerializeField] GameObject boothImage;
     [SerializeField] GameObject[] questionPrefabs;
+
+    [SerializeField] CinemachineCamera cameraLocation;
 
     GameObject currentQuestion;
     PlayerMovement player;
@@ -25,6 +28,8 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         if (isDone) return;
         SoundManager.PlaySound(SoundType.OPEN_QUIZ, 0.3f);
 
+        cameraLocation.Priority = 5;
+
         OpenQuiz();
         ShowQuestion();
         player.isInPuzzle = true;
@@ -35,6 +40,8 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         canAnswer = true;
 
         player.SetMovementState(false);
+        Time.timeScale = 1f;
+
         boothImage.SetActive(true);
     }
 
@@ -42,7 +49,8 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     {
         if (currentQuestion == null)
         {
-            int index = Random.Range(0, questionPrefabs.Length);
+            // int index = Random.Range(0, questionPrefabs.Length);
+            int index = 0;
             currentQuestion = Instantiate(questionPrefabs[index]);
 
             // Look for the component in children
@@ -83,10 +91,11 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             currentQuestion = null;
         }
 
+        cameraLocation.Priority = 0;
+
         player.SetMovementState(true);
         boothImage.SetActive(false);
 
-        Time.timeScale = 1f;
         player.isInPuzzle = false;
     }
 
