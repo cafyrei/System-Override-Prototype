@@ -7,14 +7,14 @@ public class QuestionUI : MonoBehaviour
     QuestionPuzzle puzzle;
 
     [Header("Dialogue")]
-    [TextArea(2,5)]
+    [TextArea(2, 5)]
+
+    private Image parentImage;
     [SerializeField] private string[] dialogueLines;
-
-    [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text dialogueText;
-
+    [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private GameObject questionPanel;
-    
+
     PlayerInputHandler inputHandler;
 
     private int currentLine;
@@ -23,19 +23,27 @@ public class QuestionUI : MonoBehaviour
     void Start()
     {
         inputHandler = FindAnyObjectByType<PlayerInputHandler>();
+        parentImage = GetComponent<Image>();
 
-        if(inputHandler == null) Debug.Log("Input Handler for Question panel is null");
+        Color c = parentImage.color;
+        c.a = 0f;
+        parentImage.color = c;
+
+        if (inputHandler == null)
+            Debug.Log("Input Handler for Question panel is null");
     }
 
     public void Init(QuestionPuzzle qp)
     {
         puzzle = qp;
 
+        currentLine = 0;
+
         questionPanel.SetActive(false);
+        dialoguePanel.SetActive(true);
 
         if (dialogueLines.Length > 0)
         {
-            dialoguePanel.SetActive(true);
             dialogueText.text = dialogueLines[0];
         }
         else
@@ -67,10 +75,13 @@ public class QuestionUI : MonoBehaviour
 
     void ShowQuestion()
     {
+        Color c = parentImage.color;
+        c.a = .6f;
+        parentImage.color = c;
+
         dialoguePanel.SetActive(false);
         questionPanel.SetActive(true);
     }
-
     public void Answer(bool value)
     {
         if (puzzle == null)
