@@ -7,6 +7,9 @@ public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource voiceSource;
+
     [Header("UI")]
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TextMeshProUGUI speakerNameText;
@@ -39,9 +42,21 @@ public class DialogueManager : MonoBehaviour
             dialogueText.text = line.text;
             speakerImage.sprite = line.speakerImage;
 
-            yield return new WaitForSeconds(line.displayTime);
+            float waitTime = line.displayTime;
+
+            if (line.voiceClip != null)
+            {
+                voiceSource.Stop();
+                voiceSource.clip = line.voiceClip;
+                voiceSource.Play();
+
+                waitTime = Mathf.Max(waitTime, line.voiceClip.length);
+            }
+
+            yield return new WaitForSeconds(waitTime);
         }
 
+        voiceSource.Stop();
         dialoguePanel.SetActive(false);
         dialogueRoutine = null;
     }

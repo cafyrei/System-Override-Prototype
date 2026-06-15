@@ -19,7 +19,6 @@ public class QuestionUI : MonoBehaviour
 
     private int currentLine;
 
-
     void Start()
     {
         inputHandler = FindAnyObjectByType<PlayerInputHandler>();

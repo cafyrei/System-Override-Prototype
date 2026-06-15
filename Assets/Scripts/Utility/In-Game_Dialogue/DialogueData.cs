@@ -11,6 +11,11 @@ public class DialogueLine
 {
     public string speakerName;
     public Sprite speakerImage;
-    [TextArea(2, 5)] public string text;
+
+    [TextArea(2, 5)]
+    public string text;
+
     public float displayTime = 3f;
+
+    public AudioClip voiceClip;
 }
