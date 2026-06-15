@@ -34,6 +34,8 @@ public class QuestionUI : MonoBehaviour
 
     public void Init(QuestionPuzzle qp)
     {
+        CanvasManager.Instance.SetCanvasState(false);
+
         puzzle = qp;
 
         currentLine = 0;
@@ -90,5 +92,7 @@ public class QuestionUI : MonoBehaviour
         }
 
         puzzle.Answer(value);
+
+        CanvasManager.Instance.SetCanvasState(true);
     }
 }
