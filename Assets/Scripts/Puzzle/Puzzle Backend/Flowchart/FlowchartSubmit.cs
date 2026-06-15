@@ -1,13 +1,14 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class FlowchartSubmit : MonoBehaviour
 {
     private FlowchartManager flowchartManager;
+    private DynamicLineDrawer dynamicLineDrawer;
 
     void Start()
     {
         flowchartManager = FindAnyObjectByType<FlowchartManager>();
+        dynamicLineDrawer = FindAnyObjectByType<DynamicLineDrawer>();
     }
 
     public void OnSubmitClicked()
@@ -17,11 +18,20 @@ public class FlowchartSubmit : MonoBehaviour
 
         if (isCorrect)
         {
-            Debug.Log("Flowchart Completed!");
+        Debug.Log("Flowchart Completed!");    
         }
         else
         {
             Debug.Log("Try rearranging your flowchart paths.");
         }
+    }
+
+    public void OnResetClicked()
+    {
+        if (flowchartManager == null) return;
+        if (dynamicLineDrawer == null) return;
+
+        flowchartManager.ResetConnection();
+        dynamicLineDrawer.ResetVisual();
     }
 }

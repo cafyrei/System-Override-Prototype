@@ -17,7 +17,7 @@ public class DynamicLineDrawer : MonoBehaviour
     private FlowchartNode activeStartNode;
     private GameObject activeLineObject;
 
-    private Dictionary<FlowchartNode, List<GameObject>> spawnedLines = new Dictionary<FlowchartNode, List<GameObject>>();
+    public Dictionary<FlowchartNode, List<GameObject>> spawnedLines = new Dictionary<FlowchartNode, List<GameObject>>();
 
     void Awake()
     {
@@ -146,5 +146,20 @@ public class DynamicLineDrawer : MonoBehaviour
             spawnedLines[node].Clear();
             spawnedLines[node].Add(firstLine);
         }
+    }
+
+    public void ResetVisual()
+    {
+        foreach (var line in spawnedLines)
+        {
+            foreach (var l in line.Value)
+            {
+                if (l != null)
+                {
+                    Destroy(l);
+                }
+            }
+        }
+        spawnedLines.Clear();
     }
 }

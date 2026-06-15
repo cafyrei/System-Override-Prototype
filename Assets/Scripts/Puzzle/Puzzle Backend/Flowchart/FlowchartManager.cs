@@ -140,4 +140,11 @@ public class FlowchartManager : MonoBehaviour
         }
         RebuildPlayerConnectionsList();
     }
+
+    public void ResetConnection()
+    {
+        playerConnections.Clear();
+        nodeConnectionMap.Clear();
+        nodeTargetMap.Clear();
+    }
 }
