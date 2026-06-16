@@ -5,7 +5,9 @@ using UnityEngine.SceneManagement;
 public class FinalPuzzleChecker : MonoBehaviour
 {
     public static event Action<bool> done;
-    PlayerMovement player;
+
+    private PlayerMovement player;
+    private bool hasCompletedDistrict;
 
     [Header("Panel for Completing District")]
     [SerializeField] private GameObject panel;
@@ -22,31 +24,43 @@ public class FinalPuzzleChecker : MonoBehaviour
 
     private void Start()
     {
-        panel.SetActive(false);
+        if (panel != null)
+        {
+            panel.SetActive(false);
+        }
+
         player = FindAnyObjectByType<PlayerMovement>();
     }
 
     private void HandlePuzzleDone(bool success)
     {
-        if (success)
+        if (!success) return;
+        if (hasCompletedDistrict) return;
+
+        hasCompletedDistrict = true;
+
+        ShowPanel();
+
+        int districtNumber = PlayerPrefs.GetInt("districtNumber");
+        PlayerPrefs.SetInt("districtNumber", districtNumber + 1);
+        PlayerPrefs.Save();
+
+        if (player != null)
         {
-            // Show the final panel
-            ShowPanel();
-
-            // Update the district number
-            int districtNumber = PlayerPrefs.GetInt("districtNumber");
-            PlayerPrefs.SetInt("districtNumber", districtNumber + 1);
-            PlayerPrefs.Save();
-
-            // Restrict Player movement
             player.SetMovementState(false);
             player.isInPuzzle = true;
         }
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     public void ShowPanel()
     {
-        panel.SetActive(true);
+        if (panel != null)
+        {
+            panel.SetActive(true);
+        }
     }
 
     public void PuzzleFinished(bool success)
@@ -54,13 +68,11 @@ public class FinalPuzzleChecker : MonoBehaviour
         done?.Invoke(success);
     }
 
-    // BUTTON FUNCTIONS
-
     public void ProceedDistrict()
     {
         // This would error if played in stage 1
         // LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
-        SceneManager.LoadScene("District-2");
+        SceneManager.LoadScene("District-1");
     }
 
     public void MainMenu()

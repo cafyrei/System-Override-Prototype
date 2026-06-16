@@ -111,9 +111,11 @@ public class SceneTransition : MonoBehaviour
 
     private bool isTransitioning;
 
+    PlayerInputHandler player;
     private void Start()
     {
         SetAlpha(0f);
+        player = FindAnyObjectByType<PlayerInputHandler>();
     }
 
     public void LoadScene(string sceneName)
@@ -267,5 +269,20 @@ public class SceneTransition : MonoBehaviour
         Color c = fadeImage.color;
         c.a = a;
         fadeImage.color = c;
+    }
+
+    private void RestoreGameplayUIInput()
+    {
+        if (player == null)
+        {
+            player = FindAnyObjectByType<PlayerInputHandler>();
+        }
+
+        if (player != null)
+        {
+            player.blockGameplayUIInput = false;
+            player.EnableMenu();
+            player.ClearUITaps();
+        }
     }
 }

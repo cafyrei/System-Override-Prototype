@@ -6,12 +6,12 @@ public class DynamicLineDrawer : MonoBehaviour
     public static DynamicLineDrawer Instance;
 
     [Header("Setup")]
-    public GameObject uiLinePrefab;          
-    public RectTransform scrollContentPanel; 
+    public GameObject uiLinePrefab;
+    public RectTransform scrollContentPanel;
     public FlowchartManager flowchartManager;
-    
+
     [Tooltip("Main Camera")]
-    public Camera canvasCamera; 
+    public Camera canvasCamera;
 
     private UILineRenderer activeLine;
     private FlowchartNode activeStartNode;
@@ -19,10 +19,12 @@ public class DynamicLineDrawer : MonoBehaviour
 
     public Dictionary<FlowchartNode, List<GameObject>> spawnedLines = new Dictionary<FlowchartNode, List<GameObject>>();
 
-    void Awake()
+    private void Awake()
     {
         Instance = this;
-        if (canvasCamera == null) canvasCamera = Camera.main;
+
+        if (canvasCamera == null)
+            canvasCamera = Camera.main;
     }
 
     public void StartDrawing(FlowchartNode startNode, Vector2 screenPos)
@@ -31,15 +33,6 @@ public class DynamicLineDrawer : MonoBehaviour
 
         if (nodeType == FlowNodeType.End)
             return;
-
-        if (nodeType != FlowNodeType.Decision)
-        {
-            ClearLinesForNode(startNode);
-        }
-        else if (spawnedLines.ContainsKey(startNode) && spawnedLines[startNode].Count >= 2)
-        {
-            ClearLinesForNode(startNode);
-        }
 
         activeStartNode = startNode;
 
@@ -50,9 +43,9 @@ public class DynamicLineDrawer : MonoBehaviour
         rt.anchorMin = Vector2.zero;
         rt.anchorMax = Vector2.zero;
         rt.pivot = Vector2.zero;
-        
+
         rt.anchoredPosition = Vector2.zero;
-        rt.localPosition = Vector3.zero; 
+        rt.localPosition = Vector3.zero;
         rt.localRotation = Quaternion.identity;
         rt.localScale = Vector3.one;
 
@@ -62,6 +55,7 @@ public class DynamicLineDrawer : MonoBehaviour
     public void UpdateDrawing(Vector2 screenPos)
     {
         if (activeLine == null) return;
+
         UpdateLineDragPosition(screenPos);
     }
 
@@ -69,15 +63,39 @@ public class DynamicLineDrawer : MonoBehaviour
     {
         if (activeLine == null) return;
 
+        if (endNode == null || endNode == activeStartNode)
+        {
+            CancelDrawing();
+            return;
+        }
+
+        FlowNodeType nodeType = activeStartNode.GetCurrentType();
+
+        // Non-decision nodes can only have 1 outgoing line.
+        // Clear only after a new valid connection is made.
+        if (nodeType != FlowNodeType.Decision)
+        {
+            ClearLinesForNode(activeStartNode);
+        }
+        // Decision nodes can only have 2 outgoing lines.
+        else if (spawnedLines.ContainsKey(activeStartNode) && spawnedLines[activeStartNode].Count >= 2)
+        {
+            ClearLinesForNode(activeStartNode);
+        }
+
         SnapLineToNodes(endNode);
 
         if (!spawnedLines.ContainsKey(activeStartNode))
         {
             spawnedLines[activeStartNode] = new List<GameObject>();
         }
+
         spawnedLines[activeStartNode].Add(activeLineObject);
 
-        flowchartManager.AddConnection(activeStartNode, endNode);
+        if (flowchartManager != null)
+        {
+            flowchartManager.AddConnection(activeStartNode, endNode);
+        }
 
         activeLine = null;
         activeLineObject = null;
@@ -86,16 +104,28 @@ public class DynamicLineDrawer : MonoBehaviour
 
     private void UpdateLineDragPosition(Vector2 mouseScreenPos)
     {
-        Vector2 localStartPoint, localEndPoint;
+        Vector2 localStartPoint;
+        Vector2 localEndPoint;
 
         Vector2 startScreenPos = RectTransformUtility.WorldToScreenPoint(canvasCamera, activeStartNode.transform.position);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(scrollContentPanel, startScreenPos, canvasCamera, out localStartPoint);
 
-        // Calculate mouse target endpoint relative to container layout matrix
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(scrollContentPanel, mouseScreenPos, canvasCamera, out localEndPoint);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            scrollContentPanel,
+            startScreenPos,
+            canvasCamera,
+            out localStartPoint
+        );
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            scrollContentPanel,
+            mouseScreenPos,
+            canvasCamera,
+            out localEndPoint
+        );
 
         activeLine.SetPositions(localStartPoint, localEndPoint);
     }
+
     private void SnapLineToNodes(FlowchartNode endNode)
     {
         Vector2 localStartPoint = activeStartNode.transform.localPosition;
@@ -110,6 +140,7 @@ public class DynamicLineDrawer : MonoBehaviour
         {
             Destroy(activeLineObject);
         }
+
         activeLine = null;
         activeLineObject = null;
         activeStartNode = null;
@@ -119,13 +150,17 @@ public class DynamicLineDrawer : MonoBehaviour
     {
         if (spawnedLines.ContainsKey(node))
         {
-            foreach (var line in spawnedLines[node])
+            foreach (GameObject line in spawnedLines[node])
             {
-                if (line != null) Destroy(line);
+                if (line != null)
+                {
+                    Destroy(line);
+                }
             }
+
             spawnedLines.Remove(node);
         }
-        
+
         if (flowchartManager != null)
         {
             flowchartManager.RemoveConnection(node);
@@ -140,7 +175,10 @@ public class DynamicLineDrawer : MonoBehaviour
 
             for (int i = 1; i < spawnedLines[node].Count; i++)
             {
-                if (spawnedLines[node][i] != null) Destroy(spawnedLines[node][i]);
+                if (spawnedLines[node][i] != null)
+                {
+                    Destroy(spawnedLines[node][i]);
+                }
             }
 
             spawnedLines[node].Clear();
@@ -148,18 +186,28 @@ public class DynamicLineDrawer : MonoBehaviour
         }
     }
 
-    public void ResetVisual()
+    public void ResetVisuals()
     {
-        foreach (var line in spawnedLines)
+        foreach (var pair in spawnedLines)
         {
-            foreach (var l in line.Value)
+            foreach (GameObject line in pair.Value)
             {
-                if (l != null)
+                if (line != null)
                 {
-                    Destroy(l);
+                    Destroy(line);
                 }
             }
         }
+
         spawnedLines.Clear();
+
+        if (activeLineObject != null)
+        {
+            Destroy(activeLineObject);
+        }
+
+        activeLine = null;
+        activeLineObject = null;
+        activeStartNode = null;
     }
 }

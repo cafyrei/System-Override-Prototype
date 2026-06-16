@@ -228,8 +228,16 @@ public class PlayerMovement : MonoBehaviour
     {
         Cursor.visible = !state;
         Cursor.lockState = !state ? CursorLockMode.None : CursorLockMode.Locked; // Release Mouse | Hide Mouse
-        Time.timeScale = state ? 1f : 0f; // If True, Resume world time. If False, Pause world time
 
+        if (PlayerPrefs.GetInt("districtNumber") == 0) // 0 == 0 if tutorial stage, 1 == 0 if stage 1
+        {
+            return;
+        }
+        else
+        {
+            Time.timeScale = state ? 1f : 0f; // If True, Resume world time. If False, Pause world time
+        }
+    
         canMove = state;
         canAim = state;
 
@@ -237,5 +245,7 @@ public class PlayerMovement : MonoBehaviour
         {
             cameraSwitcher.isAiming = false;
         }
+    
+
     }
 }
