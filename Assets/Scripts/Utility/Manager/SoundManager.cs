@@ -12,7 +12,9 @@ public enum SoundType
     COLLECTIBLE_PICKUP, INTERACT_PROMPT, OPEN_QUIZ,
     IGOR_LEFT_FOOT, IGOR_RIGHT_FOOT,
 
-    R_FOOT_WALK, L_FOOT_WALK
+    R_FOOT_WALK, L_FOOT_WALK,
+
+    CORRECT_ANSWER, INCORRECT_ANSWER
 }
 
 [RequireComponent(typeof(AudioSource))]

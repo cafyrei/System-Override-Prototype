@@ -6,7 +6,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 {
     [SerializeField] GameObject boothImage;
     [SerializeField] GameObject[] questionPrefabs;
-
     [SerializeField] CinemachineCamera cameraLocation;
 
     GameObject currentQuestion;
@@ -49,8 +48,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     {
         if (currentQuestion == null)
         {
-            // int index = Random.Range(0, questionPrefabs.Length);
-            int index = 0;
+            int index = Random.Range(0, questionPrefabs.Length);
             currentQuestion = Instantiate(questionPrefabs[index]);
 
             // Look for the component in children
@@ -75,10 +73,13 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             isDone = true;
             ObjectiveManager.Instance.AddProgress(1);
 
+            SoundManager.PlaySound(SoundType.CORRECT_ANSWER);
+
             CloseQuiz();
         }
         else
         {
+            SoundManager.PlaySound(SoundType.INCORRECT_ANSWER);
             CloseQuiz();
         }
     }

@@ -15,9 +15,9 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.2688679, g: 0.46523237, b: 1, a: 1}
+  m_FogColor: {r: 1, g: 1, b: 1, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.002
+  m_FogDensity: 0.006
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 1, g: 1, b: 1, a: 1}
@@ -51229,6 +51229,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.0814705
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.3380089
+      objectReference: {fileID: 0}
     - target: {fileID: 2357601378205855099, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: selector
       value: 
@@ -51257,6 +51269,18 @@ PrefabInstance:
       propertyPath: 'sliceImages.Array.data[2]'
       value: 
       objectReference: {fileID: 5266398795948362863}
+    - target: {fileID: 2975739004117296393, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3790753784466839693, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: CustomBlends
+      value: 
+      objectReference: {fileID: 11400000, guid: 90410bcc62c979149a3b4ff7a77b6bc1, type: 2}
+    - target: {fileID: 3790753784466839693, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
+      propertyPath: DefaultBlend.Time
+      value: 0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 4562247440529259416, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: m_Name
       value: player_abrion
@@ -68982,6 +69006,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d29169e9d1eb424fa1b42bf84546d1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneCameraRegistry
+  defaultCameraID: 
   cameras:
   - id: phoneBoothCam01
     cam: {fileID: 32706999}
@@ -97631,6 +97656,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhoneBooth 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: questionPrefabs.Array.size
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[5]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 85a39ce082f27cd4aac59084ca6e527a, type: 3}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[6]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 98dd842dcdfe03643afee160b64461d1, type: 3}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[7]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 98dd842dcdfe03643afee160b64461d1, type: 3}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[8]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 14f432db9a6d4aa4bae9fc9fd5ae318a, type: 3}
     - target: {fileID: 5725638164236597665, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.197

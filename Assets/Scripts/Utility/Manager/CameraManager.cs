@@ -33,8 +33,6 @@ public class CutsceneCameraRegistry : MonoBehaviour
             c.cam.Priority = (c.id == id) ? 100 : 0;
         }
     }
-
-
     public void ResetToDefault()
     {
         Activate(defaultCameraID);
