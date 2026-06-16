@@ -83,9 +83,6 @@ public class EveTutorialScript : MonoBehaviour
                 break;
             // Aim and Shoot
             case 2:
-                Debug.Log("Tutorial Step 2");
-                Debug.Log("Bullseyes: " + Bullet.bullseyeHit);
-                Debug.Log("Step Completed: " + stepCompleted);
                 if (Bullet.bullseyeHit >= 5)
                 {
                     if (stepCompleted)
