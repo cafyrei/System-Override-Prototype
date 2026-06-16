@@ -91,7 +91,5 @@ public class CodexManager : MonoBehaviour
         PlayerPrefs.Save();
 
         OnCodexUpdated?.Invoke();
-
-        Debug.Log("Codex Reset");
     }
 }
