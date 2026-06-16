@@ -12,7 +12,9 @@ public enum SoundType
     COLLECTIBLE_PICKUP, INTERACT_PROMPT, OPEN_QUIZ,
     IGOR_LEFT_FOOT, IGOR_RIGHT_FOOT,
 
-    R_FOOT_WALK, L_FOOT_WALK
+    R_FOOT_WALK, L_FOOT_WALK,
+
+    CORRECT_ANSWER, INCORRECT_ANSWER
 }
 
 [RequireComponent(typeof(AudioSource))]
@@ -137,16 +139,25 @@ public class SoundManager : MonoBehaviour
         src.Play();
     }
 
-    // =========================
-    // POOL (O(1))
-    // =========================
     private AudioSource GetPooledSource()
     {
-        AudioSource src = pool[poolIndex];
+        for (int i = 0; i < poolSize; i++)
+        {
+            int index = (poolIndex + i) % poolSize;
+
+            if (!pool[index].isPlaying)
+            {
+                poolIndex = (index + 1) % poolSize;
+                return pool[index];
+            }
+        }
+
+        Debug.LogWarning("SoundManager: Pool exhausted! Stealing an active AudioSource.");
+        AudioSource stolenSrc = pool[poolIndex];
+        stolenSrc.Stop(); 
 
         poolIndex = (poolIndex + 1) % poolSize;
-
-        return src;
+        return stolenSrc;
     }
 
     private AudioSource CreatePoolObject()

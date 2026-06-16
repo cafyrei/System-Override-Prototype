@@ -6,15 +6,17 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 {
     [SerializeField] GameObject boothImage;
     [SerializeField] GameObject[] questionPrefabs;
-
     [SerializeField] CinemachineCamera cameraLocation;
+
+    // ADDED: Individual booths can now hold their own unique milestone audio clips!
+    [Header("Milestone Audio (Optional)")]
+    [SerializeField] private AudioClip[] boothClips;
 
     GameObject currentQuestion;
     PlayerMovement player;
 
     public bool hasInteractedWith => isDone;
     public bool isDone;
-
     bool canAnswer = true;
 
     void Start()
@@ -38,10 +40,8 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     void OpenQuiz()
     {
         canAnswer = true;
-
         player.SetMovementState(false);
         Time.timeScale = 1f;
-
         boothImage.SetActive(true);
     }
 
@@ -49,21 +49,21 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     {
         if (currentQuestion == null)
         {
-            // int index = Random.Range(0, questionPrefabs.Length);
-            int index = 0;
+            int index = Random.Range(0, questionPrefabs.Length);
+            
             currentQuestion = Instantiate(questionPrefabs[index]);
 
-            // Look for the component in children
             QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);
 
             if (ui != null)
             {
-                ui.Init(this);
+                ui.Init(this, boothClips);
             }
         }
 
         currentQuestion.SetActive(true);
     }
+
     public void Answer(bool isCorrect)
     {
         if (!canAnswer || isDone) return;
@@ -74,11 +74,12 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         {
             isDone = true;
             ObjectiveManager.Instance.AddProgress(1);
-
+            SoundManager.PlaySound(SoundType.CORRECT_ANSWER);
             CloseQuiz();
         }
         else
         {
+            SoundManager.PlaySound(SoundType.INCORRECT_ANSWER);
             CloseQuiz();
         }
     }
@@ -92,11 +93,8 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         }
 
         cameraLocation.Priority = 0;
-
         player.SetMovementState(true);
         boothImage.SetActive(false);
-
         player.isInPuzzle = false;
     }
-
 }
