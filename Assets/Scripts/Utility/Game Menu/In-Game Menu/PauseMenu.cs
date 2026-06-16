@@ -41,7 +41,6 @@ public class PauseMenu : MonoBehaviour
     void Awake()
     {
         input = GetComponent<PlayerInputHandler>();
-        soundManager = FindAnyObjectByType<SoundManager>();
         player = GetComponent<PlayerMovement>();
     }
 
@@ -53,6 +52,8 @@ public class PauseMenu : MonoBehaviour
         {
             currentObjective = ObjectiveManager.Instance.CurrentObjective;
         }
+
+        soundManager = FindAnyObjectByType<SoundManager>();
     }
 
     private void OnEnable()

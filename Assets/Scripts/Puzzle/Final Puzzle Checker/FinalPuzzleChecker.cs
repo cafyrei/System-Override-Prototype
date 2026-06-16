@@ -72,7 +72,7 @@ public class FinalPuzzleChecker : MonoBehaviour
     {
         // This would error if played in stage 1
         // LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
-        SceneManager.LoadScene("District-2");
+        SceneManager.LoadScene("District-1");
     }
 
     public void MainMenu()
