@@ -49,8 +49,8 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     {
         if (currentQuestion == null)
         {
-            // int index = Random.Range(0, questionPrefabs.Length);
-            int index = 0;
+            int index = Random.Range(0, questionPrefabs.Length);
+            
             currentQuestion = Instantiate(questionPrefabs[index]);
 
             QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);

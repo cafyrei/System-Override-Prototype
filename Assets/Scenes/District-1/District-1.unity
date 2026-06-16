@@ -993,6 +993,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1132561580}
     m_Modifications:
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.29
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.39916873
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.026875444
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9144133
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.06156608
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 7.704
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -227.165
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059540772290786267, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4039440104291027518, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.1681416
@@ -1013,6 +1053,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhoneBooth 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: questionPrefabs.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 8807f741e4f38c346aa59ce06e7e839c, type: 3}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 8ebf1752322e5ae448eb06d7314f053d, type: 3}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[2]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 9eb21c0e359764c4aaac23c0b624d04b, type: 3}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[3]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 4c77a933b676ad5419034fe6c13fa73a, type: 3}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[4]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 85a39ce082f27cd4aac59084ca6e527a, type: 3}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[5]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 98dd842dcdfe03643afee160b64461d1, type: 3}
+    - target: {fileID: 5616227633078054764, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+      propertyPath: 'questionPrefabs.Array.data[7]'
+      value: 
+      objectReference: {fileID: 3245050588402255384, guid: 14f432db9a6d4aa4bae9fc9fd5ae318a, type: 3}
     - target: {fileID: 5725638164236597665, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
       propertyPath: m_LocalPosition.x
       value: -34.516
@@ -69010,6 +69082,8 @@ MonoBehaviour:
   cameras:
   - id: phoneBoothCam01
     cam: {fileID: 32706999}
+  - id: phoneBoothCam02
+    cam: {fileID: 2108661713}
 --- !u!1 &1145747833 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2405717993690353370, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -89635,9 +89709,11 @@ MonoBehaviour:
     sounds:
     - {fileID: 8300000, guid: 79edece77d4bbc44b8ce63047e45e93c, type: 3}
   - name: CORRECT_ANSWER
-    sounds: []
+    sounds:
+    - {fileID: 8300000, guid: 60b46cdc23cd0c344b23ebdce45da238, type: 3}
   - name: INCORRECT_ANSWER
-    sounds: []
+    sounds:
+    - {fileID: 8300000, guid: 29f62a79b556af64098daa94bd1c5351, type: 3}
   soundFXPrefab: {fileID: 1326559880769459719, guid: a17eb1dbcb0320f4aa85129b5b334ac8, type: 3}
   poolSize: 40
   maxSimultaneousSounds: 25
@@ -95673,6 +95749,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1780467096555364641, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
+--- !u!114 &2108661713 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7417950357684993176, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+  m_PrefabInstance: {fileID: 15484048}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
 --- !u!1 &2111006880 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5258452577538850487, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
