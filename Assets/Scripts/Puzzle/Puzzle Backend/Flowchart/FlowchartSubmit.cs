@@ -4,12 +4,14 @@ public class FlowchartSubmit : MonoBehaviour
 {
     private FlowchartManager flowchartManager;
     private DynamicLineDrawer dynamicLineDrawer;
+    private PlayerMovement playerMovement;
     // FinalPuzzleChecker checker;
 
     void Start()
     {
         flowchartManager = FindAnyObjectByType<FlowchartManager>();
         dynamicLineDrawer = FindAnyObjectByType<DynamicLineDrawer>();
+        playerMovement = FindAnyObjectByType<PlayerMovement>();
         // checker = FindAnyObjectByType<FinalPuzzleChecker>();
     }
 
@@ -32,7 +34,11 @@ public class FlowchartSubmit : MonoBehaviour
 
             if (transition != null)
             {
+                Debug.Log("is not null");
                 string sceneName = gameObject.scene.name;
+                playerMovement.SetMovementState(true);
+                playerMovement.isInPuzzle = false;
+                Time.timeScale = 1f;
                 transition.UnloadScene(sceneName);
             }
 

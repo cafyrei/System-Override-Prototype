@@ -4831,7 +4831,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10
+      value: 68.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4839,7 +4839,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.4260683
+      value: 9.2260685
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5002,6 +5002,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   playerTransform: {fileID: 0}
+  navAgent: {fileID: 0}
+  animator: {fileID: 0}
   terrainLayer:
     serializedVersion: 2
     m_Bits: 2147483648
@@ -5038,6 +5040,11 @@ MonoBehaviour:
   cinemachineCamera: {fileID: 8756815013625625600}
   companionTargetEnemy: {fileID: 0}
   companionScanRadius: 15
+  detectionInterval: 0.2
+  pathUpdateInterval: 0.2
+  companionScanInterval: 0.35
+  destinationRepathThreshold: 0.5
+  maxCompanionScanColliders: 20
 --- !u!114 &2904798428732313870
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -5286,7 +5286,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: bab0c00c7ea06384ea3a1b4ed962dcfd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.489994
+      value: 102.08
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bab0c00c7ea06384ea3a1b4ed962dcfd, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5294,11 +5294,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bab0c00c7ea06384ea3a1b4ed962dcfd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.6966467
+      value: 13.403354
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bab0c00c7ea06384ea3a1b4ed962dcfd, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bab0c00c7ea06384ea3a1b4ed962dcfd, type: 3}
       propertyPath: m_LocalRotation.x
@@ -5306,7 +5306,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bab0c00c7ea06384ea3a1b4ed962dcfd, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bab0c00c7ea06384ea3a1b4ed962dcfd, type: 3}
       propertyPath: m_LocalRotation.z
@@ -5318,7 +5318,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bab0c00c7ea06384ea3a1b4ed962dcfd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bab0c00c7ea06384ea3a1b4ed962dcfd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -5484,6 +5484,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   playerTransform: {fileID: 0}
+  navAgent: {fileID: 0}
+  animator: {fileID: 0}
   terrainLayer:
     serializedVersion: 2
     m_Bits: 2147483648
@@ -5494,8 +5496,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 32768
   patrolRadius: 10
-  currentPatrolPoint: {x: 0, y: 0, z: 0}
-  hasPatrolPoint: 0
+  patrolStoppingDistance: 0.2
+  patrolPointReachDistance: 0.6
+  patrolWaitTime: 1
+  patrolSampleAttempts: 12
+  patrolSampleDistance: 3
   attackCooldown: 1
   isOnAttackCooldown: 0
   damage: 10
@@ -5513,9 +5518,15 @@ MonoBehaviour:
   overrideAngle: 45
   overrideRange: 3
   image: {fileID: 5731320912236981915}
+  isStunned: 0
   cinemachineCamera: {fileID: 3756831781310969396}
   companionTargetEnemy: {fileID: 0}
   companionScanRadius: 15
+  detectionInterval: 0.2
+  pathUpdateInterval: 0.2
+  companionScanInterval: 0.35
+  destinationRepathThreshold: 0.5
+  maxCompanionScanColliders: 20
 --- !u!114 &1592390446190252813
 MonoBehaviour:
   m_ObjectHideFlags: 0

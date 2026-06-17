@@ -15,7 +15,7 @@ public class Objective_Checker : MonoBehaviour
     [Header("Configuration")]
     [SerializeField] private ObjectiveType type;
     [SerializeField] private int index;
-    [SerializeField] private Behaviour building;
+    [SerializeField] private MonoBehaviour building;
 
     [Header("UI Panels (Relay Only)")]
     [SerializeField] private GameObject warningPanel;

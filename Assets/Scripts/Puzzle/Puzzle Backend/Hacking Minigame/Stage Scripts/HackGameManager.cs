@@ -109,6 +109,8 @@ public class HackGameManager : MonoBehaviour
 
     private void UnloadCurrentScene()
 {
+    CanvasManager.Instance.SetCanvasState(true);
+    
     if (player != null)
     {
         player.SetMovementState(true);
