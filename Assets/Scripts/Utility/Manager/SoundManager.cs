@@ -14,7 +14,7 @@ public enum SoundType
 
     R_FOOT_WALK, L_FOOT_WALK,
 
-    CORRECT_ANSWER, INCORRECT_ANSWER
+    CORRECT_ANSWER, INCORRECT_ANSWER, OBJECTIVE_CHANGE
 }
 
 [RequireComponent(typeof(AudioSource))]

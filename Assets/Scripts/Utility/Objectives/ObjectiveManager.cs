@@ -1,7 +1,6 @@
 using UnityEngine;
 using System;
-
-// WASTED HOUR : 8 Hours
+using UnityEngine.InputSystem;
 
 public class ObjectiveManager : MonoBehaviour
 {
@@ -9,11 +8,15 @@ public class ObjectiveManager : MonoBehaviour
     public static event Action<ObjectiveData> OnObjectiveChanged;
 
     [SerializeField] private ObjectiveData[] objectives;
+
     public int CurrentIndex { get; set; } = 0;
-    public bool IsTransitioning { get; private set; }
+
+    public bool IsTransitioning;
 
     public ObjectiveData CurrentObjective =>
-        objectives != null && objectives.Length > 0 ? objectives[CurrentIndex] : null;
+        (objectives != null && objectives.Length > 0 && CurrentIndex < objectives.Length)
+        ? objectives[CurrentIndex]
+        : null;
 
     private void Awake()
     {
@@ -23,7 +26,8 @@ public class ObjectiveManager : MonoBehaviour
         {
             foreach (var obj in objectives)
             {
-                if (obj != null) obj.currentProgress = 0;
+                if (obj != null)
+                    obj.currentProgress = 0;
             }
         }
     }
@@ -42,7 +46,9 @@ public class ObjectiveManager : MonoBehaviour
             return;
 
         CurrentIndex++;
+
         Debug.Log("Objective Index Now: " + CurrentIndex);
+
         NotifyObjectiveChanged();
     }
 
@@ -64,12 +70,13 @@ public class ObjectiveManager : MonoBehaviour
         return index == CurrentIndex;
     }
 
-
     public void AddProgress(int amount)
     {
         ObjectiveData objective = CurrentObjective;
 
-        if (objective == null) return;
+        if (objective == null)
+            return;
+
         if (objective.objectiveType != ObjectiveType.ShootTarget &&
             objective.objectiveType != ObjectiveType.CollectItem)
             return;
@@ -78,6 +85,7 @@ public class ObjectiveManager : MonoBehaviour
             return;
 
         objective.currentProgress += amount;
+
         OnObjectiveChanged?.Invoke(objective);
 
         if (objective.currentProgress >= objective.targetProgress)
@@ -88,9 +96,17 @@ public class ObjectiveManager : MonoBehaviour
 
     private void NotifyObjectiveChanged()
     {
-        if (CurrentObjective != null)
+        if (CurrentObjective == null)
+            return;
+
+        OnObjectiveChanged?.Invoke(CurrentObjective);
+
+        SoundManager.PlaySound(SoundType.OBJECTIVE_CHANGE);
+
+
+        if (CurrentObjective.hasCutscene)
         {
-            OnObjectiveChanged?.Invoke(CurrentObjective);
+            CutsceneManager.Instance?.PlayCutscene(CurrentObjective);
         }
     }
 }
