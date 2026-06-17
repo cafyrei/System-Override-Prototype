@@ -46,7 +46,7 @@ public class ObjectiveManager : MonoBehaviour
             return;
 
         CurrentIndex++;
-
+    
         Debug.Log("Objective Index Now: " + CurrentIndex);
 
         NotifyObjectiveChanged();
@@ -102,8 +102,7 @@ public class ObjectiveManager : MonoBehaviour
         OnObjectiveChanged?.Invoke(CurrentObjective);
 
         SoundManager.PlaySound(SoundType.OBJECTIVE_CHANGE);
-
-
+        
         if (CurrentObjective.hasCutscene)
         {
             Debug.Log("Play Cutscene");

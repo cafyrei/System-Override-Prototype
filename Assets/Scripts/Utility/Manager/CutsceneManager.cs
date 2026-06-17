@@ -17,6 +17,8 @@ public class CutsceneManager : MonoBehaviour
         if (!data.hasCutscene) return;
 
         StartCoroutine(PlayRoutine(data));
+
+        Debug.Log($"Setting {data.cutsceneCamera.name} priority to 0");
     }
 
     private IEnumerator PlayRoutine(ObjectiveData data)
@@ -37,7 +39,10 @@ public class CutsceneManager : MonoBehaviour
         yield return new WaitForSeconds(9f);
 
         if (data.cutsceneCamera != null)
+        {
             data.cutsceneCamera.Priority = 0;
+        }
+
 
         ObjectiveManager.Instance.IsTransitioning = false;
     }

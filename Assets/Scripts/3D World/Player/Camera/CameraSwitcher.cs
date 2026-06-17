@@ -11,23 +11,28 @@ public class CameraSwitcher : MonoBehaviour
     [SerializeField] PlayerMovement player;
     [SerializeField] GameObject crosshair;
     [SerializeField] PlayerInputHandler input;
-    
+
     Transform yawTarget;
     Transform pitchTarget;
     TPSShooterController tPSShooterController;
     public bool isAiming;
+
+    private int lastPriority;
+
     void Start()
     {
         tPSShooterController = aimCam.GetComponent<TPSShooterController>();
         inputAxisController = freelookCam.GetComponent<CinemachineInputAxisController>();
         crosshair.SetActive(false);
 
-        aimCam.Priority = 2;
+
+        freelookCam.Priority = 2;
     }
 
-    
+
     void Update()
     {
+        
         if (input.AimHeld && !isAiming && player.canAim)
         {
             EnterAimMode();
