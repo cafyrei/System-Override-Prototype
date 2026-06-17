@@ -21,6 +21,8 @@ public class CutsceneManager : MonoBehaviour
 
     private IEnumerator PlayRoutine(ObjectiveData data)
     {
+        yield return new WaitForSeconds(1.3f);
+
         ObjectiveManager.Instance.IsTransitioning = true;
 
         if (data.cutsceneCamera != null)
@@ -28,10 +30,11 @@ public class CutsceneManager : MonoBehaviour
 
         if (data.cutsceneAnimator != null)
         {
-            data.cutsceneAnimator.Play(0); 
+            data.cutsceneAnimator.SetTrigger("PlayCutscene");
+
         }
 
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(9f);
 
         if (data.cutsceneCamera != null)
             data.cutsceneCamera.Priority = 0;

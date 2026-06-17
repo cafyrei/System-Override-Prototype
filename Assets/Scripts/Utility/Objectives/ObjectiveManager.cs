@@ -106,6 +106,8 @@ public class ObjectiveManager : MonoBehaviour
 
         if (CurrentObjective.hasCutscene)
         {
+            Debug.Log("Play Cutscene");
+
             CutsceneManager.Instance?.PlayCutscene(CurrentObjective);
         }
     }

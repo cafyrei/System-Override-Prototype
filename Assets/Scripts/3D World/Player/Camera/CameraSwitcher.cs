@@ -21,6 +21,8 @@ public class CameraSwitcher : MonoBehaviour
         tPSShooterController = aimCam.GetComponent<TPSShooterController>();
         inputAxisController = freelookCam.GetComponent<CinemachineInputAxisController>();
         crosshair.SetActive(false);
+
+        aimCam.Priority = 2;
     }
 
     
