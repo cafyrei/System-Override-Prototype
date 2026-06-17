@@ -52,13 +52,17 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             int index = Random.Range(0, questionPrefabs.Length);
             
             currentQuestion = Instantiate(questionPrefabs[index]);
-
+            
             QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);
 
-            if (ui != null)
+            if (PlayerPrefs.GetInt("districtNumber") == 99)
             {
-                ui.Init(this, boothClips);
+                if (ui != null)
+                {
+                    ui.Init(this, boothClips);
+                }
             }
+
         }
 
         currentQuestion.SetActive(true);

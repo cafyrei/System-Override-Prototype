@@ -27,8 +27,8 @@ public class MemoryChip : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         SoundManager.PlaySound(SoundType.COLLECTIBLE_PICKUP);
 
-        player = other.GetComponentInParent<PlayerMovement>();
-        input = other.GetComponentInParent<PlayerInputHandler>();
+        player = other.GetComponent<PlayerMovement>();
+        input = other.GetComponent<PlayerInputHandler>();
 
         if (player == null || input == null) return;
 

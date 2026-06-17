@@ -57,7 +57,7 @@ public class EnemyAI : MonoBehaviour
     [Header("Override Settings")]
     public bool isOverridden;
     [SerializeField] GameObject overridePanelUI;
-    private float overrideChance = 100f;
+    private float overrideChance = 40f;
     private bool canBeOverriden;
     GameObject puzzle;
     GameObject overrideProblemUI;

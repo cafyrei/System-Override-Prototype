@@ -63,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
             Debug.LogError("Animator not found!");
 
         canAim = true;
+        SetMovementState(true);
     }
 
     private void Update()
@@ -229,7 +230,7 @@ public class PlayerMovement : MonoBehaviour
         Cursor.visible = !state;
         Cursor.lockState = !state ? CursorLockMode.None : CursorLockMode.Locked; // Release Mouse | Hide Mouse
 
-        if (PlayerPrefs.GetInt("districtNumber") == 0) // 0 == 0 if tutorial stage, 1 == 0 if stage 1
+        if (PlayerPrefs.GetInt("districtNumber") == 0) // 0 == 0 if tutorial stage, 1 == 0 if stage 1 VALUE SHOULD BE 0
         {
             return;
         }

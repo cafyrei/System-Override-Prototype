@@ -5281,7 +5281,6 @@ MonoBehaviour:
   jumpHeight: 1.5
   externalDecay: 5
   maxExternalSpeed: 20
-  footstepInterval: 0.5
   isInPuzzle: 0
 --- !u!114 &9140947094628001233
 MonoBehaviour:
@@ -11974,17 +11973,17 @@ MonoBehaviour:
   maxChargeColor: {r: 1, g: 0, b: 0, a: 1}
   chargeThreshold: 0.5
   maxChargeTime: 3
-  railgunBeamPrefab: {fileID: 0}
-  railgunImpactVfxPrefab: {fileID: 0}
+  railgunBeamPrefab: {fileID: 4272237136503557413, guid: 88efe63af9b6d0b4e92acf061749d65b, type: 3}
+  railgunImpactVfxPrefab: {fileID: 1862599960451789525, guid: bffad671d337bf14aae0499fadf72954, type: 3}
   railgunRange: 100
   railgunDamage: 100
   hittableLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 32768
   railgunCameraImpulseForce: 2
-  chargingSoundClip: {fileID: 0}
-  chargeMaxLoopClip: {fileID: 0}
-  chargeVfxPrefab: {fileID: 0}
+  chargingSoundClip: {fileID: 8300000, guid: 24cf06fdf22b7e84c9b4be13348447cf, type: 3}
+  chargeMaxLoopClip: {fileID: 8300000, guid: 3ecabfcf9d64b3c4ea45b52bfc689ab3, type: 3}
+  chargeVfxPrefab: {fileID: 6425914545151928206, guid: d790ad1615998b74cb6a042c79ae6c14, type: 3}
   maxLightIntensity: 5
   maxParticleEmission: 150
 --- !u!23 &5576819557940079094
