@@ -55,13 +55,13 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             
             QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);
 
-            if (PlayerPrefs.GetInt("districtNumber") == 99)
-            {
+            // if (PlayerPrefs.GetInt("districtNumber") == 99)
+            // {
                 if (ui != null)
                 {
-                    ui.Init(this, boothClips);
+                    ui.Init(this, boothClips); 
                 }
-            }
+            // }
 
         }
 
