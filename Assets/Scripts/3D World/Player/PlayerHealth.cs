@@ -4,6 +4,8 @@ using UnityEngine.UI;
 using System.Collections;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -14,6 +16,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] Image healthBarGhost;
     [SerializeField] TextMeshProUGUI healthText;
     [SerializeField] VolumeProfile volumeProfile;
+    [SerializeField] GameObject defeatPanel;
     Vignette vignette;
     Color initialColor;
 
@@ -42,6 +45,8 @@ public class PlayerHealth : MonoBehaviour
     {
         displayedHealth = currentHealth;
         initialColor = healthText.color;
+        
+        defeatPanel.SetActive(false);
 
         if (volumeProfile.TryGet<Vignette>(out vignette)) vignette.intensity.Override(0f);
     }
@@ -50,7 +55,7 @@ public class PlayerHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             if (isDead) return;
-            PlayDeath();
+            StartCoroutine(PlayDeath());
         }
 
         if (hit) TakeDamage(10f);
@@ -67,21 +72,35 @@ public class PlayerHealth : MonoBehaviour
         healthText.text = Mathf.CeilToInt(currentHealth).ToString();
 
         if (currentHealth <= redBarValue) { healthText.color = Color.red; }
-        else { healthText.color = initialColor; } 
+        else { healthText.color = initialColor; }
     }
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         StartCoroutine(HitOverlay());
-        SoundManager.PlaySound(SoundType.HIT, Random.Range(0.5f,1f));
+        SoundManager.PlaySound(SoundType.HIT, Random.Range(0.5f, 1f));
     }
 
-    void PlayDeath()
+
+
+    IEnumerator PlayDeath()
     {
-            animator.SetBool("Death", true);
-            SoundManager.PlaySound(SoundType.DEATH);
-            isDead = true;
+        isDead = true;
+
+        animator.SetBool("Death", true);
+        SoundManager.PlaySound(SoundType.DEATH);
+
+        yield return new WaitForSeconds(3f);
+
+        /*
+LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
+
+ Uncomment this line in game build            
+*/
+        defeatPanel.SetActive(true);
+
+        SceneManager.LoadScene("District-1");
     }
 
     public IEnumerator ResetMeleeHit()

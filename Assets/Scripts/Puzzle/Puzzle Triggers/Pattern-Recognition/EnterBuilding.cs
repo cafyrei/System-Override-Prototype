@@ -162,6 +162,7 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
         {
             playerMovement.SetMovementState(false);
             playerMovement.isInPuzzle = true;
+            CanvasManager.Instance.SetCanvasState(false);
         }
 
         Time.timeScale = 1f;
@@ -203,6 +204,7 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
         {
             playerMovement.SetMovementState(true);
             playerMovement.isInPuzzle = false;
+            CanvasManager.Instance.SetCanvasState(true);
         }
 
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
@@ -228,6 +230,8 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
             ObjectiveManager.Instance.NextObjective();
 
         activeBuildingID = null;
+
+        CanvasManager.Instance.SetCanvasState(true);
 
         gameObject.SetActive(false);
     }

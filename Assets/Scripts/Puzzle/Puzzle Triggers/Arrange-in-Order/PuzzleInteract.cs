@@ -39,6 +39,8 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
 
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
 
+        CanvasManager.Instance.SetCanvasState(false);
+
         if (transition != null)
         {
             transition.LoadScene(puzzleSceneName);
@@ -49,5 +51,6 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
     {
         isDone = true;
         Debug.Log($"Puzzle {puzzleSceneName} marked as completed successfully.");
+        CanvasManager.Instance.SetCanvasState(true);
     }
 }
