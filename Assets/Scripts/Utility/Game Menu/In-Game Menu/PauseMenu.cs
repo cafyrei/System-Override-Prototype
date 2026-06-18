@@ -316,5 +316,9 @@ public class PauseMenu : MonoBehaviour
     // BUTTON FUNCTIONS
     // =========================================================
 
-    public void QuitGame() => Application.Quit();
+    public void QuitGame()
+    {
+        PlayerPrefs.DeleteAll(); // FOR DATA GATHERING
+        Application.Quit();
+    } 
 }
