@@ -11,10 +11,10 @@ public class FuturisticPistol : MonoBehaviour
     [SerializeField] private Transform firePoint;
     [SerializeField] private float baseFireRate = 1f;
 
-    private PlayerInputHandler inputHandler;
-    private PlayerMovement player;
-    private PlayerCombat combat;
-    private Animator animator;
+    [SerializeField] private PlayerInputHandler inputHandler;
+    [SerializeField] private PlayerMovement player;
+    [SerializeField] private PlayerCombat combat;
+    [SerializeField] private Animator animator;
 
     private bool isAiming;
     private float nextFireTime;

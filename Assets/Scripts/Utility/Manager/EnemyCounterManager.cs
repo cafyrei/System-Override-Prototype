@@ -48,9 +48,10 @@ public class EnemyCounterManager : MonoBehaviour
 
             ObjectiveManager.Instance.CurrentIndex = 0;
 
-            SceneManager.LoadScene("District-1");
+            // SceneManager.LoadScene("District-1");
             PlayerPrefs.SetInt("districtNumber", 1);
             PlayerPrefs.Save();
+            LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
         }
     }
 }

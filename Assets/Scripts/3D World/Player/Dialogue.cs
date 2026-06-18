@@ -11,7 +11,7 @@ public class Dialogue : MonoBehaviour
     [SerializeField] GameObject ObjectiveUI;
 
     [Header("Player Reference")]
-    [SerializeField] private FuturisticPistol futuristicPistol;
+    // [SerializeField] private FuturisticPistol futuristicPistol;
     PlayerInputHandler input;
     PlayerMovement playerMovement;
     int index;
@@ -24,7 +24,7 @@ public class Dialogue : MonoBehaviour
         // Movement State Activation
         playerMovement.SetMovementState(false);
         Time.timeScale = 1f;
-        futuristicPistol.SetAimState(false);
+        // futuristicPistol.SetAimState(false);
 
         // UI State Activation
         PlayerUI.SetActive(false);
@@ -61,7 +61,7 @@ public class Dialogue : MonoBehaviour
 
             // Movement Related Activation
             playerMovement.SetMovementState(true);
-            futuristicPistol.SetAimState(true);
+            // futuristicPistol.SetAimState(true);
 
             // UI Related Activation
             PlayerUI.SetActive(true);

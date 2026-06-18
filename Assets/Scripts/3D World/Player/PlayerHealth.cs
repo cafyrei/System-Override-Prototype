@@ -93,10 +93,9 @@ public class PlayerHealth : MonoBehaviour
 
         yield return new WaitForSeconds(3f);
 
-        LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");   
         defeatPanel.SetActive(true);
-
-        // SceneManager.LoadScene("District-1");
+        LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
+        // SceneManager.LoadScene(gameObject.scene.name);
     }
 
     public IEnumerator ResetMeleeHit()
