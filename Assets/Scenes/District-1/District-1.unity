@@ -45520,6 +45520,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5149765995427920632, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
+--- !u!114 &273198059 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7417950357684993176, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
+  m_PrefabInstance: {fileID: 341358039}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
 --- !u!1 &275684474 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7594794247546771303, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -47744,7 +47755,7 @@ MonoBehaviour:
     targetProgress: 5
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
-    cutsceneCamera: {fileID: 0}
+    cutsceneCamera: {fileID: 273198059}
     currentProgress: 0
   - objectiveName: COMMUNICATION RELAY PT.2
     objectiveDescription: Find and fix the communication relay.
@@ -51869,6 +51880,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 420492049817323314, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 453018873332225451, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: objectiveUI
       value: 
@@ -51936,6 +51951,34 @@ PrefabInstance:
     - target: {fileID: 1154317785732778742, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.0814705
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.3380089
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.0010979064
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.00017060254
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9881409
+      objectReference: {fileID: 0}
+    - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.15354621
       objectReference: {fileID: 0}
     - target: {fileID: 2069639743875239019, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -52037,10 +52080,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: field of view
+      value: 60.000004
+      objectReference: {fileID: 0}
+    - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: far clip plane
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: near clip plane
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: orthographic size
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 4562247440529259416, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_Name
       value: player_abrion
       objectReference: {fileID: 0}
+    - target: {fileID: 4562247440529259416, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5650402340723303928, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -52120,6 +52183,15 @@ PrefabInstance:
     - target: {fileID: 7188381583006421375, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8122425916127174754, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_WarningMessage
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'L_wrist'\n\tTransform 'L_shoulder'\n\tTransform
+        'R_wrist'\n\tTransform 'L_elbow'\n\tTransform 'R_elbow'\n\tTransform 'L_wrist'\n\tTransform
+        'L_shoulder'\n\tTransform 'R_wrist'\n\tTransform 'L_elbow'\n\tTransform 'R_elbow'\n\tand
+        more ..."
       objectReference: {fileID: 0}
     - target: {fileID: 8235393864700119966, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -60287,7 +60359,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
     Enabled: 0
-    m_Value: 0
+    m_Value: 50
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -69910,6 +69982,8 @@ MonoBehaviour:
     cam: {fileID: 32706999}
   - id: chipCameraCam01
     cam: {fileID: 185395791}
+  - id: phoneBoothCam02
+    cam: {fileID: 273198059}
 --- !u!1 &1145747833 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2405717993690353370, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -91109,7 +91183,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1908411654
 Transform:
   m_ObjectHideFlags: 0
@@ -91223,8 +91297,8 @@ MonoBehaviour:
   maxSimultaneousSounds: 25
   slider: {fileID: 514331545}
   sliderText: {fileID: 514331544}
-  audioMixer: {fileID: 0}
-  audioSource2D: {fileID: 0}
+  audioMixer: {fileID: 24100000, guid: 047ef9f51e011f04bb041236f77fa5aa, type: 2}
+  audioSource2D: {fileID: 25478287}
   sfxMute: 0
   musicMute: 0
 --- !u!82 &1908411656

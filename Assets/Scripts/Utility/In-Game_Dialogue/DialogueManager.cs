@@ -44,7 +44,7 @@ public class DialogueManager : MonoBehaviour
 
         foreach (DialogueLine line in dialogueData.lines)
         {
-            if (!string.IsNullOrEmpty(line.cutsceneCameraID))
+            if (!string.IsNullOrEmpty(line.cutsceneCameraID) && CutsceneCameraRegistry.Instance != null)
             {
                 CutsceneCameraRegistry.Instance.Activate(line.cutsceneCameraID);
             }
@@ -69,7 +69,10 @@ public class DialogueManager : MonoBehaviour
 
         voiceSource.Stop();
 
-        CutsceneCameraRegistry.Instance.ResetToDefault();
+        if (CutsceneCameraRegistry.Instance != null)
+        {
+            CutsceneCameraRegistry.Instance.ResetToDefault();
+        }
 
         dialoguePanel.SetActive(false);
         dialogueRoutine = null;

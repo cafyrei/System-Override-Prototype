@@ -35,8 +35,8 @@ public class FuturisticPistol : MonoBehaviour
     [SerializeField] private float maxChargeTime = 3f;
 
     [Header("Railgun Settings (Max Charge)")]
-    [SerializeField] private LineRenderer railgunBeamPrefab; // Prefab with a LineRenderer and a script to fade it out
-    [SerializeField] private GameObject railgunImpactVfxPrefab; // Impact explosion sparks/smoke
+    [SerializeField] private LineRenderer railgunBeamPrefab; 
+    [SerializeField] private GameObject railgunImpactVfxPrefab; 
     [SerializeField] private float railgunRange = 100f;
     [SerializeField] private float railgunDamage = 100f; // Pass this to your damage system
     [SerializeField] private LayerMask hittableLayers;
