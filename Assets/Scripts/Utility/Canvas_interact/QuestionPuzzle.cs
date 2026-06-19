@@ -77,7 +77,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         if (isCorrect)
         {
             isDone = true;
-            ObjectiveManager.Instance.AddProgress(1);
+            ObjectiveManager.Instance.AddCollectProgress(1);
             SoundManager.PlaySound(SoundType.CORRECT_ANSWER);
             CloseQuiz();
         }
