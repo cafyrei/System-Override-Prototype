@@ -14,6 +14,7 @@ public class PlayerMovement2D : MonoBehaviour
     [SerializeField] LayerMask groundLayer;
 
     [SerializeField] private Player2DInput inputHandler;
+    [SerializeField] Camera mainCamera;
 
     public static event System.Action<Vector3> OnGroundTouch;
 
@@ -32,7 +33,7 @@ public class PlayerMovement2D : MonoBehaviour
         if (inputHandler.LeftClick)
         {
             Vector2 mousePos = Mouse.current.position.ReadValue();
-            Vector2 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
+            Vector2 worldPos = mainCamera.ScreenToWorldPoint(mousePos);
 
             RaycastHit2D hit = Physics2D.Raycast(worldPos, Vector2.zero, Mathf.Infinity, groundLayer);
 
