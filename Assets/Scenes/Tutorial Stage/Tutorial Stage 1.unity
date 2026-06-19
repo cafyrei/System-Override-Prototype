@@ -1762,9 +1762,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 399576416}
     - target: {fileID: 4421925661052323560, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
+      propertyPath: audioMixer
+      value: 
+      objectReference: {fileID: 24100000, guid: 047ef9f51e011f04bb041236f77fa5aa, type: 2}
+    - target: {fileID: 4421925661052323560, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: sliderText
       value: 
       objectReference: {fileID: 1245151185}
+    - target: {fileID: 4421925661052323560, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
+      propertyPath: audioSource2D
+      value: 
+      objectReference: {fileID: 808412235}
     - target: {fileID: 6067415295013843885, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: m_LocalPosition.x
       value: -27.709942
@@ -5500,6 +5508,18 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8844431001510260837, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.4999997
+      objectReference: {fileID: 0}
+    - target: {fileID: 8844431001510260837, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.86
+      objectReference: {fileID: 0}
+    - target: {fileID: 8844431001510260837, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.9999994
+      objectReference: {fileID: 0}
     - target: {fileID: 453018873332225451, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: objectiveUI
       value: 
@@ -6370,7 +6390,7 @@ Transform:
   m_GameObject: {fileID: 894431777}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.008178473, z: -0, w: 0.99996656}
-  m_LocalPosition: {x: -19.38, y: -0.268, z: 0.416}
+  m_LocalPosition: {x: -4.35, y: -0.268, z: -0.275}
   m_LocalScale: {x: 2.0558612, y: 0.96686184, z: 6.3437223}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9163,6 +9183,7 @@ Transform:
   - {fileID: 196917093}
   - {fileID: 1224510961}
   - {fileID: 295650069}
+  - {fileID: 2061009014}
   - {fileID: 1430115754}
   m_Father: {fileID: 1752922220}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9670,6 +9691,7 @@ MonoBehaviour:
   - and especially interactive hacking!
   - Eve here will guide you throughout the stage
   - Enjoy the game and keep learning!
+  dialogueData: {fileID: 11400000, guid: 832e113a0d9ba7a4f96d0ddbce9a6261, type: 2}
   PlayerUI: {fileID: 1509642405}
   ObjectiveUI: {fileID: 6681568810404626435}
 --- !u!114 &1466768024
@@ -11678,7 +11700,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2061009014}
   - {fileID: 1413675052}
   - {fileID: 1193825859}
   - {fileID: 1476004586}
@@ -14381,11 +14402,11 @@ Transform:
   m_GameObject: {fileID: 2061009013}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.9999666, z: -0, w: 0.008178502}
-  m_LocalPosition: {x: 6.789, y: 5.1001863, z: 34.86}
-  m_LocalScale: {x: 11.166535, y: 7.7348948, z: 24.366302}
+  m_LocalPosition: {x: 41.153183, y: -3.1688738, z: 21.04972}
+  m_LocalScale: {x: 11.166537, y: 7.7348948, z: 24.366306}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1752922220}
+  m_Father: {fileID: 1413675052}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2066049929 stripped
 GameObject:
@@ -16478,7 +16499,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2965614800926941102, guid: 71f6f3197c5e7c44bb53fe9991a042ba, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.08
+      value: 5.931
       objectReference: {fileID: 0}
     - target: {fileID: 2965614800926941102, guid: 71f6f3197c5e7c44bb53fe9991a042ba, type: 3}
       propertyPath: m_LocalRotation.w
@@ -16658,6 +16679,10 @@ PrefabInstance:
       objectReference: {fileID: 1761775080}
     - target: {fileID: 7639136918102509679, guid: 71f6f3197c5e7c44bb53fe9991a042ba, type: 3}
       propertyPath: 'tutorialPoints.Array.data[6]'
+      value: 
+      objectReference: {fileID: 2061009014}
+    - target: {fileID: 7639136918102509679, guid: 71f6f3197c5e7c44bb53fe9991a042ba, type: 3}
+      propertyPath: 'tutorialPoints.Array.data[7]'
       value: 
       objectReference: {fileID: 2061009014}
     - target: {fileID: 7662435823899937999, guid: 71f6f3197c5e7c44bb53fe9991a042ba, type: 3}

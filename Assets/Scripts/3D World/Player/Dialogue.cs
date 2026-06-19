@@ -5,6 +5,7 @@ public class Dialogue : MonoBehaviour
     [Header("Dialogue Lines")]
     [SerializeField] TextMeshProUGUI textComponent;
     [SerializeField] string[] lines;
+    [SerializeField] private DialogueData dialogueData;
 
     [Header("Game UI")]
     [SerializeField] GameObject PlayerUI;
@@ -52,7 +53,7 @@ public class Dialogue : MonoBehaviour
         if (index < lines.Length - 1)
         {
             index++;
-            
+
             textComponent.text = string.Empty;
         }
         else
@@ -66,6 +67,8 @@ public class Dialogue : MonoBehaviour
             // UI Related Activation
             PlayerUI.SetActive(true);
             ObjectiveUI.SetActive(true);
+
+            DialogueManager.Instance.StartDialogue(dialogueData);
         }
     }
 }
