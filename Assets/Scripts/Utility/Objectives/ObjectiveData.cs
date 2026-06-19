@@ -3,10 +3,15 @@ using Unity.Cinemachine;
 
 public enum ObjectiveType
 {
+    // To revise
     ReachLocation,
     ShootTarget,
     TalkToNPC,
-    CollectItem
+    CollectItem,
+    // New Objective Types
+    KillEnemy, 
+    Override,
+    CollectTips
 }
 
 [System.Serializable]

@@ -77,8 +77,7 @@ public class ObjectiveManager : MonoBehaviour
         if (objective == null)
             return;
 
-        if (objective.objectiveType != ObjectiveType.ShootTarget &&
-            objective.objectiveType != ObjectiveType.CollectItem)
+        if (objective.objectiveType != ObjectiveType.Override)
             return;
 
         if (objective.currentProgress >= objective.targetProgress)
@@ -108,6 +107,52 @@ public class ObjectiveManager : MonoBehaviour
             Debug.Log("Play Cutscene");
 
             CutsceneManager.Instance?.PlayCutscene(CurrentObjective);
+        }
+    }
+
+    // REVISION
+
+    public void AddEnemyProgress(int amount)
+    {
+        ObjectiveData objective = CurrentObjective;
+
+        if (objective == null)
+            return;
+
+        if (objective.objectiveType != ObjectiveType.KillEnemy) return;
+
+        if (objective.currentProgress >= objective.targetProgress)
+            return;
+
+        objective.currentProgress += amount;
+
+        OnObjectiveChanged?.Invoke(objective);
+
+        if (objective.currentProgress >= objective.targetProgress)
+        {
+            NextObjective();
+        }
+    }
+
+        public void AddCollectProgress(int amount)
+    {
+        ObjectiveData objective = CurrentObjective;
+
+        if (objective == null)
+            return;
+
+        if (objective.objectiveType != ObjectiveType.CollectTips) return;
+
+        if (objective.currentProgress >= objective.targetProgress)
+            return;
+
+        objective.currentProgress += amount;
+
+        OnObjectiveChanged?.Invoke(objective);
+
+        if (objective.currentProgress >= objective.targetProgress)
+        {
+            NextObjective();
         }
     }
 }

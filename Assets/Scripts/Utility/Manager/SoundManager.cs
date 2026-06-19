@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Audio;
 
 public enum SoundType
 {
@@ -36,13 +37,19 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private Slider slider;
     [SerializeField] private TextMeshProUGUI sliderText;
 
+    [Header("Audio Mixer")]
+    [SerializeField] AudioMixer audioMixer;
+
     private static SoundManager instance;
-    private AudioSource audioSource2D;
+    [SerializeField] private AudioSource audioSource2D;
 
     private AudioSource[] pool;
     private int poolIndex;
     private float masterVolume = 1f;
     private int active3DSoundCount;
+
+    public bool sfxMute;
+    public bool musicMute;
 
     void Awake()
     {
@@ -53,7 +60,7 @@ public class SoundManager : MonoBehaviour
         }
 
         instance = this;
-        audioSource2D = GetComponent<AudioSource>();
+        // audioSource2D = GetComponent<AudioSource>();
         DontDestroyOnLoad(gameObject);
     }
 
@@ -69,6 +76,7 @@ public class SoundManager : MonoBehaviour
         if (slider != null)
             slider.value = masterVolume;
 
+        ApplyVolume();
         UpdateVolumeText();
 
         // Instantiate structural array
@@ -188,13 +196,28 @@ public class SoundManager : MonoBehaviour
     // =========================
     // VOLUME MANAGEMENT
     // =========================
+
+    private void ApplyVolume()
+    {
+        float volume = Mathf.Log10(Mathf.Clamp(masterVolume, 0.0001f, 1f)) * 20f;
+
+        if (audioMixer != null)
+        {
+            audioMixer.SetFloat("MasterVolume", volume);
+        }
+
+        if (audioSource2D != null)
+        {
+            audioSource2D.volume = masterVolume;
+        }
+    }
     public void ChangeVolume()
     {
         if (slider == null) return;
 
         masterVolume = slider.value;
-        audioSource2D.volume = masterVolume;
 
+        ApplyVolume();
         UpdateVolumeText();
         Save();
     }
@@ -205,7 +228,33 @@ public class SoundManager : MonoBehaviour
             sliderText.text = Mathf.Ceil(masterVolume * 100).ToString();
     }
 
-    public void Save() => PlayerPrefs.SetFloat("gameVolume", masterVolume);
+    public void Save()
+    {
+        PlayerPrefs.SetFloat("gameVolume", masterVolume);
+        PlayerPrefs.Save();
+    } 
+
+    // =========================
+    // BUTTON MANAGEMENT
+    // =========================
+
+
+    public void ToggleSFXMute(bool state)
+    {
+        sfxMute = state;
+        SetVolume("SFX", sfxMute);
+    }
+
+    public void ToggleMusicMute(bool state)
+    {
+        musicMute = state;
+        SetVolume("Music", musicMute);
+    }
+
+    public void SetVolume(string property, bool state)
+    {
+        audioMixer.SetFloat(property, state ? -80f : 0f);
+    }
 
     // =========================
     // EDITOR ENUM TOOLS

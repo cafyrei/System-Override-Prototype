@@ -51,7 +51,7 @@ public class MemoryChip : MonoBehaviour
 
         if (ObjectiveManager.Instance != null)
         {
-            ObjectiveManager.Instance.AddProgress(1);
+            ObjectiveManager.Instance.AddCollectProgress(1);
         }
 
         if (CodexManager.Instance != null && codexEntry != null)
