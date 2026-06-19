@@ -7,6 +7,8 @@ public class EnemyCounterManager : MonoBehaviour
     public int remainingDummies = 7;
     public int remainingIgor = 2;
     public GameObject igorPrefab;
+    bool isDone;
+    public static bool igorSpawned;
 
     void Start()
     {
@@ -33,6 +35,7 @@ public class EnemyCounterManager : MonoBehaviour
         {
             EnemyAI.isActive = true;
             igorPrefab.SetActive(true);
+            igorSpawned = true;
         }
     }
 
@@ -44,10 +47,12 @@ public class EnemyCounterManager : MonoBehaviour
 
         if (remainingIgor <= 0)
         {
+            if (isDone) return;
             ObjectiveManager.Instance.AddProgress(1);
 
             ObjectiveManager.Instance.CurrentIndex = 0;
 
+            isDone = true;
             // SceneManager.LoadScene("District-1");
             PlayerPrefs.SetInt("districtNumber", 1);
             PlayerPrefs.Save();
