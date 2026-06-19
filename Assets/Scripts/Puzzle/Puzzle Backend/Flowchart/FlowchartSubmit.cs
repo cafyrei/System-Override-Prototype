@@ -34,7 +34,6 @@ public class FlowchartSubmit : MonoBehaviour
 
             if (transition != null)
             {
-                Debug.Log("is not null");
                 string sceneName = gameObject.scene.name;
                 playerMovement.SetMovementState(true);
                 playerMovement.isInPuzzle = false;

@@ -3085,11 +3085,11 @@ Transform:
   m_GameObject: {fileID: 478443469}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -385.6791, y: -0.00001001358, z: 974.7706}
+  m_LocalPosition: {x: -413.02106, y: 4.83503, z: 967.2675}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 955612658}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &489802958 stripped
 GameObject:
@@ -4565,7 +4565,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e201d200f9f324e99c0f3a52042785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyHealth
-  maxHealth: 100
+  maxHealth: 50
 --- !u!4 &725913292 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6656072163979325117, guid: a8b3116f8e778354aacc9da01b514f51, type: 3}
@@ -4922,7 +4922,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e201d200f9f324e99c0f3a52042785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyHealth
-  maxHealth: 100
+  maxHealth: 50
 --- !u!65 &804814400
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5404,8 +5404,32 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6089084239194418530, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6089084239194418530, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6549224813266339391, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6822596206401214072, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6822596206401214072, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6822596206401214072, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6822596206401214072, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7163049359141134899, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
@@ -5467,6 +5491,14 @@ PrefabInstance:
     - target: {fileID: 7661138952912799402, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: railgunCameraImpulseForce
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8235393864700119966, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8235393864700119966, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 453018873332225451, guid: 95eae49ef767ca744a69d0bb07d60ba8, type: 3}
       propertyPath: objectiveUI
@@ -6080,7 +6112,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e201d200f9f324e99c0f3a52042785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyHealth
-  maxHealth: 100
+  maxHealth: 50
 --- !u!4 &870249169 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6656072163979325117, guid: a8b3116f8e778354aacc9da01b514f51, type: 3}
@@ -6544,7 +6576,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: wdawr
+  m_text: '[text here]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d43658e690d28804d82a940023600208, type: 2}
   m_sharedMaterial: {fileID: 9214258529871371961, guid: d43658e690d28804d82a940023600208, type: 2}
@@ -6713,6 +6745,7 @@ Transform:
   - {fileID: 1813418801}
   - {fileID: 499872638}
   - {fileID: 1256221206}
+  - {fileID: 478443471}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &961183699 stripped
@@ -8083,7 +8116,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1224510961
 Transform:
   m_ObjectHideFlags: 0
@@ -8840,7 +8873,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e201d200f9f324e99c0f3a52042785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyHealth
-  maxHealth: 100
+  maxHealth: 50
 --- !u!4 &1341787984 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6656072163979325117, guid: a8b3116f8e778354aacc9da01b514f51, type: 3}
@@ -9164,7 +9197,7 @@ Transform:
   m_GameObject: {fileID: 1430115753}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 2.17, y: -0.79, z: 8.68}
+  m_LocalPosition: {x: -3.09, y: -0.79, z: 8.68}
   m_LocalScale: {x: 0.6, y: 8, z: 10.034789}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10357,7 +10390,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e201d200f9f324e99c0f3a52042785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyHealth
-  maxHealth: 100
+  maxHealth: 50
 --- !u!65 &1581470413
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12221,7 +12254,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e201d200f9f324e99c0f3a52042785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyHealth
-  maxHealth: 100
+  maxHealth: 50
 --- !u!65 &1804747998
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16706,4 +16739,3 @@ SceneRoots:
   - {fileID: 1956738540}
   - {fileID: 8753663554051890799}
   - {fileID: 1793551227}
-  - {fileID: 478443471}

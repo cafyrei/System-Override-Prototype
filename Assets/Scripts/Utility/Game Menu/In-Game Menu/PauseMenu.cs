@@ -115,7 +115,7 @@ public class PauseMenu : MonoBehaviour
             case PauseState.Pause:
                 {
                     Resume();
-                    soundManager.Save();
+                    // soundManager.Save();
                     break;
                 }
             case PauseState.Option:

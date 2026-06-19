@@ -139,6 +139,7 @@ public class ArrangeInOrderManager : MonoBehaviour
             }
 
             GameResultBus.Win();
+            CanvasManager.Instance.SetCanvasState(true);
         }
 
         StartCoroutine(EndPuzzleRoutine(success));

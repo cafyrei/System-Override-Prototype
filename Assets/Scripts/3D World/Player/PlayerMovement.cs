@@ -230,14 +230,17 @@ public class PlayerMovement : MonoBehaviour
         Cursor.visible = !state;
         Cursor.lockState = !state ? CursorLockMode.None : CursorLockMode.Locked; // Release Mouse | Hide Mouse
 
-        if (PlayerPrefs.GetInt("districtNumber") == 0) // 0 == 0 if tutorial stage, 1 == 0 if stage 1 VALUE SHOULD BE 0
+        // Checks if player is still inside tutorial stage
+        if (PlayerPrefs.GetInt("districtNumber") == 0)
         {
+            // Checks if Igor has spawned to prevent messy pause behavior during tutorial stage
             if (EnemyCounterManager.igorSpawned)
             {
                 Time.timeScale = state ? 1f : 0f;
             }
             return;
         }
+        // District 1-3
         else
         {
             Time.timeScale = state ? 1f : 0f; // If True, Resume world time. If False, Pause world time

@@ -109,6 +109,8 @@ public class SceneTransition : MonoBehaviour
     [Header("Canvas to Disable during puzzle")]
     [SerializeField] private GameObject[] canvas;
 
+    private new GameObject camera;
+
     private bool isTransitioning;
 
     PlayerInputHandler player;
@@ -175,6 +177,12 @@ public class SceneTransition : MonoBehaviour
         }
 
         SetWorldCanvasState(true);
+
+        camera = GameObject.FindGameObjectWithTag("MainCamera");
+        if (!camera.activeInHierarchy)
+        {
+            camera.SetActive(true);
+        }
 
         yield return Fade(0f);
 

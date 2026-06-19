@@ -1086,7 +1086,7 @@ Transform:
   m_GameObject: {fileID: 40795363}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 107.98, y: 0.471, z: 46.63}
+  m_LocalPosition: {x: 107.3, y: 0.471, z: 47}
   m_LocalScale: {x: 2.8031, y: 3.217959, z: 2.8031}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7206,7 +7206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objective_Checker
   type: 0
-  index: 12
+  index: 9
   building: {fileID: 950863476}
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}
@@ -8183,89 +8183,81 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveManager
   objectives:
-  - objectiveName: EXPLORE THE MAP
-    objectiveDescription: Defeat enemies/collect tips
-    objectiveType: 3
+  - objectiveName: INITIATE DISTRICT SCAN
+    objectiveDescription: 'Observe the district by defeating enemies '
+    objectiveType: 4
     targetProgress: 6
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
-  - objectiveName: NEXT AREA
-    objectiveDescription: Continue defeating enemies and access booths
-    objectiveType: 3
-    targetProgress: 3
-    hasCutscene: 0
-    cutsceneAnimator: {fileID: 0}
-    cutsceneCamera: {fileID: 0}
-    currentProgress: 0
-  - objectiveName: OVERRIDE GATE 1
-    objectiveDescription: Override the Gate 1 and proceed to the next area.
+  - objectiveName: BREACH GATE
+    objectiveDescription: Override the Gate and proceed to the next sector.
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
-  - objectiveName: COMMUNICATION RELAY PT.1
-    objectiveDescription: Find and fix the communication relay.
+  - objectiveName: RESTORE COMMUNICATION
+    objectiveDescription: Find and restore the communication relay
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
-  - objectiveName: CONTINUE EXPLORING
-    objectiveDescription: Progress through the map
-    objectiveType: 3
-    targetProgress: 3
+  - objectiveName: OBTAIN MEMORY CHIPS
+    objectiveDescription: Find a memory chip before the next gate
+    objectiveType: 6
+    targetProgress: 1
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
-  - objectiveName: MEMORY CHIPS
-    objectiveDescription: Collect tips and phone booths before accessing the Gate
-      2
-    objectiveType: 3
-    targetProgress: 2
-    hasCutscene: 0
-    cutsceneAnimator: {fileID: 0}
-    cutsceneCamera: {fileID: 0}
-    currentProgress: 0
-  - objectiveName: OVERRIDE GATE 2
-    objectiveDescription: Override the Gate 2 and proceed to the next area.
+  - objectiveName: OVERRIDE GATE
+    objectiveDescription: Override the Gate
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
-  - objectiveName: COMMUNICATION RELAY PT.2
-    objectiveDescription: Find and fix the communication relay.
+  - objectiveName: CONNECTING COMMUNICATIONS
+    objectiveDescription: Restore the communication relay to connect from the previous
+      one
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
-  - objectiveName: OVERRIDE GATE 3
-    objectiveDescription: Override the Gate 3 and proceed to the next area.
+  - objectiveName: OPEN GATE
+    objectiveDescription: Override and Proceed to the next sector
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
-  - objectiveName: COLLECT THEM ALL
-    objectiveDescription: Look for tips and phone booths
-    objectiveType: 1
-    targetProgress: 2
+  - objectiveName: FINALIZE COMMUNICATION
+    objectiveDescription: Access the last communication relay
+    objectiveType: 0
+    targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
-  - objectiveName: COMMUNICATION RELAY PT.3
-    objectiveDescription: Find and fix the communication relay.
+  - objectiveName: RECORD LOGS
+    objectiveDescription: Look for remaining memory chips
+    objectiveType: 6
+    targetProgress: 1
+    hasCutscene: 0
+    cutsceneAnimator: {fileID: 0}
+    cutsceneCamera: {fileID: 0}
+    currentProgress: 0
+  - objectiveName: FINAL GATE
+    objectiveDescription: Breach the final gate and head towards the end
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
@@ -8280,16 +8272,8 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
-  - objectiveName: OVERRIDE GATE 4
-    objectiveDescription: Override the Gate 4 and proceed to the next area.
-    objectiveType: 0
-    targetProgress: 0
-    hasCutscene: 0
-    cutsceneAnimator: {fileID: 0}
-    cutsceneCamera: {fileID: 0}
-    currentProgress: 0
-  - objectiveName: OVERRIDE THE FINAL SYSTEM
-    objectiveDescription: Solve the puzzle to proceed to another district.
+  - objectiveName: CONDITIONAL STATE
+    objectiveDescription: Solve the FINAL Puzzle and Cleanse the City
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
@@ -9344,7 +9328,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &412506869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11883,7 +11867,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 585536360950688348, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -14.21786
+      value: -17.198
       objectReference: {fileID: 0}
     - target: {fileID: 585536360950688348, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -12176,6 +12160,10 @@ PrefabInstance:
     - target: {fileID: 8844431001510260837, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8844431001510260837, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.8600004
       objectReference: {fileID: 0}
     - target: {fileID: 8844431001510260837, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -13782,7 +13770,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objective_Checker
   type: 1
-  index: 7
+  index: 5
   building: {fileID: 224030748}
   warningPanel: {fileID: 224030750}
   interactPanel: {fileID: 224030751}
@@ -17543,7 +17531,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objective_Checker
   type: 1
-  index: 3
+  index: 2
   building: {fileID: 1207116766}
   warningPanel: {fileID: 693705193462386605}
   interactPanel: {fileID: 693705193462386606}
@@ -17717,7 +17705,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -1.433}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 54.4, y: -156.2}
+  m_AnchoredPosition: {x: 51.6, y: -156.1}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &745081568
@@ -18248,7 +18236,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &757223255
 Transform:
   m_ObjectHideFlags: 0
@@ -18277,7 +18265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objective_Checker
   type: 0
-  index: 2
+  index: 1
   building: {fileID: 40795364}
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}
@@ -22566,7 +22554,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7735e7fd97c9b534396443a294d6b826, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnterBuilding
-  puzzleSceneName: pattern_recog_District1_002
+  puzzleSceneName: Flowchart-Minigame_District2_001
   buildingID: Building20
   camera: {fileID: 514331544}
   doorToOpenID: Gate2_03
@@ -28472,7 +28460,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1228344134
 Transform:
   m_ObjectHideFlags: 0
@@ -28501,7 +28489,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objective_Checker
   type: 0
-  index: 8
+  index: 6
   building: {fileID: 950863476}
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}
@@ -33254,7 +33242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objective_Checker
   type: 0
-  index: 6
+  index: 4
   building: {fileID: 158814704}
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}
@@ -34544,7 +34532,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7735e7fd97c9b534396443a294d6b826, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnterBuilding
-  puzzleSceneName: pattern_recog_District1_001
+  puzzleSceneName: Flowchart-Minigame_District2_002
   buildingID: Building30
   camera: {fileID: 514331544}
   doorToOpenID: Gate2_04
@@ -39550,7 +39538,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 206.2
+      value: 196.9
       objectReference: {fileID: 0}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -39558,7 +39546,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -25.71
+      value: -44.3
       objectReference: {fileID: 0}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -40020,8 +40008,8 @@ Transform:
   m_GameObject: {fileID: 1764812719}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25, y: -11, z: -41.8}
-  m_LocalScale: {x: 492.22568, y: 23.39782, z: 252.54277}
+  m_LocalPosition: {x: 25, y: -16.3, z: -41.8}
+  m_LocalScale: {x: 492.22568, y: 2.0172899, z: 252.54277}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1920290426}
@@ -42578,7 +42566,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 211.19
+      value: 170.1
       objectReference: {fileID: 0}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -42586,7 +42574,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.04
+      value: -68.3
       objectReference: {fileID: 0}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -44990,7 +44978,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objective_Checker
   type: 1
-  index: 10
+  index: 7
   building: {fileID: 1765457486}
   warningPanel: {fileID: 1965188546}
   interactPanel: {fileID: 1965188547}
@@ -46139,7 +46127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objective_Checker
   type: 0
-  index: 13
+  index: 11
   building: {fileID: 5893420377305423411}
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}

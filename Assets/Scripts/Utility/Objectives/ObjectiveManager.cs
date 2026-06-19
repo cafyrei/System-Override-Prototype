@@ -77,7 +77,7 @@ public class ObjectiveManager : MonoBehaviour
         if (objective == null)
             return;
 
-        if (objective.objectiveType != ObjectiveType.Override)
+        if (objective.objectiveType != ObjectiveType.ShootTarget)
             return;
 
         if (objective.currentProgress >= objective.targetProgress)
