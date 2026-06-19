@@ -5,6 +5,7 @@ public class FlowchartSubmit : MonoBehaviour
     private FlowchartManager flowchartManager;
     private DynamicLineDrawer dynamicLineDrawer;
     private PlayerMovement playerMovement;
+    private string buildingID => EnterBuilding.activeBuildingID;
     // FinalPuzzleChecker checker;
 
     void Start()
@@ -12,6 +13,7 @@ public class FlowchartSubmit : MonoBehaviour
         flowchartManager = FindAnyObjectByType<FlowchartManager>();
         dynamicLineDrawer = FindAnyObjectByType<DynamicLineDrawer>();
         playerMovement = FindAnyObjectByType<PlayerMovement>();
+        
         // checker = FindAnyObjectByType<FinalPuzzleChecker>();
     }
 
@@ -27,18 +29,19 @@ public class FlowchartSubmit : MonoBehaviour
                 DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
             }
 
-            GameResultBus.Win();
+            if (!PuzzleStatus.ClearedPuzzles.Contains(buildingID))
+            {
+                PuzzleStatus.ClearedPuzzles.Add(buildingID);
+            }
+
+            // GameResultBus.Win();
 
             Debug.Log("Flowchart Completed!");
             SceneTransition transition = FindAnyObjectByType<SceneTransition>();
 
             if (transition != null)
             {
-                string sceneName = gameObject.scene.name;
-                playerMovement.SetMovementState(true);
-                playerMovement.isInPuzzle = false;
-                Time.timeScale = 1f;
-                transition.UnloadScene(sceneName);
+                transition.UnloadScene(gameObject.scene.name);
             }
 
         }
