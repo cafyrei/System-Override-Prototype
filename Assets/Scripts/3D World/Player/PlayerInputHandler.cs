@@ -51,6 +51,7 @@ public class PlayerInputHandler : MonoBehaviour
     public bool MapTap { get; set; }
 
     public bool CodexTap { get; set; }
+    public bool EscapeTap { get; set; }
 
     [SerializeField] private InputActionAsset inputAction;
 
@@ -76,6 +77,7 @@ public class PlayerInputHandler : MonoBehaviour
     private InputAction codexAction;
 
     private InputAction mapAction;
+    public InputAction escapeAction;
 
     private InputAction zoomAction;
     // timing
@@ -117,6 +119,9 @@ public class PlayerInputHandler : MonoBehaviour
 
         enterAction = map.FindAction("Enter");
 
+        // Escape
+        escapeAction = map.FindAction("Escape");
+
         ability1Action = map.FindAction("Ability1");
         ability2Action = map.FindAction("Ability2");
         extraAbilityAction = map.FindAction("ExtraAbility");
@@ -143,6 +148,8 @@ public class PlayerInputHandler : MonoBehaviour
 
         sprintAction.performed += _ => Sprint = true;
         sprintAction.canceled += _ => Sprint = false;
+
+        escapeAction.performed += _ => EscapeTap = true;
 
         attackAction.started += _ =>
         {
@@ -382,6 +389,7 @@ public class PlayerInputHandler : MonoBehaviour
         enterAction.Enable();
         mapAction.Enable();
         codexAction.Enable();
+        escapeAction.Enable();
     }
 
     private void OnDisable()
@@ -404,6 +412,7 @@ public class PlayerInputHandler : MonoBehaviour
         enterAction.Disable();
         mapAction.Disable();
         codexAction.Disable();
+        escapeAction.Disable();
     }
 
     private bool ShouldBlockCommands()
@@ -428,7 +437,7 @@ public class PlayerInputHandler : MonoBehaviour
         mapAction.Enable();
         codexAction.Enable();
     }
-    
+
     private void LateUpdate()
     {
         if (IsTypingInTextBox()) return;
@@ -449,6 +458,8 @@ public class PlayerInputHandler : MonoBehaviour
         ExtraAbilityHoldReleased = false;
 
         MenuReleased = false;
+
+        EscapeTap = false;
     }
 
     private void ValidateActions()
@@ -460,6 +471,7 @@ public class PlayerInputHandler : MonoBehaviour
         if (attackAction == null) Debug.LogError("Attack action missing");
         if (leftClickAction == null) Debug.LogError("Left Click Action action missing");
         if (interactAction == null) Debug.LogError("Interact action missing");
+        if (escapeAction == null) Debug.LogError("Escape action missing");
 
         if (ability1Action == null) Debug.LogError("Ability1 missing");
         if (ability2Action == null) Debug.LogError("Ability2 missing");

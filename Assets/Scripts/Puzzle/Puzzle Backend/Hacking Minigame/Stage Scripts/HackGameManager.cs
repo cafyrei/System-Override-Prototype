@@ -19,7 +19,7 @@ public class HackGameManager : MonoBehaviour
 
     [Header("Level Layout")]
     [SerializeField] private GameObject GameLayout;
-    
+
     private bool gameEnded;
     private int totalCores;
     private int destroyedCores;
@@ -60,7 +60,7 @@ public class HackGameManager : MonoBehaviour
         if (gameEnded) return;
 
         timeLimit -= Time.deltaTime;
-        
+
         if (timerText != null)
         {
             timerText.text = $"Time Left: {Mathf.Ceil(timeLimit)}";
@@ -83,10 +83,10 @@ public class HackGameManager : MonoBehaviour
         Debug.Log("Win");
 
         GameResultBus.Win();
-        
+
         if (GameLayout != null)
         {
-            Destroy(GameLayout); 
+            Destroy(GameLayout);
         }
 
         player.isInPuzzle = false;
@@ -100,7 +100,7 @@ public class HackGameManager : MonoBehaviour
         gameEnded = true;
 
         if (losePanel != null) losePanel.SetActive(true);
-        
+
         Time.timeScale = 1f;
         GameResultBus.Lose();
 
@@ -108,30 +108,30 @@ public class HackGameManager : MonoBehaviour
     }
 
     private void UnloadCurrentScene()
-{
-    CanvasManager.Instance.SetCanvasState(true);
-    
-    if (player != null)
     {
-        player.SetMovementState(true);
-        player.isInPuzzle = false;
+        CanvasManager.Instance.SetCanvasState(true);
+
+        if (player != null)
+        {
+            player.SetMovementState(true);
+            player.isInPuzzle = false;
+        }
+
+        PlayerInputHandler input = FindAnyObjectByType<PlayerInputHandler>();
+
+        if (input != null)
+        {
+            input.blockGameplayUIInput = false;
+            input.EnableMenu();
+            input.ClearUITaps();
+        }
+
+        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+
+        if (transition != null)
+        {
+            string sceneName = gameObject.scene.name;
+            transition.UnloadScene(sceneName);
+        }
     }
-
-    PlayerInputHandler input = FindAnyObjectByType<PlayerInputHandler>();
-
-    if (input != null)
-    {
-        input.blockGameplayUIInput = false;
-        input.EnableMenu();
-        input.ClearUITaps();
-    }
-
-    SceneTransition transition = FindAnyObjectByType<SceneTransition>();
-
-    if (transition != null)
-    {
-        string sceneName = gameObject.scene.name;
-        transition.UnloadScene(sceneName);
-    }
-}
 }

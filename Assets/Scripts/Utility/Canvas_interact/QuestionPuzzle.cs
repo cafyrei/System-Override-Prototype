@@ -41,7 +41,6 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     {
         canAnswer = true;
         player.SetMovementState(false);
-        Time.timeScale = 1f;
         boothImage.SetActive(true);
     }
 

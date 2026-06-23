@@ -323,7 +323,7 @@ public class EnemyAI : MonoBehaviour
         if (overridePanelUI != null) overridePanelUI.SetActive(false);
         if (overrideProblemUI != null) overrideProblemUI.SetActive(true);
 
-        playerMovement.SetMovementState(false);
+        playerMovement.SetMovementState(false, 0f);
         playerMovement.isInPuzzle = true;
 
         playerInput.blockGameplayUIInput = true;

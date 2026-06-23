@@ -34,7 +34,6 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
         {
             player.SetMovementState(false);
             player.isInPuzzle = true;
-            Time.timeScale = 1f;
         }
 
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();

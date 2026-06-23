@@ -32,7 +32,7 @@ public class MemoryChip : MonoBehaviour
 
         if (player == null || input == null) return;
 
-        player.SetMovementState(false);
+        player.SetMovementState(false, 0f);
         input.DisableMenu();
 
         if (canvas != null)

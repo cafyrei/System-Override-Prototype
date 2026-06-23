@@ -25,19 +25,24 @@ public class DialogueManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        dialoguePanel.SetActive(false);
+
+        if (dialoguePanel != null)
+            dialoguePanel.SetActive(false);
     }
 
     public void StartDialogue(DialogueData dialogueData)
     {
-        if (dialogueRoutine != null)
+        if (dialoguePanel == null)
         {
-            StopCoroutine(dialogueRoutine);
+            Debug.LogWarning("DialoguePanel missing. Dialogue aborted.");
+            return;
         }
+
+        if (dialogueRoutine != null)
+            StopCoroutine(dialogueRoutine);
 
         dialogueRoutine = StartCoroutine(AutoDialogue(dialogueData));
     }
-
     private IEnumerator AutoDialogue(DialogueData dialogueData)
     {
         dialoguePanel.SetActive(true);

@@ -16,10 +16,7 @@ public class TriggerPointsScript : MonoBehaviour
         if (other.gameObject == player)
         {
             playerMovement.SetMovementState(false);
-            Time.timeScale = 1f;
             futuristicPistol.SetAimState(false);
-
-            Debug.Log("Next Step");
 
             ObjectiveManager.Instance.NextObjective();
 

@@ -63,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
             Debug.LogError("Animator not found!");
 
         canAim = true;
+        
         SetMovementState(true);
     }
 
@@ -225,26 +226,14 @@ public class PlayerMovement : MonoBehaviour
         return direction.sqrMagnitude > 0.001f ? direction.normalized : transform.forward;
     }
 
-    public void SetMovementState(bool state)
+    public void SetMovementState(bool state, float value = 1f)
     {
-        Cursor.visible = !state;
+        Cursor.visible = state;
+
+        Debug.Log($"state:  {state}");
         Cursor.lockState = !state ? CursorLockMode.None : CursorLockMode.Locked; // Release Mouse | Hide Mouse
 
-        // Checks if player is still inside tutorial stage
-        if (PlayerPrefs.GetInt("districtNumber") == 0)
-        {
-            // Checks if Igor has spawned to prevent messy pause behavior during tutorial stage
-            if (EnemyCounterManager.igorSpawned)
-            {
-                Time.timeScale = state ? 1f : 0f;
-            }
-            return;
-        }
-        // District 1-3
-        else
-        {
-            Time.timeScale = state ? 1f : 0f; // If True, Resume world time. If False, Pause world time
-        }
+        Time.timeScale = value;
 
         canMove = state;
         canAim = state;

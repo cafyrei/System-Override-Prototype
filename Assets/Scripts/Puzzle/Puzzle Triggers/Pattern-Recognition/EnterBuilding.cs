@@ -63,8 +63,6 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
             CanvasManager.Instance.SetCanvasState(false);
         }
 
-        Time.timeScale = 1f;
-
         transition.LoadScene(puzzleSceneName);
     }
 

@@ -7,11 +7,13 @@ public interface IInteractable
 
 public class PlayerInteractor : MonoBehaviour
 {
-    PlayerInputHandler input;
-    [SerializeField] private Transform interactorSource;
-    public float interactionRange = 2f;
-    private IInteractable currentTarget;
+    private PlayerInputHandler input;
 
+    [Header("Interaction Settings")]
+    [SerializeField] private float interactionRadius = 2f;
+    [SerializeField] private LayerMask interactableLayer; 
+
+    private IInteractable currentTarget;
 
     void Awake()
     {
@@ -23,9 +25,7 @@ public class PlayerInteractor : MonoBehaviour
 
     void Update()
     {
-        if (interactorSource == null || input == null) return;
-
-        if (input.IsTypingInTextBox()) return;
+        if (input == null || input.IsTypingInTextBox()) return;
 
         DetectInteractable();
 
@@ -33,30 +33,30 @@ public class PlayerInteractor : MonoBehaviour
         {
             currentTarget.Interact();
         }
-
-        Debug.DrawRay(interactorSource.position, interactorSource.forward * interactionRange, Color.red);
     }
 
     void DetectInteractable()
     {
-        Ray ray = new Ray(interactorSource.position, interactorSource.forward);
+        Collider[] colliders = Physics.OverlapSphere(transform.position, interactionRadius, interactableLayer);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, interactionRange))
+        if (colliders.Length > 0)
         {
-            if (hit.collider.TryGetComponent(out IInteractable interactable))
+            foreach (var col in colliders)
             {
-                currentTarget = interactable;
-            }
-            else
-            {
-                currentTarget = null;
+                if (col.TryGetComponent(out IInteractable interactable))
+                {
+                    currentTarget = interactable;
+                    return;
+                }
             }
         }
-        else
-        {
-            currentTarget = null;
-        }
+
+        currentTarget = null;
     }
 
-
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, interactionRadius);
+    }
 }
