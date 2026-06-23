@@ -56784,6 +56784,10 @@ PrefabInstance:
       value: Cannon_Ball (2)
       objectReference: {fileID: 0}
     - target: {fileID: 7565086261006727483, guid: 0b40f26e2aa6af1449c7025fdbb7dbac, type: 3}
+      propertyPath: m_Layer
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7565086261006727483, guid: 0b40f26e2aa6af1449c7025fdbb7dbac, type: 3}
       propertyPath: m_TagString
       value: CannonBall
       objectReference: {fileID: 0}
@@ -59703,7 +59707,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_CullingMask.m_Bits
-      value: 4026851351
+      value: 4060405783
       objectReference: {fileID: 0}
     - target: {fileID: 4562247440529259416, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_Name
@@ -59817,6 +59821,10 @@ PrefabInstance:
       propertyPath: Lens.NearClipPlane
       value: 0.05
       objectReference: {fileID: 0}
+    - target: {fileID: 7895397403542385257, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 956081375}
     - target: {fileID: 8122425916127174754, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_WarningMessage
       value: 
@@ -59828,6 +59836,10 @@ PrefabInstance:
     - target: {fileID: 8235393864700119966, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8892003101243369495, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: carriableLayer.m_Bits
+      value: 33554432
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -72169,6 +72181,11 @@ Transform:
   - {fileID: 1482802006}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &956081375 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8122425916127174754, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+  m_PrefabInstance: {fileID: 514331543}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &956468234 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -215251373975200435, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -73582,6 +73599,10 @@ PrefabInstance:
     - target: {fileID: 7565086261006727483, guid: 0b40f26e2aa6af1449c7025fdbb7dbac, type: 3}
       propertyPath: m_Name
       value: Cannon_Ball
+      objectReference: {fileID: 0}
+    - target: {fileID: 7565086261006727483, guid: 0b40f26e2aa6af1449c7025fdbb7dbac, type: 3}
+      propertyPath: m_Layer
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 7565086261006727483, guid: 0b40f26e2aa6af1449c7025fdbb7dbac, type: 3}
       propertyPath: m_TagString
@@ -96436,6 +96457,7 @@ MonoBehaviour:
   - {fileID: 1114178859443527404}
   - {fileID: 0}
   - {fileID: 0}
+  camera: {fileID: 0}
 --- !u!4 &1813418801
 Transform:
   m_ObjectHideFlags: 0
@@ -99249,7 +99271,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2005b4b9d14f83c48bb89796f8de0653, type: 3}
   - name: COLLECTIBLE_PICKUP
     sounds:
-    - {fileID: 8300000, guid: 9ea8055e3d6ea684b911a5db0210b962, type: 3}
+    - {fileID: 8300000, guid: c470da5aec59b3444b48e7fb57a412cd, type: 3}
   - name: INTERACT_PROMPT
     sounds: []
   - name: OPEN_QUIZ
@@ -99277,6 +99299,8 @@ MonoBehaviour:
     sounds:
     - {fileID: 8300000, guid: 5b82c0bac3ced1648a86909e979fd95b, type: 3}
     - {fileID: 8300000, guid: e9cef482b7536204fb6729e80b867c07, type: 3}
+  - name: AYLIT_SHOOT
+    sounds: []
   soundFXPrefab: {fileID: 1326559880769459719, guid: a17eb1dbcb0320f4aa85129b5b334ac8, type: 3}
   poolSize: 40
   maxSimultaneousSounds: 25
@@ -102998,6 +103022,10 @@ PrefabInstance:
     - target: {fileID: 7565086261006727483, guid: 0b40f26e2aa6af1449c7025fdbb7dbac, type: 3}
       propertyPath: m_Name
       value: Cannon_Ball (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7565086261006727483, guid: 0b40f26e2aa6af1449c7025fdbb7dbac, type: 3}
+      propertyPath: m_Layer
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 7565086261006727483, guid: 0b40f26e2aa6af1449c7025fdbb7dbac, type: 3}
       propertyPath: m_TagString

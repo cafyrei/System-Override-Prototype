@@ -5320,6 +5320,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputHandler
   inputAction: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  escapeAction:
+    m_Name: Escape
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 0b1be249-2d05-4f26-adb1-dd23e9cc5b76
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   blockGameplayUIInput: 0
 --- !u!114 &4915627667479488601
 MonoBehaviour:
@@ -5333,8 +5342,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dfb2bf5dc074b443a52861b62b615fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
-  interactorSource: {fileID: 6925661789016013180}
-  interactionRange: 2
+  interactionRadius: 2
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &7525304590579588728
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -116,6 +116,7 @@ public class QuizManager : MonoBehaviour
             SceneTransition transition = FindAnyObjectByType<SceneTransition>();
             if (transition != null)
             {
+                Debug.Log("Proper Restart");
                 transition.RestartPuzzleScene(currentPuzzleSceneName);
             }
             else

@@ -17,7 +17,8 @@ public enum SoundType
 
     CORRECT_ANSWER, INCORRECT_ANSWER, OBJECTIVE_CHANGE,
 
-    CANNON_SFX
+    CANNON_SFX,
+    AYLIT_SHOOT
 }
 
 [RequireComponent(typeof(AudioSource))]

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -6,6 +7,9 @@ public class DashAbility : ActiveAbility
     public float dashForce = 50f;
     private PlayerMovement playerMovement;
     [SerializeField] AudioClip dashSound;
+
+    [SerializeField] private Animator animator;
+
 
     protected override void Awake()
     {
@@ -19,6 +23,7 @@ public class DashAbility : ActiveAbility
 
         if (playerMovement == null)
             Debug.LogError("PlayerMovement not found!");
+
     }
 
     public override void TryExecute(PlayerInputHandler input, PlayerMovement movement)
@@ -28,6 +33,7 @@ public class DashAbility : ActiveAbility
         if (input.Ability1Tap && CanUse())
         {
             SoundManager.PlaySound(SoundType.DASH_ABILITY);
+            animator.SetTrigger("Dash");
 
             Vector3 dashDir = movement.GetMoveDirection();
 

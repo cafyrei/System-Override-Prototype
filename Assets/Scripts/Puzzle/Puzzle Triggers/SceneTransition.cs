@@ -1,100 +1,3 @@
-// using UnityEngine;
-// using UnityEngine.UI;
-// using UnityEngine.SceneManagement;
-// using System.Collections;
-
-// public class SceneTransition : MonoBehaviour
-// {
-//     public Image fadeImage;
-//     public float fadeDuration = 0.5f;
-//     [Header("Canvas to Disable during puzzle")]
-//     [SerializeField] GameObject[] canvas;
-
-//     private void Start()
-//     {
-//         SetAlpha(0f);
-//     }
-
-//     public void LoadScene(string sceneName)
-//     {
-//         StartCoroutine(FadeAndLoad(sceneName));
-//     }
-
-//     public void UnloadScene(string sceneName)
-//     {
-//         StartCoroutine(FadeAndUnload(sceneName));
-//     }
-
-//     private IEnumerator FadeAndLoad(string sceneName)
-//     {
-//         yield return Fade(1f);
-
-//         foreach (GameObject c in canvas)
-//         {
-//             if (c != null) 
-//                 c.gameObject.SetActive(false);
-//         }
-
-//         yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-
-//         yield return Fade(0f);
-//     }
-
-//     public void RestartPuzzleScene(string sceneName)
-//     {
-//         StartCoroutine(FadeAndRestart(sceneName));
-//     }
-
-//     private IEnumerator FadeAndRestart(string sceneName)
-//     {
-//         yield return Fade(1f);
-
-//         yield return SceneManager.UnloadSceneAsync(sceneName);
-//         yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-
-//         yield return Fade(0f);
-//     }
-
-//     private IEnumerator FadeAndUnload(string sceneName)
-//     {
-//         yield return Fade(1f);
-
-//         foreach (GameObject c in canvas)
-//         {
-//             if (c != null) 
-//                 c.gameObject.SetActive(true);
-//         }
-
-//         yield return SceneManager.UnloadSceneAsync(sceneName);
-
-//         yield return Fade(0f);
-//     }
-
-//     private IEnumerator Fade(float targetAlpha)
-//     {
-//         float time = 0f;
-//         float startAlpha = fadeImage.color.a;
-//         Color c = fadeImage.color;
-
-//         while (time < fadeDuration)
-//         {
-//             time += Time.deltaTime;
-//             c.a = Mathf.Lerp(startAlpha, targetAlpha, time / fadeDuration);
-//             fadeImage.color = c;
-//             yield return null;
-//         }
-
-//         SetAlpha(targetAlpha);
-//     }
-
-//     private void SetAlpha(float a)
-//     {
-//         Color c = fadeImage.color;
-//         c.a = a;
-//         fadeImage.color = c;
-//     }
-// }
-
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -109,7 +12,7 @@ public class SceneTransition : MonoBehaviour
     [Header("Canvas to Disable during puzzle")]
     [SerializeField] private GameObject[] canvas;
 
-    private new GameObject camera;
+    [SerializeField] private GameObject camera;
 
     private bool isTransitioning;
 
@@ -177,8 +80,8 @@ public class SceneTransition : MonoBehaviour
         }
 
         SetWorldCanvasState(true);
+        CanvasManager.Instance.SetCanvasState(true);
 
-        camera = GameObject.FindGameObjectWithTag("MainCamera");
         if (!camera.activeInHierarchy)
         {
             camera.SetActive(true);
@@ -189,35 +92,56 @@ public class SceneTransition : MonoBehaviour
         isTransitioning = false;
     }
 
-    private IEnumerator FadeAndRestart(string sceneName)
+private IEnumerator FadeAndRestart(string sceneName)
+{
+    isTransitioning = true;
+
+    Time.timeScale = 1f;
+
+    yield return Fade(1f);
+
+    Scene scene = SceneManager.GetSceneByName(sceneName);
+
+    if (scene.IsValid() && scene.isLoaded)
     {
-        isTransitioning = true;
+        AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync(sceneName);
 
-        yield return Fade(1f);
-
-        Scene scene = SceneManager.GetSceneByName(sceneName);
-
-        if (scene.IsValid() && scene.isLoaded)
+        if (unloadOperation != null)
         {
-            AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync(sceneName);
-
-            if (unloadOperation != null)
-            {
-                yield return unloadOperation;
-            }
+            yield return unloadOperation;
         }
-
-        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-
-        if (loadOperation != null)
-        {
-            yield return loadOperation;
-        }
-
-        yield return Fade(0f);
-
-        isTransitioning = false;
     }
+    else
+    {
+        Debug.LogWarning("[SceneTransition] Restart skipped unload because scene was not valid/loaded: " + sceneName);
+    }
+
+    AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+
+    if (loadOperation != null)
+    {
+        yield return loadOperation;
+    }
+    else
+    {
+        Debug.LogError("[SceneTransition] Failed to reload scene: " + sceneName);
+        isTransitioning = false;
+        yield break;
+    }
+
+    // Wait one frame so the newly loaded scene can initialize its objects.
+    yield return null;
+
+    // Important for UI / drag-and-drop puzzle retry
+    Cursor.visible = true;
+    Cursor.lockState = CursorLockMode.None;
+
+    // EventSystemReset();
+
+    yield return Fade(0f);
+
+    isTransitioning = false;
+}
 
     public void SetWorldCanvasState(bool state)
     {

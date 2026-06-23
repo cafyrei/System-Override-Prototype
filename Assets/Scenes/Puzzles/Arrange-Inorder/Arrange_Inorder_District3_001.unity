@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlotPuzzle1
   placeholderImage: {fileID: 0}
   answerEvaluationImage: {fileID: 0}
-  correctAnswer: any
+  correctAnswer: 4
   correctColor: {r: 0, g: 1, b: 0, a: 1}
   wrongColor: {r: 1, g: 0, b: 0, a: 1}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
@@ -582,7 +582,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4d8fccc84214ba46bc4027754591824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  value: any
+  value: 3
   id: 0
 --- !u!114 &878769262
 MonoBehaviour:
@@ -836,7 +836,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4d8fccc84214ba46bc4027754591824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  value: 2
+  value: 1
   id: 0
 --- !u!114 &1077040761
 MonoBehaviour:
@@ -1246,6 +1246,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: -99.249
       objectReference: {fileID: 0}
+    - target: {fileID: 1590020683931483467, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1877389961370676853, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_SizeDelta.x
       value: 64.7779
@@ -1293,7 +1297,7 @@ PrefabInstance:
     - target: {fileID: 2184605843646300834, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_Texture
       value: 
-      objectReference: {fileID: 2800000, guid: c87e93712e9eb4847939ffca84bee664, type: 3}
+      objectReference: {fileID: 2800000, guid: 2ed4b0fd7b2cda34790a3ed18a26b222, type: 3}
     - target: {fileID: 2597502342671374726, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5
@@ -1378,9 +1382,13 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3544721392268698247, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3585316471924390066, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: value
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3712328530919912371, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1392,6 +1400,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3712328530919912371, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3920434603894349906, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3920434603894349906, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
@@ -1435,6 +1447,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4690997693231783391, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4690997693231783391, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: defaultCursor
       value: 
       objectReference: {fileID: 2800000, guid: 4b7c675e975801c41a0efea626f892e0, type: 3}
@@ -1473,7 +1489,7 @@ PrefabInstance:
     - target: {fileID: 5070301547509372085, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_Texture
       value: 
-      objectReference: {fileID: 2800000, guid: 2ed4b0fd7b2cda34790a3ed18a26b222, type: 3}
+      objectReference: {fileID: 2800000, guid: c87e93712e9eb4847939ffca84bee664, type: 3}
     - target: {fileID: 5172869101398372197, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
@@ -1524,7 +1540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6329783921203193976, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: correctAnswer
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6713751555797735046, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_Texture
@@ -1544,7 +1560,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7138467592312039586, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.24039191
+      value: 0.3064997
       objectReference: {fileID: 0}
     - target: {fileID: 7138467592312039586, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_LocalScale.y
@@ -1580,7 +1596,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7253451527573543334, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: value
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7502164051681329837, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_LocalScale.x
@@ -1604,7 +1620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7885936622947857472, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: correctAnswer
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7988660809034284821, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: defaultCursor
@@ -1628,7 +1644,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8086709869268806306, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.2791754
+      value: 0.24777097
       objectReference: {fileID: 0}
     - target: {fileID: 8086709869268806306, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_LocalScale.y
@@ -1665,6 +1681,10 @@ PrefabInstance:
     - target: {fileID: 8196575638297879032, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: value
       value: any
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196575638297879032, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8541140588001342522, guid: 595f1b58761875c4281c449cbfbba8b0, type: 3}
       propertyPath: m_Pivot.x
@@ -1947,7 +1967,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlotPuzzle1
   placeholderImage: {fileID: 0}
   answerEvaluationImage: {fileID: 0}
-  correctAnswer: any
+  correctAnswer: 3
   correctColor: {r: 0, g: 1, b: 0, a: 1}
   wrongColor: {r: 1, g: 0, b: 0, a: 1}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}

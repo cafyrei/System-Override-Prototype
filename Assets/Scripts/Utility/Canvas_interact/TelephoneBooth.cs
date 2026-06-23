@@ -34,6 +34,6 @@ public class TelephoneBooth : MonoBehaviour, IInteractable, InteractInterface
         player.SetMovementState(true);
         boothImage.SetActive(false);
         
-        ObjectiveManager.Instance.AddProgress(1);
+        ObjectiveManager.Instance.AddCollectProgress(1);
     }
 }

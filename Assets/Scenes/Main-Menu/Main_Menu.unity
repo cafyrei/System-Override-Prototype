@@ -752,9 +752,25 @@ PrefabInstance:
       propertyPath: audioSource2D
       value: 
       objectReference: {fileID: 655715743}
+    - target: {fileID: 4421925661052323560, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
+      propertyPath: soundList.Array.size
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 4421925661052323560, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
+      propertyPath: soundList.Array.data[27].name
+      value: AYLIT_SHOOT
+      objectReference: {fileID: 0}
+    - target: {fileID: 4421925661052323560, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
+      propertyPath: soundList.Array.data[27].sounds.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4421925661052323560, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
+      propertyPath: 'soundList.Array.data[27].sounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 130ddf86c8bfc974b8759bc0b76c479d, type: 3}
     - target: {fileID: 6067415295013843885, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 405.28317
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6067415295013843885, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: m_LocalPosition.y
@@ -762,7 +778,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6067415295013843885, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1123.0314
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6067415295013843885, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: m_LocalRotation.w
@@ -770,15 +786,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6067415295013843885, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6067415295013843885, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6067415295013843885, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6067415295013843885, guid: 643b93748a7464b488c7e1ac37ba4994, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3453,6 +3469,7 @@ MonoBehaviour:
   fadeImage: {fileID: 0}
   fadeDuration: 0.5
   canvas: []
+  camera: {fileID: 0}
 --- !u!4 &912693949
 Transform:
   m_ObjectHideFlags: 0
