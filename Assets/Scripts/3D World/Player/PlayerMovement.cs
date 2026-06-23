@@ -228,9 +228,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void SetMovementState(bool state, float value = 1f)
     {
-        Cursor.visible = state;
-
-        Debug.Log($"state:  {state}");
+        Cursor.visible = !state;
         Cursor.lockState = !state ? CursorLockMode.None : CursorLockMode.Locked; // Release Mouse | Hide Mouse
 
         Time.timeScale = value;

@@ -7,7 +7,7 @@ public class CarryAbility : ActiveAbility
     [Header("Detection")]
     public float radius = 5f;
     [Range(0f, 90f)] public float coneAngle = 45f;
-    [SerializeField] private LayerMask enemyLayer;
+    [SerializeField] private LayerMask carriableLayer;
 
     [Header("Hold Settings")]
     public float holdDistance = 3f;
@@ -58,7 +58,7 @@ public class CarryAbility : ActiveAbility
 
         Vector3 holdPoint = center + forward * holdDistance;
 
-        Collider[] enemies = Physics.OverlapSphere(center, radius, enemyLayer);
+        Collider[] enemies = Physics.OverlapSphere(center, radius, carriableLayer);
 
         foreach (var enemy in enemies)
         {

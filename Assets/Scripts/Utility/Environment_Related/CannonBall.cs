@@ -18,16 +18,14 @@ public class CannonBall : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        // if (other.gameObject.CompareTag("Player") || other.gameObject.name.Contains("Cannon"))
-        // {
-        //     return; 
-        // }
-
-        if (other.gameObject.CompareTag("Protection_Wall"))
+        if (other.CompareTag("Protection_Wall"))
         {
-            Destroy(other.gameObject); 
-            Destroy(gameObject);       
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+            return;
         }
-        else { Destroy(gameObject); } 
+
+        if (other.isTrigger)
+            return;
     }
 }

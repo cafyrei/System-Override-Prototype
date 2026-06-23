@@ -18,6 +18,7 @@ public class CannonController : MonoBehaviour, IInteractable
     [SerializeField] private float maxPitch = 30f;
 
     [Header("Combat")]
+    [SerializeField] private int bullets;
     [SerializeField] private float shootForce = 50f;
     [SerializeField] private float cannonballMass = 1f;
     [SerializeField] private float fireRate = 1.5f; // Time in seconds between shots
@@ -42,6 +43,8 @@ public class CannonController : MonoBehaviour, IInteractable
 
         if (trajectoryLine != null)
             trajectoryLine.enabled = false;
+
+        bullets = 0;
 
         currentYaw = pivotPoint.localEulerAngles.y;
         currentPitch = pivotPoint.localEulerAngles.x;
@@ -142,6 +145,8 @@ public class CannonController : MonoBehaviour, IInteractable
 
         HandleRotation();
 
+        Debug.Log($"Current Bullet: {bullets}");
+
         if (currentPlayerInput.InteractTap || currentPlayerInput.EscapeTap)
         {
             Debug.Log("Destroy Line");
@@ -170,7 +175,10 @@ public class CannonController : MonoBehaviour, IInteractable
 
         if (currentPlayerInput.AttackTap && Time.time >= nextFireTime)
         {
-            Shoot();
+            if (bullets > 0)
+            {
+                Shoot();
+            }
         }
     }
 
@@ -225,10 +233,21 @@ public class CannonController : MonoBehaviour, IInteractable
         GameObject ball = Instantiate(cannonballPrefab, firePoint.position, firePoint.rotation);
         SoundManager.PlaySound(SoundType.CANNON_SFX);
 
+        bullets -= 1;
+
         if (ball.TryGetComponent(out Rigidbody rb))
         {
             rb.mass = cannonballMass;
             rb.AddForce(firePoint.forward * shootForce, ForceMode.Impulse);
         }
+    }
+
+    public void LoadBullet(int amount)
+    {
+        bullets += amount;
+        Debug.Log($"Cannon loaded! Current bullets: {bullets}");
+
+        // Optional: Play a loading sound effect here if you have one
+        // SoundManager.PlaySound(SoundType.LOAD_CANNON_SFX);
     }
 }
