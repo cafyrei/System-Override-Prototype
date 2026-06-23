@@ -899,6 +899,7 @@ public class EnemyAI : MonoBehaviour
     {
         if (bulletPrefab != null && bulletLocation != null)
         {
+            SoundManager.PlaySound(SoundType.AYLIT_SHOOT);
             Instantiate(bulletPrefab, bulletLocation.position, bulletLocation.rotation);
         }
     }
