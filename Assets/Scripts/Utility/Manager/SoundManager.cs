@@ -19,6 +19,7 @@ public enum SoundType
 
     CANNON_SFX,
     TEXT_SHOW_SFX,
+    FADE_SFX,
     AYLIT_SHOOT
 }
 

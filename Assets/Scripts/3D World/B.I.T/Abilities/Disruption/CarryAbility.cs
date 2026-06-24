@@ -13,7 +13,7 @@ public class CarryAbility : ActiveAbility
     public float holdDistance = 3f;
     public float holdHeight = 1.5f;
     public float followSpeed = 5f;
-    public int maxTargets = 3;
+    public int maxTargets = 1;
 
     [Header("Slam Settings")]
     public float slamForce = 15f;
@@ -28,7 +28,7 @@ public class CarryAbility : ActiveAbility
     protected override void Awake()
     {
         base.Awake();
-        cooldown = 5f;
+        cooldown = 0f;
     }
 
     

@@ -92,56 +92,54 @@ public class SceneTransition : MonoBehaviour
         isTransitioning = false;
     }
 
-private IEnumerator FadeAndRestart(string sceneName)
-{
-    isTransitioning = true;
-
-    Time.timeScale = 1f;
-
-    yield return Fade(1f);
-
-    Scene scene = SceneManager.GetSceneByName(sceneName);
-
-    if (scene.IsValid() && scene.isLoaded)
+    private IEnumerator FadeAndRestart(string sceneName)
     {
-        AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync(sceneName);
+        isTransitioning = true;
 
-        if (unloadOperation != null)
+        Time.timeScale = 1f;
+
+        yield return Fade(1f);
+
+        Scene scene = SceneManager.GetSceneByName(sceneName);
+
+        if (scene.IsValid() && scene.isLoaded)
         {
-            yield return unloadOperation;
+            AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync(sceneName);
+
+            if (unloadOperation != null)
+            {
+                yield return unloadOperation;
+            }
         }
-    }
-    else
-    {
-        Debug.LogWarning("[SceneTransition] Restart skipped unload because scene was not valid/loaded: " + sceneName);
-    }
+        else
+        {
+            Debug.LogWarning("[SceneTransition] Restart skipped unload because scene was not valid/loaded: " + sceneName);
+        }
 
-    AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
 
-    if (loadOperation != null)
-    {
-        yield return loadOperation;
-    }
-    else
-    {
-        Debug.LogError("[SceneTransition] Failed to reload scene: " + sceneName);
+        if (loadOperation != null)
+        {
+            yield return loadOperation;
+        }
+        else
+        {
+            Debug.LogError("[SceneTransition] Failed to reload scene: " + sceneName);
+            isTransitioning = false;
+            yield break;
+        }
+
+        yield return null;
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
+        // EventSystemReset();
+
+        yield return Fade(0f);
+
         isTransitioning = false;
-        yield break;
     }
-
-    // Wait one frame so the newly loaded scene can initialize its objects.
-    yield return null;
-
-    // Important for UI / drag-and-drop puzzle retry
-    Cursor.visible = true;
-    Cursor.lockState = CursorLockMode.None;
-
-    // EventSystemReset();
-
-    yield return Fade(0f);
-
-    isTransitioning = false;
-}
 
     public void SetWorldCanvasState(bool state)
     {
@@ -190,6 +188,7 @@ private IEnumerator FadeAndRestart(string sceneName)
             yield return null;
         }
 
+        SoundManager.PlaySound(SoundType.FADE_SFX);
         SetAlpha(targetAlpha);
     }
 
