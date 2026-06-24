@@ -24,7 +24,10 @@ public class ObjectiveData
     public bool hasCutscene;
 
     public Animator cutsceneAnimator;
+    public GameObject cutscenePanel;
     public CinemachineCamera cutsceneCamera;
     public int currentProgress;
     public GameObject enemyGroup;
+    
+    
 }

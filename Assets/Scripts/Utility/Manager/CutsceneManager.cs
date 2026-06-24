@@ -5,7 +5,7 @@ using System.Collections;
 public class CutsceneManager : MonoBehaviour
 {
     public static CutsceneManager Instance;
-
+    [SerializeField] private float delayBeforeShowingPanel = 2.0f;
     private void Awake()
     {
         Instance = this;
@@ -23,7 +23,7 @@ public class CutsceneManager : MonoBehaviour
 
     private IEnumerator PlayRoutine(ObjectiveData data)
     {
-        yield return new WaitForSeconds(1.3f);
+        yield return new WaitForSeconds(1f);
 
         ObjectiveManager.Instance.IsTransitioning = true;
 
@@ -33,16 +33,27 @@ public class CutsceneManager : MonoBehaviour
         if (data.cutsceneAnimator != null)
         {
             data.cutsceneAnimator.SetTrigger("PlayCutscene");
-
         }
 
-        yield return new WaitForSeconds(9f);
+        yield return new WaitForSeconds(delayBeforeShowingPanel);
+
+        if (data.cutscenePanel != null)
+        {
+            data.cutscenePanel.SetActive(true);
+            SoundManager.PlaySound(SoundType.TEXT_SHOW_SFX);
+        }
+
+        yield return new WaitForSeconds(5f);
 
         if (data.cutsceneCamera != null)
         {
             data.cutsceneCamera.Priority = 0;
         }
 
+        if (data.cutscenePanel != null)
+        {
+            data.cutscenePanel.SetActive(false);
+        }
 
         ObjectiveManager.Instance.IsTransitioning = false;
     }
