@@ -3158,6 +3158,7 @@ Transform:
   m_Children:
   - {fileID: 40795368}
   - {fileID: 158814703}
+  - {fileID: 1804093396}
   - {fileID: 950863480}
   - {fileID: 5486228312251760260}
   m_Father: {fileID: 1061562367}
@@ -51752,6 +51753,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 1b67b769e28009a45b684aeb487c86e2, type: 3}
+    - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 4031045655
+      objectReference: {fileID: 0}
     - target: {fileID: 4141938610737788504, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.5
@@ -65377,6 +65382,75 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -977963934607911755, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
+--- !u!1001 &991788313
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 74323670}
+    m_Modifications:
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 53.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9020327
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -8.173506e-20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.4316678
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 3.3922558e-19
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 51.147
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3306264946438163920, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_Name
+      value: Second Gate Entry (Arrange) (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3306264946438163920, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_Layer
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 4270181906820626397, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: doorToOpenID
+      value: 00
+      objectReference: {fileID: 0}
+    - target: {fileID: 4270181906820626397, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: puzzleSceneName
+      value: Flowchart-Minigame
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
 --- !u!1 &992391560 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1173775350715887635, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -88185,6 +88259,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4809038522483601467, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
+--- !u!4 &1804093396 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+  m_PrefabInstance: {fileID: 991788313}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1807983773 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2894449020660889087, guid: 79e69dffbe3449c4aaa6c58be4684067, type: 3}
