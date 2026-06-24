@@ -9,7 +9,7 @@ public enum ObjectiveType
     TalkToNPC,
     CollectItem,
     // New Objective Types
-    KillEnemy, 
+    KillEnemy,
     Override,
     CollectTips
 }
@@ -22,8 +22,9 @@ public class ObjectiveData
     public ObjectiveType objectiveType;
     public int targetProgress;
     public bool hasCutscene;
-    
+
     public Animator cutsceneAnimator;
     public CinemachineCamera cutsceneCamera;
     public int currentProgress;
+    public GameObject enemyGroup;
 }

@@ -4,13 +4,12 @@ using UnityEngine.InputSystem;
 
 public class ObjectiveManager : MonoBehaviour
 {
+    [SerializeField] private ObjectiveData[] objectives;
     public static ObjectiveManager Instance;
     public static event Action<ObjectiveData> OnObjectiveChanged;
-
-    [SerializeField] private ObjectiveData[] objectives;
-
     public int CurrentIndex { get; set; } = 0;
 
+    public GameObject enemyGroup;
     public bool IsTransitioning;
 
     public ObjectiveData CurrentObjective =>
@@ -46,7 +45,7 @@ public class ObjectiveManager : MonoBehaviour
             return;
 
         CurrentIndex++;
-    
+
         Debug.Log("Objective Index Now: " + CurrentIndex);
 
         NotifyObjectiveChanged();
@@ -100,8 +99,10 @@ public class ObjectiveManager : MonoBehaviour
 
         OnObjectiveChanged?.Invoke(CurrentObjective);
 
+        ActivateObjectiveContent(CurrentObjective);
+
         SoundManager.PlaySound(SoundType.OBJECTIVE_CHANGE);
-        
+
         if (CurrentObjective.hasCutscene)
         {
             Debug.Log("Play Cutscene");
@@ -109,6 +110,19 @@ public class ObjectiveManager : MonoBehaviour
             CutsceneManager.Instance?.PlayCutscene(CurrentObjective);
         }
     }
+
+    private void ActivateObjectiveContent(ObjectiveData obj)
+    {
+        foreach (var o in objectives)
+        {
+            if (o.enemyGroup != null)
+                o.enemyGroup.SetActive(false);
+        }
+
+        if (obj.enemyGroup != null)
+            obj.enemyGroup.SetActive(true);
+    }
+
 
     // REVISION
 
@@ -134,7 +148,7 @@ public class ObjectiveManager : MonoBehaviour
         }
     }
 
-        public void AddCollectProgress(int amount)
+    public void AddCollectProgress(int amount)
     {
         ObjectiveData objective = CurrentObjective;
 

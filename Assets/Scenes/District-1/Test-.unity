@@ -51617,76 +51617,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4247713185024278794, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
---- !u!1001 &220639547
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 877764524}
-    m_Modifications:
-    - target: {fileID: 3572198470815886778, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_Name
-      value: Armit (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 3572198470815886778, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 32.64
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.82
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 24.54
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8756815013625625600, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-      propertyPath: Target.TrackingTarget
-      value: 
-      objectReference: {fileID: 25478283}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
---- !u!4 &220639548 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
-  m_PrefabInstance: {fileID: 220639547}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &221551548 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1715521641780365699, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -55220,6 +55150,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: COMMUNICATION RELAY PT.1
     objectiveDescription: Find and fix the communication relay.
     objectiveType: 0
@@ -55228,6 +55159,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: OVERRIDE GATE 1
     objectiveDescription: Override the Gate 1 and proceed to the next area.
     objectiveType: 0
@@ -55236,6 +55168,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: NEUTRALIZE ENEMIES
     objectiveDescription: Clear the area of enemies.
     objectiveType: 1
@@ -55244,6 +55177,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 813722259}
     cutsceneCamera: {fileID: 813722260}
     currentProgress: 0
+    enemyGroup: {fileID: 1743370929}
   - objectiveName: KEEP EXPLORING THE MAP
     objectiveDescription: Locate additional booths and memory chips.
     objectiveType: 3
@@ -55252,6 +55186,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 273198059}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: COMMUNICATION RELAY PT.2
     objectiveDescription: Find and fix the communication relay.
     objectiveType: 0
@@ -55260,6 +55195,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: EXPLORE THE MAP
     objectiveDescription: Find the remaining phone booths.
     objectiveType: 3
@@ -55268,6 +55204,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: OVERRIDE GATE 2
     objectiveDescription: Override the Gate 2 and proceed to the next area.
     objectiveType: 0
@@ -55276,6 +55213,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: NEUTRALIZE ENEMIES
     objectiveDescription: Clear the area of enemies.
     objectiveType: 1
@@ -55284,6 +55222,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 1073275753}
   - objectiveName: EXPLORE ONE FINAL TIME
     objectiveDescription: Clear the remaining memory chips.
     objectiveType: 1
@@ -55292,6 +55231,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: OVERRIDE GATE 3
     objectiveDescription: Override the Gate 3 and proceed to the next area.
     objectiveType: 0
@@ -55300,6 +55240,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: NEUTRALIZE ENEMIES
     objectiveDescription: Clear the area of enemies.
     objectiveType: 1
@@ -55308,6 +55249,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: OVERRIDE THE FINAL SYSTEM
     objectiveDescription: Solve the puzzle to proceed to another district.
     objectiveType: 0
@@ -55316,6 +55258,8 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
+  enemyGroup: {fileID: 0}
   IsTransitioning: 0
 --- !u!1 &366435715 stripped
 GameObject:
@@ -58823,46 +58767,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3986562387234559260, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
---- !u!1 &500718937 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 254507007018089113, guid: faab092662270904996facc9b60f01c9, type: 3}
-  m_PrefabInstance: {fileID: 735411527}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &500718939
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 500718937}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.87, y: 0.42, z: 0.49}
-  m_Center: {x: 0.15, y: 0.04, z: -0.39}
---- !u!114 &500718940
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 500718937}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a453382f18c7ab843a5166121da4e0cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
-  enemy: {fileID: 1368864384}
-  enemyHealth: {fileID: 1368864385}
 --- !u!1 &501161446 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6443158556956337022, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -59467,7 +59371,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 420492049817323314, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 453018873332225451, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: objectiveUI
@@ -60149,46 +60053,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 661192940958186705, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
---- !u!1 &521237775 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3362141831096376541, guid: faab092662270904996facc9b60f01c9, type: 3}
-  m_PrefabInstance: {fileID: 735411527}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &521237777
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 521237775}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.28, y: 0.58, z: 0.52}
-  m_Center: {x: 0.61, y: 0, z: 0}
---- !u!114 &521237778
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 521237775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a453382f18c7ab843a5166121da4e0cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
-  enemy: {fileID: 1368864384}
-  enemyHealth: {fileID: 1368864385}
 --- !u!1 &525811630 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6337613392775122702, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -62002,7 +61866,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5725638164236597665, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.11
+      value: 2.1099997
       objectReference: {fileID: 0}
     - target: {fileID: 5725638164236597665, guid: b3c93a197111bb044bbeafec28eb8825, type: 3}
       propertyPath: m_LocalPosition.z
@@ -65756,92 +65620,6 @@ MonoBehaviour:
   interactPanel: {fileID: 1873702469}
   successPanel: {fileID: 1039838678}
   markingObject: {fileID: 0}
---- !u!1001 &735411527
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 877764524}
-    m_Modifications:
-    - target: {fileID: 2331311792092324079, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: damageableLayers.m_Bits
-      value: 2147491840
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 41.02
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.82
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10.94
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6379208687011729737, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_Name
-      value: Igor PREFAB (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 6379208687011729737, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8768730304966569737, guid: faab092662270904996facc9b60f01c9, type: 3}
-      propertyPath: Target.TrackingTarget
-      value: 
-      objectReference: {fileID: 25478283}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 254507007018089113, guid: faab092662270904996facc9b60f01c9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 500718939}
-    - targetCorrespondingSourceObject: {fileID: 254507007018089113, guid: faab092662270904996facc9b60f01c9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 500718940}
-    - targetCorrespondingSourceObject: {fileID: 3362141831096376541, guid: faab092662270904996facc9b60f01c9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 521237777}
-    - targetCorrespondingSourceObject: {fileID: 3362141831096376541, guid: faab092662270904996facc9b60f01c9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 521237778}
-  m_SourcePrefab: {fileID: 100100000, guid: faab092662270904996facc9b60f01c9, type: 3}
---- !u!4 &735411528 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
-  m_PrefabInstance: {fileID: 735411527}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &736011925 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2311833733793885981, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -65960,7 +65738,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.38
+      value: -20.93
       objectReference: {fileID: 0}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -65968,7 +65746,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -55.23
+      value: -68.32
       objectReference: {fileID: 0}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -70003,11 +69781,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1794205439}
-  - {fileID: 735411528}
   - {fileID: 745442266}
   - {fileID: 578365681}
   - {fileID: 2087098906}
-  - {fileID: 220639548}
   - {fileID: 1506320408}
   - {fileID: 1954620363}
   - {fileID: 851881821}
@@ -84105,28 +83881,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5469263957440703635, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
---- !u!114 &1368864384 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2331311792092324079, guid: faab092662270904996facc9b60f01c9, type: 3}
-  m_PrefabInstance: {fileID: 735411527}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a60c2bbf7523ce6429f191f9f5fcd100, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IgorAI
---- !u!114 &1368864385 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6304307474800008000, guid: faab092662270904996facc9b60f01c9, type: 3}
-  m_PrefabInstance: {fileID: 735411527}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26dfec57a324ab64d9d24ed527969a02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
 --- !u!1 &1370680695 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5922045972663253149, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -104844,7 +104598,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -55.60393
+      value: -62.15
       objectReference: {fileID: 0}
     - target: {fileID: 4240472448733869824, guid: 656de86964ee64d499c662f6aae234d2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -107082,7 +106836,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!222 &1405259756904555657
 CanvasRenderer:
   m_ObjectHideFlags: 0
