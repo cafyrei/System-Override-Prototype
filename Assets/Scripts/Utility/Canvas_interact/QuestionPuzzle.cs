@@ -7,6 +7,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     [SerializeField] GameObject boothImage;
     [SerializeField] GameObject[] questionPrefabs;
     [SerializeField] CinemachineCamera cameraLocation;
+    [SerializeField] GameObject[] icons;
 
     // ADDED: Individual booths can now hold their own unique milestone audio clips!
     [Header("Milestone Audio (Optional)")]
@@ -58,7 +59,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             // {
                 if (ui != null)
                 {
-                    ui.Init(this, boothClips); 
+                    ui.Init(this, boothClips);
                 }
             // }
 
@@ -78,6 +79,11 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             isDone = true;
             ObjectiveManager.Instance.AddCollectProgress(1);
             SoundManager.PlaySound(SoundType.CORRECT_ANSWER);
+
+            foreach (var icon in icons)
+            {
+                icon.SetActive(false);
+            }
             CloseQuiz();
         }
         else

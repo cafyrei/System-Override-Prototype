@@ -21,6 +21,8 @@ public class Objective_Checker : MonoBehaviour
     [SerializeField] private GameObject warningPanel;
     [SerializeField] private GameObject interactPanel;
     [SerializeField] private GameObject successPanel;
+    [SerializeField] private GameObject worldIcon;
+    [SerializeField] private GameObject minimapIcon;
 
     [Header("Gate Mark (Gate Only)")]
     [SerializeField] private GameObject markingObject;
@@ -94,6 +96,8 @@ public class Objective_Checker : MonoBehaviour
         if (index < currentIndex)
         {
             if (successPanel != null) successPanel.SetActive(true);
+            if (worldIcon != null) worldIcon.SetActive(false);
+            if (minimapIcon != null) minimapIcon.SetActive(false);
             // if (warningPanel != null) Destroy(warningPanel);
             if (building != null) building.enabled = false;
         }
