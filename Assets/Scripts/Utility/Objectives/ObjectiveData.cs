@@ -11,7 +11,9 @@ public enum ObjectiveType
     // New Objective Types
     KillEnemy,
     Override,
-    CollectTips
+    CollectTips,
+    PlaceDataCore
+
 }
 
 [System.Serializable]
@@ -28,6 +30,6 @@ public class ObjectiveData
     public CinemachineCamera cutsceneCamera;
     public int currentProgress;
     public GameObject enemyGroup;
-    
-    
+
+
 }

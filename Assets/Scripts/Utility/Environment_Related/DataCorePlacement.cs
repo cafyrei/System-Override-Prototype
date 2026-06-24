@@ -17,6 +17,7 @@ public class DataCorePlacement : MonoBehaviour
 
         if (coresInside.Add(core))
         {
+            ObjectiveManager.Instance.AddDataCoreProgress(1);
             powerUI.AddPower(core.Value);
         }
     }
@@ -29,6 +30,7 @@ public class DataCorePlacement : MonoBehaviour
 
         if (coresInside.Remove(core))
         {
+            ObjectiveManager.Instance.AddDataCoreProgress(-1);
             powerUI.AddPower(-core.Value);
         }
     }

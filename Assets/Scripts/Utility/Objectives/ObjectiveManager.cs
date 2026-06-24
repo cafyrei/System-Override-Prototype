@@ -1,16 +1,20 @@
 using UnityEngine;
 using System;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class ObjectiveManager : MonoBehaviour
 {
     [SerializeField] private ObjectiveData[] objectives;
     public static ObjectiveManager Instance;
     public static event Action<ObjectiveData> OnObjectiveChanged;
+
     public int CurrentIndex { get; set; } = 0;
 
     public GameObject enemyGroup;
     public bool IsTransitioning;
+    private HashSet<GameObject> activatedGroups = new();
+
 
     public ObjectiveData CurrentObjective =>
         (objectives != null && objectives.Length > 0 && CurrentIndex < objectives.Length)
@@ -21,13 +25,14 @@ public class ObjectiveManager : MonoBehaviour
     {
         Instance = this;
 
-        if (objectives != null)
+        foreach (var obj in objectives)
         {
-            foreach (var obj in objectives)
-            {
-                if (obj != null)
-                    obj.currentProgress = 0;
-            }
+            if (obj == null) continue;
+
+            obj.currentProgress = 0;
+
+            if (obj.enemyGroup != null)
+                obj.enemyGroup.SetActive(false);
         }
     }
 
@@ -113,23 +118,14 @@ public class ObjectiveManager : MonoBehaviour
 
     private void ActivateObjectiveContent(ObjectiveData obj)
     {
-        foreach (var o in objectives)
+        if (obj.enemyGroup == null)
+            return;
+
+        if (activatedGroups.Add(obj.enemyGroup))
         {
-            if (o.enemyGroup != null && o != obj)
-            {
-                if (HasActiveChildren(o.enemyGroup))
-                {
-                    continue;
-                }
-
-                o.enemyGroup.SetActive(false);
-            }
-        }
-
-        if (obj.enemyGroup != null)
             obj.enemyGroup.SetActive(true);
+        }
     }
-
     private bool HasActiveChildren(GameObject group)
     {
         foreach (Transform child in group.transform)
@@ -183,4 +179,23 @@ public class ObjectiveManager : MonoBehaviour
             NextObjective();
         }
     }
+
+    public void AddDataCoreProgress(int amount)
+    {
+        ObjectiveData objective = CurrentObjective;
+
+        if (objective == null)
+            return;
+
+        if (objective.objectiveType != ObjectiveType.PlaceDataCore)
+            return;
+
+        objective.currentProgress += amount;
+
+        OnObjectiveChanged?.Invoke(objective);
+
+        if (objective.currentProgress >= objective.targetProgress)
+            NextObjective();
+    }
+
 }
