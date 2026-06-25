@@ -22,7 +22,6 @@ public class PowerUI : MonoBehaviour
 
         if (currentPower >= maxPower)
         {
-            statusText.text = "CANNON ONLINE";
             ObjectiveManager.Instance.AddProgress(1);
         }
     }

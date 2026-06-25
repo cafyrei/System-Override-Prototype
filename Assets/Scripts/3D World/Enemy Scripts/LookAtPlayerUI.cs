@@ -7,7 +7,7 @@ public class LookAtPlayerUI : MonoBehaviour
 
     float distanceThreshold = 5f;
     float lerpSpeed = 5f;
-    Vector3 promptSize = new Vector3(0.01f, 0.01f, 0.01f);
+    Vector3 promptSize = new Vector3(0.03f, 0.03f, 0.03f);
 
     RectTransform rectTransform;
 

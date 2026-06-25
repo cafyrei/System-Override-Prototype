@@ -1,6 +1,5 @@
 using UnityEngine;
 using System;
-using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 public class ObjectiveManager : MonoBehaviour
@@ -51,8 +50,6 @@ public class ObjectiveManager : MonoBehaviour
 
         CurrentIndex++;
 
-        Debug.Log("Objective Index Now: " + CurrentIndex);
-
         NotifyObjectiveChanged();
     }
 
@@ -102,6 +99,8 @@ public class ObjectiveManager : MonoBehaviour
         if (CurrentObjective == null)
             return;
 
+        HideAllObjectivePanels();
+
         OnObjectiveChanged?.Invoke(CurrentObjective);
 
         ActivateObjectiveContent(CurrentObjective);
@@ -109,10 +108,18 @@ public class ObjectiveManager : MonoBehaviour
         SoundManager.PlaySound(SoundType.OBJECTIVE_CHANGE);
 
         if (CurrentObjective.hasCutscene)
-        {
-            Debug.Log("Play Cutscene");
-
             CutsceneManager.Instance?.PlayCutscene(CurrentObjective);
+
+    }
+
+    public void HideAllObjectivePanels()
+    {
+        foreach (var obj in objectives)
+        {
+            if (obj != null && obj.objectivePanel != null)
+            {
+                obj.objectivePanel.SetActive(false);
+            }
         }
     }
 
@@ -125,15 +132,6 @@ public class ObjectiveManager : MonoBehaviour
         {
             obj.enemyGroup.SetActive(true);
         }
-    }
-    private bool HasActiveChildren(GameObject group)
-    {
-        foreach (Transform child in group.transform)
-        {
-            if (child.gameObject.activeSelf)
-                return true;
-        }
-        return false;
     }
 
     public void AddEnemyProgress(int amount)

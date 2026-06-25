@@ -21,7 +21,7 @@ public class CannonController : MonoBehaviour, IInteractable
     [SerializeField] private int bullets;
     [SerializeField] private float shootForce = 50f;
     [SerializeField] private float cannonballMass = 1f;
-    [SerializeField] private float fireRate = 1.5f; // Time in seconds between shots
+    [SerializeField] private float fireRate = 1.5f;
 
     [Header("Trajectory Settings")]
     [SerializeField] private int resolution = 30;
@@ -34,7 +34,7 @@ public class CannonController : MonoBehaviour, IInteractable
 
     private float currentPitch = 0f;
     private float currentYaw = 0f;
-    private float nextFireTime = 0f; // Tracks when the cannon can fire next
+    private float nextFireTime = 0f; 
 
     void Start()
     {

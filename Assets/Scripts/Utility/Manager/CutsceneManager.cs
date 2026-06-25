@@ -17,8 +17,6 @@ public class CutsceneManager : MonoBehaviour
         if (!data.hasCutscene) return;
 
         StartCoroutine(PlayRoutine(data));
-
-        Debug.Log($"Setting {data.cutsceneCamera.name} priority to 0");
     }
 
     private IEnumerator PlayRoutine(ObjectiveData data)
@@ -32,11 +30,9 @@ public class CutsceneManager : MonoBehaviour
             data.cutsceneCamera.Priority = 20;
 
         if (data.cutsceneAnimator != null)
-        {
             data.cutsceneAnimator.SetTrigger("PlayCutscene");
-        }
 
-        yield return new WaitForSeconds(delayBeforeShowingPanel);
+        yield return new WaitForSeconds(data.delayBeforeShowingPanel);
 
         if (data.cutscenePanel != null)
         {
@@ -44,17 +40,16 @@ public class CutsceneManager : MonoBehaviour
             SoundManager.PlaySound(SoundType.TEXT_SHOW_SFX);
         }
 
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(data.cutsceneDuration);
 
         if (data.cutsceneCamera != null)
-        {
             data.cutsceneCamera.Priority = 0;
-        }
 
         if (data.cutscenePanel != null)
-        {
             data.cutscenePanel.SetActive(false);
-        }
+
+        if (data.hasObjectivePanel && data.objectivePanel != null)
+            data.objectivePanel.SetActive(true);
 
         ObjectiveManager.Instance.IsTransitioning = false;
         CanvasManager.Instance.SetCanvasState(true);
