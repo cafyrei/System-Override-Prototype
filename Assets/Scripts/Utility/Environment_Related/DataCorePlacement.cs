@@ -1,26 +1,37 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class DataCorePlacement : MonoBehaviour
 {
-    [Header("Settings")]
     [SerializeField] private string requiredCoreID;
-    [SerializeField] private bool isFilled;
+    [SerializeField] private PowerUI powerUI;
+
+    private HashSet<DataCore> coresInside = new();
 
     private void OnTriggerEnter(Collider other)
     {
-        if (isFilled) return;
-
         DataCore core = other.GetComponent<DataCore>();
 
-        if (core != null && core.CoreID == requiredCoreID)
+        if (core == null) return;
+        if (core.CoreID != requiredCoreID) return;
+
+        if (coresInside.Add(core))
         {
-            isFilled = true;
+            ObjectiveManager.Instance.AddDataCoreProgress(1);
+            powerUI.AddPower(core.Value);
+        }
+    }
 
-            core.transform.position = transform.position;
-            core.transform.rotation = transform.rotation;
+    private void OnTriggerExit(Collider other)
+    {
+        DataCore core = other.GetComponent<DataCore>();
 
-            Debug.Log("Correct Data Core inserted!");
+        if (core == null) return;
 
+        if (coresInside.Remove(core))
+        {
+            ObjectiveManager.Instance.AddDataCoreProgress(-1);
+            powerUI.AddPower(-core.Value);
         }
     }
 }

@@ -23,6 +23,7 @@ public class CutsceneManager : MonoBehaviour
 
     private IEnumerator PlayRoutine(ObjectiveData data)
     {
+        CanvasManager.Instance.SetCanvasState(false);
         yield return new WaitForSeconds(1f);
 
         ObjectiveManager.Instance.IsTransitioning = true;
@@ -56,5 +57,6 @@ public class CutsceneManager : MonoBehaviour
         }
 
         ObjectiveManager.Instance.IsTransitioning = false;
+        CanvasManager.Instance.SetCanvasState(true);
     }
 }
