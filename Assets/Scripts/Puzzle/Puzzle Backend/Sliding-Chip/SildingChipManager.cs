@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class SildingChipManager : MonoBehaviour
 {
@@ -57,31 +58,16 @@ public class SildingChipManager : MonoBehaviour
     public void PuzzleFinished()
     {
         if (isPuzzleFinished) return;
-
-        // Set this immediately so Update cannot call this repeatedly.
         isPuzzleFinished = true;
 
-        Debug.Log("Sliding chip puzzle finished.");
-
-        // Do NOT call GameResultBus.Win().
-        // This puzzle should not advance the objective.
 
         if (!string.IsNullOrEmpty(PuzzleSession.doorToOpenID))
         {
             DoorRegistry.OpenDoor(PuzzleSession.doorToOpenID);
         }
-        else
-        {
-            Debug.LogWarning("PuzzleSession.doorToOpenID is empty.");
-        }
-
         if (CanvasManager.Instance != null)
         {
             CanvasManager.Instance.SetCanvasState(true);
-        }
-        else
-        {
-            Debug.LogWarning("CanvasManager.Instance is null.");
         }
 
         if (player != null)
@@ -89,28 +75,21 @@ public class SildingChipManager : MonoBehaviour
             player.SetMovementState(true);
             player.isInPuzzle = false;
         }
-        else
-        {
-            Debug.LogWarning("PlayerMovement not found.");
-        }
 
         string sceneName = gameObject.scene.name;
-        Debug.Log("Unloading puzzle scene: " + sceneName);
 
-        if (transition != null)
-        {
-            transition.UnloadScene(sceneName);
+        StartCoroutine(UnloadSceneAsync(sceneName));
+    }
 
-            if (gameObject.scene.isLoaded)
-            {
-                Debug.LogWarning("Scene " + sceneName + " is still loaded after transition.UnloadScene().");
-                SceneManager.UnloadSceneAsync(sceneName);
-            }
-        }
-        else
+    IEnumerator UnloadSceneAsync(string sceneName)
+    {
+        yield return new WaitForSecondsRealtime(1f);
+
+        AsyncOperation asyncUnload = SceneManager.UnloadSceneAsync(sceneName);
+        
+        while (!asyncUnload.isDone)
         {
-            Debug.LogWarning("SceneTransition not found. Using fallback unload.");
-            SceneManager.UnloadSceneAsync(sceneName);
+            yield return null;
         }
     }
 }
