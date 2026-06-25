@@ -2562,7 +2562,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1478292576955146283}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbf469db58e4b1749b0f27e1561306cc, type: 3}
   m_Name: 
@@ -2772,7 +2772,7 @@ RectTransform:
   m_GameObject: {fileID: 1867410236336211382}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -368}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3764122255050286591}
@@ -2810,7 +2810,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e81a78e7a06e65f4d80899a97d6d158b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1b67b769e28009a45b684aeb487c86e2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4637,7 +4637,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4031045655
+    m_Bits: 4064600087
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -6659,7 +6659,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000030517578}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3728316893901060220
@@ -12664,6 +12664,10 @@ PrefabInstance:
     - target: {fileID: 3156961182447154346, guid: 7861075113bef5e45a39c9146c5df498, type: 3}
       propertyPath: pullLayer.m_Bits
       value: 536870912
+      objectReference: {fileID: 0}
+    - target: {fileID: 3535599154773585275, guid: 7861075113bef5e45a39c9146c5df498, type: 3}
+      propertyPath: carriableLayer.m_Bits
+      value: 33554432
       objectReference: {fileID: 0}
     - target: {fileID: 5927935215672566382, guid: 7861075113bef5e45a39c9146c5df498, type: 3}
       propertyPath: input

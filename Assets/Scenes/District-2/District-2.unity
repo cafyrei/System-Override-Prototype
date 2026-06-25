@@ -7211,6 +7211,9 @@ MonoBehaviour:
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}
   successPanel: {fileID: 0}
+  worldIcon: {fileID: 0}
+  minimapIcon: {fileID: 0}
+  relayAnimator: {fileID: 0}
   markingObject: {fileID: 1521064950}
 --- !u!64 &327274654
 MeshCollider:
@@ -7256,6 +7259,104 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7000808711745135705, guid: 43575767d2b29eb45a331058413ffdbd, type: 3}
+--- !u!1 &328833448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 328833451}
+  - component: {fileID: 328833450}
+  - component: {fileID: 328833449}
+  m_Layer: 15
+  m_Name: GameStartCutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!95 &328833449
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 328833448}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e111e24925bf38646b4bafe551def3b3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &328833450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 328833448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 0
+    m_Value: 50
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 40
+    OrthographicSize: 10
+    NearClipPlane: 0.1
+    FarClipPlane: 5000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &328833451
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 328833448}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 182.6, y: 17.3, z: 7.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &332312563
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8188,33 +8289,41 @@ MonoBehaviour:
     objectiveType: 4
     targetProgress: 6
     hasCutscene: 0
-    cutsceneAnimator: {fileID: 0}
-    cutsceneCamera: {fileID: 0}
+    cutsceneAnimator: {fileID: 328833449}
+    cutscenePanel: {fileID: 0}
+    cutsceneCamera: {fileID: 328833450}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: BREACH GATE
     objectiveDescription: Override the Gate and proceed to the next sector.
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: RESTORE COMMUNICATION
     objectiveDescription: Find and restore the communication relay
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: OBTAIN MEMORY CHIPS
     objectiveDescription: Find a memory chip before the next gate
     objectiveType: 6
     targetProgress: 1
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: OVERRIDE GATE
     objectiveDescription: Override the Gate to proceed to the next sector of the
       district
@@ -8222,8 +8331,10 @@ MonoBehaviour:
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: CONNECTING COMMUNICATIONS
     objectiveDescription: Restore the communication relay to connect from the previous
       one
@@ -8231,56 +8342,71 @@ MonoBehaviour:
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: OPEN GATE
     objectiveDescription: Override and Proceed to the next sector
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: FINALIZE COMMUNICATION
     objectiveDescription: Access the last communication relay
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: RECORD LOGS
     objectiveDescription: Look for remaining memory chips
     objectiveType: 6
     targetProgress: 1
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: FINAL GATE
     objectiveDescription: Breach the final gate and head towards the end
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: FINALIZE MEMORY CHIPS
     objectiveDescription: Complete the memory chips
     objectiveType: 6
     targetProgress: 3
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
   - objectiveName: INFINITE CYCLE BREACH
     objectiveDescription: Solve the FINAL Puzzle and Cleanse the City
     objectiveType: 0
     targetProgress: 0
     hasCutscene: 0
     cutsceneAnimator: {fileID: 0}
+    cutscenePanel: {fileID: 0}
     cutsceneCamera: {fileID: 0}
     currentProgress: 0
+    enemyGroup: {fileID: 0}
+  enemyGroup: {fileID: 0}
   IsTransitioning: 0
 --- !u!64 &366300714
 MeshCollider:
@@ -9285,6 +9411,10 @@ MonoBehaviour:
   - name: INCORRECT_ANSWER
     sounds: []
   - name: OBJECTIVE_CHANGE
+    sounds: []
+  - name: CANNON_SFX
+    sounds: []
+  - name: TEXT_SHOW_SFX
     sounds: []
   - name: AYLIT_SHOOT
     sounds: []
@@ -13782,6 +13912,9 @@ MonoBehaviour:
   warningPanel: {fileID: 224030750}
   interactPanel: {fileID: 224030751}
   successPanel: {fileID: 224030749}
+  worldIcon: {fileID: 0}
+  minimapIcon: {fileID: 0}
+  relayAnimator: {fileID: 0}
   markingObject: {fileID: 0}
 --- !u!64 &575237200
 MeshCollider:
@@ -17406,6 +17539,9 @@ MonoBehaviour:
   warningPanel: {fileID: 693705193462386605}
   interactPanel: {fileID: 693705193462386606}
   successPanel: {fileID: 693705193462386604}
+  worldIcon: {fileID: 0}
+  minimapIcon: {fileID: 0}
+  relayAnimator: {fileID: 0}
   markingObject: {fileID: 0}
 --- !u!64 &736175613
 MeshCollider:
@@ -18140,6 +18276,9 @@ MonoBehaviour:
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}
   successPanel: {fileID: 0}
+  worldIcon: {fileID: 0}
+  minimapIcon: {fileID: 0}
+  relayAnimator: {fileID: 0}
   markingObject: {fileID: 40795363}
 --- !u!64 &757761469
 MeshCollider:
@@ -28489,6 +28628,9 @@ MonoBehaviour:
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}
   successPanel: {fileID: 0}
+  worldIcon: {fileID: 0}
+  minimapIcon: {fileID: 0}
+  relayAnimator: {fileID: 0}
   markingObject: {fileID: 950863475}
 --- !u!64 &1230276743
 MeshCollider:
@@ -33290,6 +33432,9 @@ MonoBehaviour:
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}
   successPanel: {fileID: 0}
+  worldIcon: {fileID: 0}
+  minimapIcon: {fileID: 0}
+  relayAnimator: {fileID: 0}
   markingObject: {fileID: 1089244023}
 --- !u!64 &1453781139
 MeshCollider:
@@ -45029,6 +45174,9 @@ MonoBehaviour:
   warningPanel: {fileID: 1965188546}
   interactPanel: {fileID: 1965188547}
   successPanel: {fileID: 1965188545}
+  worldIcon: {fileID: 0}
+  minimapIcon: {fileID: 0}
+  relayAnimator: {fileID: 0}
   markingObject: {fileID: 0}
 --- !u!64 &1987228620
 MeshCollider:
@@ -46178,6 +46326,9 @@ MonoBehaviour:
   warningPanel: {fileID: 0}
   interactPanel: {fileID: 0}
   successPanel: {fileID: 0}
+  worldIcon: {fileID: 0}
+  minimapIcon: {fileID: 0}
+  relayAnimator: {fileID: 0}
   markingObject: {fileID: 0}
 --- !u!64 &2026284889
 MeshCollider:
@@ -75652,3 +75803,4 @@ SceneRoots:
   - {fileID: 980285176700563586}
   - {fileID: 1920290426}
   - {fileID: 562904264}
+  - {fileID: 328833451}

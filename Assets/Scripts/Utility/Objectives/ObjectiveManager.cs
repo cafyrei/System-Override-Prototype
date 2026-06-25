@@ -115,16 +115,30 @@ public class ObjectiveManager : MonoBehaviour
     {
         foreach (var o in objectives)
         {
-            if (o.enemyGroup != null)
+            if (o.enemyGroup != null && o != obj)
+            {
+                if (HasActiveChildren(o.enemyGroup))
+                {
+                    continue;
+                }
+
                 o.enemyGroup.SetActive(false);
+            }
         }
 
         if (obj.enemyGroup != null)
             obj.enemyGroup.SetActive(true);
     }
 
-
-    // REVISION
+    private bool HasActiveChildren(GameObject group)
+    {
+        foreach (Transform child in group.transform)
+        {
+            if (child.gameObject.activeSelf)
+                return true;
+        }
+        return false;
+    }
 
     public void AddEnemyProgress(int amount)
     {
