@@ -2401,8 +2401,6 @@ GameObject:
   - component: {fileID: 1858425840}
   - component: {fileID: 1858425839}
   - component: {fileID: 1858425838}
-  - component: {fileID: 1858425837}
-  - component: {fileID: 1858425836}
   m_Layer: 5
   m_Name: Line-Block
   m_TagString: Untagged
@@ -2429,36 +2427,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 0.5}
---- !u!114 &1858425836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1858425834}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4d8fccc84214ba46bc4027754591824, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  value: while
-  id: 0
---- !u!114 &1858425837
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1858425834}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9083c95950549d4d9b1f4f69ceb6829, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DragDropPuzzleArrange
-  canvas: {fileID: 0}
-  draggingCursor: {fileID: 2800000, guid: 46ee256e01dbaa14d97c2772d2760bb8, type: 3}
-  defaultCursor: {fileID: 2800000, guid: 4b7c675e975801c41a0efea626f892e0, type: 3}
-  cursorHotspot: {x: 0, y: 0}
 --- !u!225 &1858425838
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -2739,7 +2707,6 @@ GameObject:
   - component: {fileID: 2597502341804119739}
   - component: {fileID: 9219879486274061918}
   - component: {fileID: 156966010483482902}
-  - component: {fileID: 6329783922609448773}
   m_Layer: 5
   m_Name: Item-Slot
   m_TagString: Untagged
@@ -2959,20 +2926,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &3585316471049172879
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9166802298427697881}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4d8fccc84214ba46bc4027754591824, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  value: district_init
-  id: 0
 --- !u!224 &3712328530589236366
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2992,24 +2945,6 @@ RectTransform:
   m_AnchoredPosition: {x: -60, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &3920434604226604911
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6652704517187947978}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c88d88eb5002cd4a82c7eea9b38ec89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemSlotPuzzle1
-  placeholderImage: {fileID: 0}
-  answerEvaluationImage: {fileID: 0}
-  correctAnswer: district_init
-  correctColor: {r: 0, g: 1, b: 0, a: 1}
-  wrongColor: {r: 1, g: 0, b: 0, a: 1}
-  defaultColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!222 &3948649388644943387
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3181,24 +3116,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6329783922609448773
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1181951062427006449}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c88d88eb5002cd4a82c7eea9b38ec89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemSlotPuzzle1
-  placeholderImage: {fileID: 0}
-  answerEvaluationImage: {fileID: 0}
-  correctAnswer: while
-  correctColor: {r: 0, g: 1, b: 0, a: 1}
-  wrongColor: {r: 1, g: 0, b: 0, a: 1}
-  defaultColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &6437129916028157592
 GameObject:
   m_ObjectHideFlags: 0
@@ -3229,7 +3146,6 @@ GameObject:
   - component: {fileID: 5059066815883309638}
   - component: {fileID: 3948649388644943387}
   - component: {fileID: 2441975874270697345}
-  - component: {fileID: 3920434604226604911}
   m_Layer: 5
   m_Name: Item-Slot
   m_TagString: Untagged
@@ -3380,22 +3296,6 @@ MonoBehaviour:
   correctColor: {r: 0, g: 1, b: 0, a: 1}
   wrongColor: {r: 1, g: 0, b: 0, a: 1}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
---- !u!114 &7988660810446827560
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9166802298427697881}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9083c95950549d4d9b1f4f69ceb6829, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DragDropPuzzleArrange
-  canvas: {fileID: 0}
-  draggingCursor: {fileID: 2800000, guid: 46ee256e01dbaa14d97c2772d2760bb8, type: 3}
-  defaultCursor: {fileID: 2800000, guid: 4b7c675e975801c41a0efea626f892e0, type: 3}
-  cursorHotspot: {x: 0, y: 0}
 --- !u!222 &8264069305122022966
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3471,8 +3371,6 @@ GameObject:
   - component: {fileID: 8264069305122022966}
   - component: {fileID: 6713751557212084667}
   - component: {fileID: 2150088043821860690}
-  - component: {fileID: 7988660810446827560}
-  - component: {fileID: 3585316471049172879}
   m_Layer: 5
   m_Name: Line-Block
   m_TagString: Untagged

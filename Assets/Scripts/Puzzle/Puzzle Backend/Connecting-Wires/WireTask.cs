@@ -173,8 +173,9 @@ public class WireTask : MonoBehaviour
 
         if (successfulConnections >= leftWires.Count)
         {
-            GameResultBus.Win();
+            // GameResultBus.Win();
             CanvasManager.Instance.SetCanvasState(true);
+            ObjectiveManager.Instance.NextObjective();
             player.SetMovementState(true);
             player.isInPuzzle = false;
             string sceneName = gameObject.scene.name;

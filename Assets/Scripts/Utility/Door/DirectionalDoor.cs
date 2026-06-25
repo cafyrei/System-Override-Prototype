@@ -86,6 +86,7 @@ public class DirectionalDoor : MonoBehaviour
     IEnumerator MoveDoor()
     {
         isMoving = true;
+        Debug.Log("MOVINGGGG");
 
         Vector3 start = transform.position;
         Vector3 end = isOpen ? closedPosition : targetPosition;

@@ -77,7 +77,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
         if (isCorrect)
         {
             isDone = true;
-            ObjectiveManager.Instance.AddCollectProgress(1);
+            ObjectiveManager.Instance.AddPhoneBoothProgress(1);
             SoundManager.PlaySound(SoundType.CORRECT_ANSWER);
 
             foreach (var icon in icons)
