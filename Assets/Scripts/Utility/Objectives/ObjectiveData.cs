@@ -12,7 +12,8 @@ public enum ObjectiveType
     KillEnemy,
     Override,
     CollectTips,
-    PlaceDataCore
+    PlaceDataCore,
+    PhoneBooths
 
 }
 

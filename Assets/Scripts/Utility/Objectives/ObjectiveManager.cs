@@ -7,6 +7,8 @@ public class ObjectiveManager : MonoBehaviour
     [SerializeField] private ObjectiveData[] objectives;
     public static ObjectiveManager Instance;
     public static event Action<ObjectiveData> OnObjectiveChanged;
+    public int tipsCollected;
+    public int boothsAnswered;
 
     public int CurrentIndex { get; set; } = 0;
 
@@ -37,6 +39,8 @@ public class ObjectiveManager : MonoBehaviour
 
     private void Start()
     {
+        tipsCollected = 0;
+        boothsAnswered = 0;
         NotifyObjectiveChanged();
     }
 
@@ -103,6 +107,9 @@ public class ObjectiveManager : MonoBehaviour
 
         OnObjectiveChanged?.Invoke(CurrentObjective);
 
+        if (CurrentObjective.objectiveType == ObjectiveType.CollectTips) AddCollectProgress(0);
+        if (CurrentObjective.objectiveType == ObjectiveType.PhoneBooths) AddPhoneBoothProgress(0);
+
         ActivateObjectiveContent(CurrentObjective);
 
         SoundManager.PlaySound(SoundType.OBJECTIVE_CHANGE);
@@ -158,6 +165,7 @@ public class ObjectiveManager : MonoBehaviour
 
     public void AddCollectProgress(int amount)
     {
+        tipsCollected += amount;
         ObjectiveData objective = CurrentObjective;
 
         if (objective == null)
@@ -168,7 +176,40 @@ public class ObjectiveManager : MonoBehaviour
         if (objective.currentProgress >= objective.targetProgress)
             return;
 
-        objective.currentProgress += amount;
+        objective.currentProgress = tipsCollected;
+        
+        if (objective.currentProgress > objective.targetProgress)
+        {
+            objective.currentProgress = objective.targetProgress;
+        }
+
+        OnObjectiveChanged?.Invoke(objective);
+
+        if (objective.currentProgress >= objective.targetProgress)
+        {
+            NextObjective();
+        }
+    }
+
+        public void AddPhoneBoothProgress(int amount)
+    {
+        boothsAnswered += amount;
+        ObjectiveData objective = CurrentObjective;
+
+        if (objective == null)
+            return;
+
+        if (objective.objectiveType != ObjectiveType.PhoneBooths) return;
+
+        if (objective.currentProgress >= objective.targetProgress)
+            return;
+
+        objective.currentProgress = boothsAnswered;
+        
+        if (objective.currentProgress > objective.targetProgress)
+        {
+            objective.currentProgress = objective.targetProgress;
+        }
 
         OnObjectiveChanged?.Invoke(objective);
 

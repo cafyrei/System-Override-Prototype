@@ -47,7 +47,7 @@ public class FinalPuzzleChecker : MonoBehaviour
 
         if (player != null)
         {
-            player.SetMovementState(false);
+            player.SetMovementState(false, 0f);
             player.isInPuzzle = true;
         }
 
