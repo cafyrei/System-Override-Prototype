@@ -53,7 +53,6 @@ public class EnemyCounterManager : MonoBehaviour
         if (remainingIgor <= 0)
         {
             if (isDone) return;
-            Debug.Log("youre in here bitchass");
             player.SetMovementState(false, 0f);
             cinemachineCamera.Priority = 20;
             CanvasManager.Instance.SetCanvasState(false);

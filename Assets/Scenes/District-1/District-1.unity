@@ -49783,7 +49783,7 @@ MonoBehaviour:
     objectiveName: LOCATE THE DATA_CORES
     objectiveDescription: Load the repository to charge the Cannon
     objectiveType: 7
-    targetProgress: 5
+    targetProgress: 6
     hasObjectivePanel: 1
     objectivePanel: {fileID: 812840021}
     currentProgress: 0
@@ -103476,6 +103476,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -7862330219820872564, guid: a5c07e2cce6be4c409d5d33defc44477, type: 3}
+      propertyPath: bullets
+      value: 99
+      objectReference: {fileID: 0}
+    - target: {fileID: -7862330219820872564, guid: a5c07e2cce6be4c409d5d33defc44477, type: 3}
       propertyPath: challengeTrigger
       value: 
       objectReference: {fileID: 127340822}
@@ -109563,7 +109567,7 @@ GameObject:
   - component: {fileID: 5893420377305423411}
   - component: {fileID: 400435825033847276}
   - component: {fileID: 8902811622586446114}
-  m_Layer: 0
+  m_Layer: 28
   m_Name: ' FINAL Puzzle Entry (Arrange In Order)'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -110467,6 +110471,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Second Gate Entry (Arrange)
       objectReference: {fileID: 0}
+    - target: {fileID: 3306264946438163920, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_Layer
+      value: 28
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110725,10 +110733,10 @@ RectTransform:
   - {fileID: 8422338949003694926}
   - {fileID: 8135064467087821286}
   - {fileID: 1606066533}
-  - {fileID: 1960659125}
   - {fileID: 598892762}
   - {fileID: 812840022}
   - {fileID: 1834406848}
+  - {fileID: 1960659125}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

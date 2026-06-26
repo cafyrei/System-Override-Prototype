@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class FinalPuzzleChecker : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class FinalPuzzleChecker : MonoBehaviour
 
     [Header("Panel for Completing District")]
     [SerializeField] private GameObject panel;
+    // ADD CAMERA HERE
 
     private void OnEnable()
     {
@@ -39,6 +41,8 @@ public class FinalPuzzleChecker : MonoBehaviour
 
         hasCompletedDistrict = true;
 
+        StartCoroutine(WaitSeconds());
+
         ShowPanel();
 
         int districtNumber = PlayerPrefs.GetInt("districtNumber");
@@ -47,7 +51,7 @@ public class FinalPuzzleChecker : MonoBehaviour
 
         if (player != null)
         {
-            player.SetMovementState(false, 0f);
+            player.SetMovementState(false, 1f);
             player.isInPuzzle = true;
         }
 
@@ -59,6 +63,7 @@ public class FinalPuzzleChecker : MonoBehaviour
     {
         if (panel != null)
         {
+            CanvasManager.Instance.SetCanvasState(false);
             panel.SetActive(true);
         }
     }
@@ -79,5 +84,10 @@ public class FinalPuzzleChecker : MonoBehaviour
     {
         LoadingScreen.Instance.SwitchToScene("Main_Menu");
         // SceneManager.LoadScene("Main_Menu");
+    }
+
+    IEnumerator WaitSeconds()
+    {
+        yield return new WaitForSeconds(1.5f);
     }
 }
