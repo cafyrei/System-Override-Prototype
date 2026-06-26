@@ -113,10 +113,13 @@ public class QuizManager : MonoBehaviour
             string currentPuzzleSceneName = gameObject.scene.name;
             Debug.Log($"[QuizManager] Player failed puzzle. Requesting safe reload for: {currentPuzzleSceneName}");
 
+            CanvasManager.Instance.SetCanvasState(false);
+
             SceneTransition transition = FindAnyObjectByType<SceneTransition>();
             if (transition != null)
             {
                 Debug.Log("Proper Restart");
+                CanvasManager.Instance.SetCanvasState(false);
                 transition.RestartPuzzleScene(currentPuzzleSceneName);
             }
             else

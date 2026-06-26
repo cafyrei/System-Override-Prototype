@@ -30,6 +30,7 @@ public class PauseMenu : MonoBehaviour
     [Header("HUD")]
     [SerializeField] private GameObject playerUI;
     [SerializeField] private GameObject objectiveUI;
+    [SerializeField] private GameObject progressBar;
 
     [Header("Pause Camera")]
     [SerializeField] private CinemachineCamera pauseCam;
@@ -187,6 +188,7 @@ public class PauseMenu : MonoBehaviour
 
         playerUI.SetActive(false);
         objectiveUI.SetActive(false);
+        progressBar.SetActive(false);
 
         player.SetMovementState(false);
     }
@@ -203,6 +205,7 @@ public class PauseMenu : MonoBehaviour
 
         playerUI.SetActive(true);
         objectiveUI.SetActive(true);
+        progressBar.SetActive(true);
 
         // SetCursor(false);
         player.SetMovementState(true);
@@ -306,6 +309,7 @@ public class PauseMenu : MonoBehaviour
 
         playerUI.SetActive(false);
         objectiveUI.SetActive(false);
+        progressBar.SetActive(false);
 
         pauseCam.Priority = 100;
 
