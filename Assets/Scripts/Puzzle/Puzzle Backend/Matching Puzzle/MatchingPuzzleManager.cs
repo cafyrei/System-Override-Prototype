@@ -44,6 +44,7 @@ public class MatchingPuzzleManager : MonoBehaviour
 
         if (isPuzzleSolved)
         {
+            ObjectiveManager.Instance.NextObjective();
             SpawnPrefab();
             isFinished = true;
         }

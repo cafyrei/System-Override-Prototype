@@ -4,7 +4,8 @@ using System.Collections.Generic;
 
 public class ObjectiveManager : MonoBehaviour
 {
-    [SerializeField] private ObjectiveData[] objectives;
+    private DistrictProgress districtProgress;
+    [SerializeField] public ObjectiveData[] objectives;
     public static ObjectiveManager Instance;
     public static event Action<ObjectiveData> OnObjectiveChanged;
     public int tipsCollected;
@@ -41,6 +42,8 @@ public class ObjectiveManager : MonoBehaviour
     {
         tipsCollected = 0;
         boothsAnswered = 0;
+
+        districtProgress = FindAnyObjectByType<DistrictProgress>();
         NotifyObjectiveChanged();
     }
 
@@ -109,6 +112,8 @@ public class ObjectiveManager : MonoBehaviour
 
         if (CurrentObjective.objectiveType == ObjectiveType.CollectTips) AddCollectProgress(0);
         if (CurrentObjective.objectiveType == ObjectiveType.PhoneBooths) AddPhoneBoothProgress(0);
+
+        districtProgress.AddIntegrityProgress();
 
         ActivateObjectiveContent(CurrentObjective);
 
