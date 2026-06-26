@@ -41,22 +41,7 @@ public class FinalPuzzleChecker : MonoBehaviour
 
         hasCompletedDistrict = true;
 
-        StartCoroutine(WaitSeconds());
-
-        ShowPanel();
-
-        int districtNumber = PlayerPrefs.GetInt("districtNumber");
-        PlayerPrefs.SetInt("districtNumber", districtNumber + 1);
-        PlayerPrefs.Save();
-
-        if (player != null)
-        {
-            player.SetMovementState(false, 1f);
-            player.isInPuzzle = true;
-        }
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        StartCoroutine(LoadCompletionPanel());
     }
 
     public void ShowPanel()
@@ -86,8 +71,25 @@ public class FinalPuzzleChecker : MonoBehaviour
         // SceneManager.LoadScene("Main_Menu");
     }
 
-    IEnumerator WaitSeconds()
+    IEnumerator LoadCompletionPanel()
     {
         yield return new WaitForSeconds(1.5f);
+
+        int districtNumber = PlayerPrefs.GetInt("districtNumber");
+        PlayerPrefs.SetInt("districtNumber", districtNumber + 1);
+        PlayerPrefs.Save();
+
+        if (player != null)
+        {
+            player.SetMovementState(false);
+            player.isInPuzzle = true;
+        }
+
+        // Cursor.lockState = CursorLockMode.None;
+        // Cursor.visible = true;
+
+        ShowPanel();
+
+        Time.timeScale = 0f;
     }
 }
