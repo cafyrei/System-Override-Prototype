@@ -22,6 +22,8 @@ public class CutsceneManager : MonoBehaviour
     private IEnumerator PlayRoutine(ObjectiveData data)
     {
         CanvasManager.Instance.SetCanvasState(false);
+
+        Debug.Log("CANVAS TURNED OFF");
         yield return new WaitForSeconds(1f);
 
         ObjectiveManager.Instance.IsTransitioning = true;
@@ -49,7 +51,10 @@ public class CutsceneManager : MonoBehaviour
             data.cutscenePanel.SetActive(false);
 
         if (data.hasObjectivePanel && data.objectivePanel != null)
+        {
             data.objectivePanel.SetActive(true);
+            Debug.Log("furu juuden");
+        }
 
         ObjectiveManager.Instance.IsTransitioning = false;
         CanvasManager.Instance.SetCanvasState(true);

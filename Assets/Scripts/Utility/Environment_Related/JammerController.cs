@@ -7,10 +7,13 @@ public class JammerController : MonoBehaviour, IInteractable
     [SerializeField] private Transform pivotPoint;
     [SerializeField] private CinemachineCamera cannonAimCamera;
     [SerializeField] private GameObject overridePanel;
+    [SerializeField] private GameObject interactPanel;
+    [SerializeField] private GameObject lowPowerPanel;
     [SerializeField] private OverrideEmitter overrideEmitter;
+    [SerializeField] private DataCorePlacement dataCore;
 
     [Header("Movement")]
-    [SerializeField] private float rotationSpeed = 30f;
+    [SerializeField] private float rotationSpeed = 10f;
     [SerializeField] private float minPitch = -10f;
     [SerializeField] private float maxPitch = 30f;
 
@@ -22,26 +25,31 @@ public class JammerController : MonoBehaviour, IInteractable
 
     private float currentPitch;
 
-    void Start()
+    private void Start()
     {
         if (overridePanel != null)
             overridePanel.SetActive(false);
+
+        UpdatePanels();
 
         currentPitch = pivotPoint.localEulerAngles.x;
     }
 
     public void Interact()
     {
+        if (dataCore == null || dataCore.dataCoreLoad < 100)
+            return;
+
         if (isBeingUsed || exitLocked)
             return;
 
         GameObject player = GameObject.FindWithTag("Player");
 
         if (player != null)
-            EnterCannon(player);
+            EnterJammer(player);
     }
 
-    void EnterCannon(GameObject player)
+    private void EnterJammer(GameObject player)
     {
         CanvasManager.Instance.SetCanvasState(false);
 
@@ -60,7 +68,7 @@ public class JammerController : MonoBehaviour, IInteractable
         exitLocked = false;
     }
 
-    void ExitCannon()
+    private void ExitJammer()
     {
         isBeingUsed = false;
         exitLocked = true;
@@ -80,8 +88,13 @@ public class JammerController : MonoBehaviour, IInteractable
         currentPlayerInput = null;
     }
 
-    void Update()
+    private void Update()
     {
+        UpdatePanels();
+
+        if (dataCore == null || dataCore.dataCoreLoad < 100)
+            return;
+
         if (exitLocked)
         {
             GameObject player = GameObject.FindWithTag("Player");
@@ -100,7 +113,8 @@ public class JammerController : MonoBehaviour, IInteractable
         if (!isBeingUsed || currentPlayerInput == null)
             return;
 
-        if (overridePanel.activeSelf)
+        // Override UI is open
+        if (overridePanel != null && overridePanel.activeSelf)
         {
             if (currentPlayerInput.Ability2Tap)
             {
@@ -114,7 +128,7 @@ public class JammerController : MonoBehaviour, IInteractable
 
         if (currentPlayerInput.InteractTap || currentPlayerInput.EscapeTap)
         {
-            ExitCannon();
+            ExitJammer();
             return;
         }
 
@@ -124,22 +138,31 @@ public class JammerController : MonoBehaviour, IInteractable
         }
     }
 
-    void HandleRotation()
+    private void HandleRotation()
     {
         Vector2 look = currentPlayerInput.Look;
 
-        // Horizontal rotation
         pivotPoint.Rotate(
             Vector3.up,
             look.x * rotationSpeed * Time.deltaTime,
             Space.World);
 
-        // Vertical rotation
         currentPitch -= look.y * rotationSpeed * Time.deltaTime;
         currentPitch = Mathf.Clamp(currentPitch, minPitch, maxPitch);
 
         Vector3 angles = pivotPoint.localEulerAngles;
         angles.x = currentPitch;
         pivotPoint.localEulerAngles = angles;
+    }
+
+    private void UpdatePanels()
+    {
+        bool hasPower = dataCore != null && dataCore.dataCoreLoad >= 100;
+
+        if (lowPowerPanel != null)
+            lowPowerPanel.SetActive(!hasPower);
+
+        if (interactPanel != null)
+            interactPanel.SetActive(hasPower);
     }
 }

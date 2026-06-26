@@ -235,14 +235,10 @@ public class PlayerMovement : MonoBehaviour
 
         canMove = state;
         canAim = state;
-
-        Debug.Log("canMove: " + canMove);
-        Debug.Log("canAim: " + canAim);
+        
         if (!canAim)
         {
             cameraSwitcher.isAiming = false;
         }
-
-
     }
 }
