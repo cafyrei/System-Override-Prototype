@@ -285,6 +285,7 @@ Transform:
   - {fileID: 3482601095815423655}
   - {fileID: 4090967558805249103}
   - {fileID: 4922684496376891959}
+  - {fileID: 797696399531238547}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-7862330219820872564
@@ -305,10 +306,12 @@ MonoBehaviour:
   firePoint: {fileID: 7191543217737867977}
   cannonballPrefab: {fileID: 7565086261006727483, guid: 0b40f26e2aa6af1449c7025fdbb7dbac, type: 3}
   cannonViewPanel: {fileID: 8440887669492647226}
+  interactPanel: {fileID: 3521926385385718421}
   trajectoryLine: {fileID: 8759760852505261390}
   rotationSpeed: 5
   minPitch: -10
   maxPitch: 30
+  bullets: 0
   shootForce: 50
   cannonballMass: 1
   fireRate: 1.5
@@ -526,6 +529,74 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc93b5d25e3651b4da0a06a4f1979d61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LookAtPlayerUI
+--- !u!1 &3841459187498250913
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 797696399531238547}
+  - component: {fileID: 7888858918490982167}
+  - component: {fileID: 3144614831858785564}
+  m_Layer: 28
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &797696399531238547
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3841459187498250913}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.64, z: 0}
+  m_LocalScale: {x: 1, y: 5.9206653, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7542988002475595748}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &7888858918490982167
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3841459187498250913}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 9.39, y: 0.34, z: 12.27}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3144614831858785564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3841459187498250913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b2c8bb1cb7c89d4eb7377ddf5fec20b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LoadCannon
+  cannonballTag: CannonBall
+  cannonController: {fileID: -7862330219820872564}
 --- !u!1 &4214789584818363096
 GameObject:
   m_ObjectHideFlags: 0

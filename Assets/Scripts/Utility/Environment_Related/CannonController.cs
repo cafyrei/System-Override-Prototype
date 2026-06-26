@@ -10,7 +10,11 @@ public class CannonController : MonoBehaviour, IInteractable
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject cannonballPrefab;
     [SerializeField] private GameObject cannonViewPanel;
+    [SerializeField] private GameObject interactPanel;
+    [SerializeField] private GameObject playerPolySurface;
     [SerializeField] private LineRenderer trajectoryLine;
+    [SerializeField] private ChallengeTrigger challengeTrigger;
+
 
     [Header("Movement")]
     [SerializeField] private float rotationSpeed = 30f;
@@ -19,6 +23,7 @@ public class CannonController : MonoBehaviour, IInteractable
 
     [Header("Combat")]
     [SerializeField] private int bullets;
+    public int CurrentBullets => bullets;
     [SerializeField] private float shootForce = 50f;
     [SerializeField] private float cannonballMass = 1f;
     [SerializeField] private float fireRate = 1.5f;
@@ -34,7 +39,7 @@ public class CannonController : MonoBehaviour, IInteractable
 
     private float currentPitch = 0f;
     private float currentYaw = 0f;
-    private float nextFireTime = 0f; 
+    private float nextFireTime = 0f;
 
     void Start()
     {
@@ -62,9 +67,14 @@ public class CannonController : MonoBehaviour, IInteractable
         }
     }
 
-    void EnterCannon(GameObject player)
+    public void EnterCannon(GameObject player)
     {
         if (isBeingUsed) return;
+
+        CanvasManager.Instance.SetCanvasState(false);
+
+        interactPanel.SetActive(false);
+        playerPolySurface.SetActive(false);
 
         currentPlayer = player.GetComponent<PlayerMovement>();
         currentPlayerInput = player.GetComponent<PlayerInputHandler>();
@@ -86,14 +96,10 @@ public class CannonController : MonoBehaviour, IInteractable
         isBeingUsed = true;
     }
 
-    void ExitCannon()
+    public void ExitCannon()
     {
-        Debug.Log("Called");
-
         exitLocked = true;
         isBeingUsed = false;
-
-        Debug.Log($"Inside the Exit Cannon: {isBeingUsed}");
 
         if (cannonAimCamera != null)
         {
@@ -121,6 +127,11 @@ public class CannonController : MonoBehaviour, IInteractable
             cannonViewPanel.SetActive(false);
         }
 
+        CanvasManager.Instance.SetCanvasState(true);
+
+        interactPanel.SetActive(true);
+        playerPolySurface.SetActive(true);
+
         currentPlayerInput = null;
     }
 
@@ -145,7 +156,7 @@ public class CannonController : MonoBehaviour, IInteractable
 
         HandleRotation();
 
-        Debug.Log($"Current Bullet: {bullets}");
+        challengeTrigger.CheckChallengeState();
 
         if (currentPlayerInput.InteractTap || currentPlayerInput.EscapeTap)
         {
@@ -233,7 +244,10 @@ public class CannonController : MonoBehaviour, IInteractable
         GameObject ball = Instantiate(cannonballPrefab, firePoint.position, firePoint.rotation);
         SoundManager.PlaySound(SoundType.CANNON_SFX);
 
-        bullets -= 1;
+        bullets--;
+
+        if (bullets < 0)
+            bullets = 0;
 
         if (ball.TryGetComponent(out Rigidbody rb))
         {
@@ -241,6 +255,7 @@ public class CannonController : MonoBehaviour, IInteractable
             rb.AddForce(firePoint.forward * shootForce, ForceMode.Impulse);
         }
     }
+
 
     public void LoadBullet(int amount)
     {

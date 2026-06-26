@@ -53,7 +53,6 @@ public class CutsceneManager : MonoBehaviour
         if (data.hasObjectivePanel && data.objectivePanel != null)
         {
             data.objectivePanel.SetActive(true);
-            Debug.Log("furu juuden");
         }
 
         ObjectiveManager.Instance.IsTransitioning = false;

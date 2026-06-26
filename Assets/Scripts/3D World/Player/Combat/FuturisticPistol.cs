@@ -270,7 +270,6 @@ public class FuturisticPistol : MonoBehaviour
 
     private void FireRailgunBeam()
     {
-        Debug.Log("RAILGUN DISCHARGED!");
         SoundManager.PlaySound(SoundType.CHARGED_SHOOT); 
 
         Vector3 beamEndPosition = firePoint.position + (firePoint.forward * railgunRange);

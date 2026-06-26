@@ -5,7 +5,7 @@ public class LoadCannon : MonoBehaviour
 {
     [Header("Settings")]
     [Tooltip("The tag assigned to your cannonball game objects.")]
-    [SerializeField] private string cannonballTag = "Cannonball";
+    [SerializeField] private string cannonballTag = "CannonBall";
     
     [Tooltip("Reference to the Cannon Controller script on your cannon.")]
     [SerializeField] private CannonController cannonController;
@@ -30,9 +30,6 @@ public class LoadCannon : MonoBehaviour
             if (cannonController != null)
             {
                 cannonController.LoadBullet(1);
-
-                Debug.Log("Souten Kanbyo");
-
                 Destroy(other.gameObject);
             }
         }
