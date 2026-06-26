@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public class ObjectiveManager : MonoBehaviour
 {
-    private DistrictProgress districtProgress;
+    [SerializeField] private DistrictProgress districtProgress;
     [SerializeField] public ObjectiveData[] objectives;
     public static ObjectiveManager Instance;
     public static event Action<ObjectiveData> OnObjectiveChanged;

@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,6 +10,10 @@ public class EnemyCounterManager : MonoBehaviour
     public GameObject igorPrefab;
     bool isDone;
     public static bool igorSpawned;
+
+    [SerializeField] GameObject completePanel;
+    [SerializeField] PlayerMovement player;
+    [SerializeField] CinemachineCamera cinemachineCamera;
 
     void Start()
     {
@@ -48,7 +53,11 @@ public class EnemyCounterManager : MonoBehaviour
         if (remainingIgor <= 0)
         {
             if (isDone) return;
-            ObjectiveManager.Instance.AddProgress(1);
+
+            player.SetMovementState(false, 0f);
+            cinemachineCamera.Priority = 20;
+
+            ObjectiveManager.Instance.AddEnemyProgress(1);
 
             ObjectiveManager.Instance.CurrentIndex = 0;
 
@@ -56,7 +65,9 @@ public class EnemyCounterManager : MonoBehaviour
             // SceneManager.LoadScene("District-1");
             PlayerPrefs.SetInt("districtNumber", 1);
             PlayerPrefs.Save();
-            LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
+
+            completePanel.SetActive(true);
+            // LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
         }
     }
 }
