@@ -8,7 +8,7 @@ public class EnemyCounterManager : MonoBehaviour
     public int remainingDummies = 7;
     public int remainingIgor = 2;
     public GameObject igorPrefab;
-    bool isDone;
+    bool isDone = false;
     public static bool igorSpawned;
 
     [SerializeField] GameObject completePanel;
@@ -53,9 +53,10 @@ public class EnemyCounterManager : MonoBehaviour
         if (remainingIgor <= 0)
         {
             if (isDone) return;
-
+            Debug.Log("youre in here bitchass");
             player.SetMovementState(false, 0f);
             cinemachineCamera.Priority = 20;
+            CanvasManager.Instance.SetCanvasState(false);
 
             ObjectiveManager.Instance.AddEnemyProgress(1);
 
