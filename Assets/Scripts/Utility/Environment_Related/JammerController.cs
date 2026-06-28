@@ -165,4 +165,10 @@ public class JammerController : MonoBehaviour, IInteractable
         if (interactPanel != null)
             interactPanel.SetActive(hasPower);
     }
+
+    public void CloseOverridePanel()
+    {
+        if (overridePanel != null)
+            overridePanel.SetActive(false);
+    }
 }
