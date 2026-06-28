@@ -5,6 +5,13 @@ public class DroneStage : MonoBehaviour
     [Header("Next Stage")]
     [SerializeField] private DroneStage nextStage;
     [SerializeField] private Animator nextStageAnimator;
+    [SerializeField] private RepeatingDialogue repeatingDialogue;
+
+    private void OnEnable()
+    {
+        if (repeatingDialogue != null)
+            repeatingDialogue.StartRepeating();
+    }
 
     public void CorrectAnswer(DataDrone drone)
     {
