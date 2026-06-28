@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using TMPro;
 
 public class Wire : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler
 {
@@ -9,7 +10,13 @@ public class Wire : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHand
 
     [Header("Wire Settings")]
     public bool isLeftWire;
-    public Color customColor;
+
+    [Tooltip("Hidden answer key. Example: int, str, bool")]
+    public string assignmentKey;
+
+    private Color lineColor = Color.white;
+
+    [SerializeField] private TMP_Text labelText;
 
     private bool isDragStarted;
     private bool isSuccess;
@@ -32,6 +39,9 @@ public class Wire : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHand
 
         if (wireTask == null)
             wireTask = GetComponentInParent<WireTask>();
+
+        if (labelText == null)
+            labelText = GetComponentInChildren<TextMeshProUGUI>();
     }
 
     private void Update()
@@ -57,18 +67,36 @@ public class Wire : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHand
         activeLine.DrawLine(start, end);
     }
 
-    public void SetColor(Color color)
+    public void SetData(string displayText, string key, Color neutralColor)
     {
-        customColor = color;
+        assignmentKey = key;
+        lineColor = neutralColor;
 
+        // if (labelText == null)
+        //     labelText = GetComponentInChildren<TextMeshProUGUI>();
+
+        if (labelText != null)
+            labelText.text = displayText;
+
+        // Keep every wire/button the same color.
         if (image == null)
             image = GetComponent<Image>();
 
         if (image != null)
-            image.color = color;
+            image.color = neutralColor;
+    }
+
+    public void ResetWire()
+    {
+        isDragStarted = false;
+        isSuccess = false;
+        connectedWire = null;
 
         if (activeLine != null)
-            activeLine.SetColor(color);
+        {
+            Destroy(activeLine.gameObject);
+            activeLine = null;
+        }
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -80,7 +108,7 @@ public class Wire : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHand
         pointerScreenPosition = eventData.position;
 
         activeLine = wireTask.CreateLine(this);
-        activeLine.SetColor(customColor);
+        activeLine.SetColor(lineColor);
         activeLine.Show();
 
         wireTask.currentDraggedWire = this;
@@ -130,7 +158,7 @@ public class Wire : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHand
 
         if (activeLine != null)
         {
-            activeLine.SetColor(customColor);
+            activeLine.SetColor(lineColor);
             activeLine.Show();
 
             Vector2 startPos = wireTask.GetWireLocalPosition(this);

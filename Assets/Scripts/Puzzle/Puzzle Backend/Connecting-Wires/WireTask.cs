@@ -1,11 +1,30 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
+using TMPro;
+
+[System.Serializable]
+public class VariableAssignmentData
+{
+    [Header("Displayed Text")]
+    public string valueText; // Example: 25, "Abrion", True
+    public string typeText;  // Example: int, str, bool
+
+    [Header("Hidden Matching Key")]
+    public string key;       // Example: int, str, bool
+}
 
 public class WireTask : MonoBehaviour
 {
-    [Header("Wire Colors")]
-    public List<Color> wireColors = new List<Color>();
+    [Header("Variable Assignment Values")]
+    [SerializeField] private List<VariableAssignmentData> possibleValues = new List<VariableAssignmentData>();
+
+    [Header("Timer")]
+    [SerializeField] private float timeLimit = 30f;
+    [SerializeField] private TextMeshProUGUI timerText;
+
+    [Header("Wire Visuals")]
+    [SerializeField] private Color neutralWireColor = Color.white;
 
     [Header("Wires")]
     public List<Wire> leftWires = new List<Wire>();
@@ -18,79 +37,197 @@ public class WireTask : MonoBehaviour
     [Header("Canvas")]
     [SerializeField] private Canvas canvas;
 
-    private List<Color> availableColors;
-    private List<int> availableLeftWireIndex;
-    private List<int> availableRightWireIndex;
-
     [Header("Current Wire State")]
     public Wire currentDraggedWire;
     public Wire currentHoveredWire;
 
     private int successfulConnections;
+    private int requiredConnections;
 
-    SceneTransition transition;
-    PlayerMovement player;
+    private float currentTime;
+    private bool puzzleCompleted;
+
+    private readonly List<UIWireLine> spawnedLines = new List<UIWireLine>();
+
+    private SceneTransition transition;
+    private PlayerMovement player;
 
     private void Awake()
     {
         if (canvas == null)
             canvas = GetComponentInParent<Canvas>();
 
-        if (lineParent == null)
+        if (lineParent == null && canvas != null)
             lineParent = canvas.transform as RectTransform;
     }
 
     private void Start()
     {
-        RandomizeWires();
+        RandomizeVariableAssignment();
+
         transition = FindAnyObjectByType<SceneTransition>();
         player = FindAnyObjectByType<PlayerMovement>();
     }
 
-    private void RandomizeWires()
+    private void Update()
     {
-        availableColors = new List<Color>(wireColors);
-        availableLeftWireIndex = new List<int>();
-        availableRightWireIndex = new List<int>();
+        if (puzzleCompleted) return;
 
-        for (int i = 0; i < leftWires.Count; i++)
+        currentTime -= Time.deltaTime;
+        UpdateTimerText();
+
+        if (currentTime <= 0f)
         {
-            leftWires[i].isLeftWire = true;
-            availableLeftWireIndex.Add(i);
+            RestartPuzzle();
+        }
+    }
+
+    private void RandomizeVariableAssignment()
+    {
+        successfulConnections = 0;
+        currentDraggedWire = null;
+        currentHoveredWire = null;
+
+        foreach (Wire wire in leftWires)
+        {
+            wire.isLeftWire = true;
+            wire.ResetWire();
         }
 
-        for (int i = 0; i < rightWires.Count; i++)
+        foreach (Wire wire in rightWires)
         {
-            rightWires[i].isLeftWire = false;
-            availableRightWireIndex.Add(i);
+            wire.isLeftWire = false;
+            wire.ResetWire();
         }
 
-        while (availableColors.Count > 0 &&
-               availableLeftWireIndex.Count > 0 &&
-               availableRightWireIndex.Count > 0)
+        int maxPairCount = Mathf.Min(leftWires.Count, rightWires.Count);
+
+        List<VariableAssignmentData> selectedValues = GetRandomUniqueKeyItems(possibleValues, maxPairCount);
+
+        int pairCount = selectedValues.Count;
+
+        requiredConnections = pairCount;
+        currentTime = timeLimit;
+        puzzleCompleted = false;
+
+        UpdateTimerText();
+
+        List<int> leftIndexes = GetShuffledIndexes(leftWires.Count);
+        List<int> rightIndexes = GetShuffledIndexes(rightWires.Count);
+
+        for (int i = 0; i < pairCount; i++)
         {
-            Color pickedColor = availableColors[Random.Range(0, availableColors.Count)];
+            VariableAssignmentData data = selectedValues[i];
 
-            int pickedLeftListIndex = Random.Range(0, availableLeftWireIndex.Count);
-            int pickedRightListIndex = Random.Range(0, availableRightWireIndex.Count);
+            Wire leftWire = leftWires[leftIndexes[i]];
+            Wire rightWire = rightWires[rightIndexes[i]];
 
-            int leftWireIndex = availableLeftWireIndex[pickedLeftListIndex];
-            int rightWireIndex = availableRightWireIndex[pickedRightListIndex];
-
-            leftWires[leftWireIndex].SetColor(pickedColor);
-            rightWires[rightWireIndex].SetColor(pickedColor);
-
-            availableColors.Remove(pickedColor);
-            availableLeftWireIndex.RemoveAt(pickedLeftListIndex);
-            availableRightWireIndex.RemoveAt(pickedRightListIndex);
+            leftWire.SetData(data.valueText, data.key, neutralWireColor);
+            rightWire.SetData(data.typeText, data.key, neutralWireColor);
         }
+    }
+
+    private List<VariableAssignmentData> GetRandomUniqueKeyItems(List<VariableAssignmentData> source, int count)
+    {
+        Dictionary<string, List<VariableAssignmentData>> groupedByKey = new Dictionary<string, List<VariableAssignmentData>>();
+
+        foreach (VariableAssignmentData data in source)
+        {
+            if (data == null) continue;
+            if (string.IsNullOrEmpty(data.key)) continue;
+
+            if (!groupedByKey.ContainsKey(data.key))
+                groupedByKey.Add(data.key, new List<VariableAssignmentData>());
+
+            groupedByKey[data.key].Add(data);
+        }
+
+        List<string> uniqueKeys = new List<string>(groupedByKey.Keys);
+        uniqueKeys = ShuffleList(uniqueKeys);
+
+        int finalCount = Mathf.Min(count, uniqueKeys.Count);
+
+        List<VariableAssignmentData> result = new List<VariableAssignmentData>();
+
+        for (int i = 0; i < finalCount; i++)
+        {
+            string key = uniqueKeys[i];
+            List<VariableAssignmentData> valuesWithSameKey = groupedByKey[key];
+
+            int randomValueIndex = Random.Range(0, valuesWithSameKey.Count);
+            result.Add(valuesWithSameKey[randomValueIndex]);
+        }
+
+        return result;
+    }
+
+    private List<T> ShuffleList<T>(List<T> list)
+    {
+        List<T> shuffled = new List<T>(list);
+
+        for (int i = 0; i < shuffled.Count; i++)
+        {
+            int randomIndex = Random.Range(i, shuffled.Count);
+
+            T temp = shuffled[i];
+            shuffled[i] = shuffled[randomIndex];
+            shuffled[randomIndex] = temp;
+        }
+
+        return shuffled;
+    }
+
+    private void UpdateTimerText()
+    {
+        if (timerText == null) return;
+
+        int seconds = Mathf.CeilToInt(currentTime);
+        seconds = Mathf.Max(seconds, 0);
+
+        timerText.text = "Time Left: " + seconds.ToString();
+    }
+
+    private void RestartPuzzle()
+    {
+        foreach (UIWireLine line in spawnedLines)
+        {
+            if (line != null)
+                Destroy(line.gameObject);
+        }
+
+        spawnedLines.Clear();
+
+        RandomizeVariableAssignment();
+
+        Debug.Log("Time ran out. Wire puzzle restarted.");
+    }
+
+    private List<int> GetShuffledIndexes(int count)
+    {
+        List<int> indexes = new List<int>();
+
+        for (int i = 0; i < count; i++)
+            indexes.Add(i);
+
+        for (int i = 0; i < indexes.Count; i++)
+        {
+            int randomIndex = Random.Range(i, indexes.Count);
+
+            int temp = indexes[i];
+            indexes[i] = indexes[randomIndex];
+            indexes[randomIndex] = temp;
+        }
+
+        return indexes;
     }
 
     public UIWireLine CreateLine(Wire wire)
     {
         UIWireLine newLine = Instantiate(linePrefab, lineParent);
-        newLine.SetColor(wire.customColor);
+        newLine.SetColor(neutralWireColor);
         newLine.Show();
+
+        spawnedLines.Add(newLine);
 
         return newLine;
     }
@@ -154,32 +291,32 @@ public class WireTask : MonoBehaviour
         if (rightWire.isLeftWire) return false;
         if (leftWire.IsConnected || rightWire.IsConnected) return false;
 
-        return ColorsMatch(leftWire.customColor, rightWire.customColor);
-    }
-
-    private bool ColorsMatch(Color a, Color b)
-    {
-        return Mathf.Approximately(a.r, b.r) &&
-               Mathf.Approximately(a.g, b.g) &&
-               Mathf.Approximately(a.b, b.b) &&
-               Mathf.Approximately(a.a, b.a);
+        return leftWire.assignmentKey == rightWire.assignmentKey;
     }
 
     public void RegisterConnection(Wire leftWire, Wire rightWire)
     {
         successfulConnections++;
 
-        Debug.Log("Wire connected: " + successfulConnections + "/" + leftWires.Count);
+        Debug.Log("Variable connected: " + successfulConnections + "/" + requiredConnections);
 
-        if (successfulConnections >= leftWires.Count)
+        if (successfulConnections >= requiredConnections)
         {
-            // GameResultBus.Win();
+            puzzleCompleted = true;
+
             CanvasManager.Instance.SetCanvasState(true);
             ObjectiveManager.Instance.NextObjective();
-            player.SetMovementState(true);
-            player.isInPuzzle = false;
+
+            if (player != null)
+            {
+                player.SetMovementState(true);
+                player.isInPuzzle = false;
+            }
+
             string sceneName = gameObject.scene.name;
-            transition.UnloadScene(sceneName);
+
+            if (transition != null)
+                transition.UnloadScene(sceneName);
         }
     }
 }

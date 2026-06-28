@@ -67,6 +67,14 @@ public class PlayerMovement : MonoBehaviour
         SetMovementState(true);
     }
 
+    void Start()
+    {
+        if (PlayerPrefs.GetInt("districtNumber") >= 1)
+        {
+            canSprint = true;
+        }
+    }
+
     private void Update()
     {
         Vector2 move = canMove ? input.Move : Vector2.zero;
