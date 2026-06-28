@@ -65,13 +65,13 @@ public class JammerController : MonoBehaviour, IInteractable
             cannonAimCamera.Priority = 5;
 
         isBeingUsed = true;
-        exitLocked = false;
+        exitLocked = true;
     }
 
     private void ExitJammer()
     {
         isBeingUsed = false;
-        exitLocked = true;
+        exitLocked = false;
 
         CanvasManager.Instance.SetCanvasState(true);
 

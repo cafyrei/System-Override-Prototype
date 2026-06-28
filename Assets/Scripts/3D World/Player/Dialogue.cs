@@ -30,6 +30,8 @@ public class Dialogue : MonoBehaviour
         // UI State Activation
         PlayerUI.SetActive(false);
         ObjectiveUI.SetActive(false);
+
+        textComponent.text = lines[0];
     }
 
     // Update is called once per frame

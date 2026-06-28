@@ -1,6 +1,7 @@
 using Unity.Cinemachine;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public enum PauseState
 {
@@ -30,9 +31,13 @@ public class PauseMenu : MonoBehaviour
     [Header("HUD")]
     [SerializeField] private GameObject playerUI;
     [SerializeField] private GameObject objectiveUI;
+    [SerializeField] private GameObject progressBar;
 
     [Header("Pause Camera")]
     [SerializeField] private CinemachineCamera pauseCam;
+
+    [Header("Skip Button Reference")]
+    [SerializeField] Button skipButton;
 
     private PauseState currentState = PauseState.None;
 
@@ -187,6 +192,7 @@ public class PauseMenu : MonoBehaviour
 
         playerUI.SetActive(false);
         objectiveUI.SetActive(false);
+        progressBar.SetActive(false);
 
         player.SetMovementState(false);
     }
@@ -203,6 +209,7 @@ public class PauseMenu : MonoBehaviour
 
         playerUI.SetActive(true);
         objectiveUI.SetActive(true);
+        progressBar.SetActive(true);
 
         // SetCursor(false);
         player.SetMovementState(true);
@@ -306,6 +313,7 @@ public class PauseMenu : MonoBehaviour
 
         playerUI.SetActive(false);
         objectiveUI.SetActive(false);
+        progressBar.SetActive(false);
 
         pauseCam.Priority = 100;
 
@@ -321,4 +329,21 @@ public class PauseMenu : MonoBehaviour
         PlayerPrefs.DeleteAll(); // FOR DATA GATHERING
         Application.Quit();
     } 
+
+    public void SkipButton() 
+    {
+
+        int districtNumber = PlayerPrefs.GetInt("districtNumber");
+        // If last district
+        if (districtNumber >= 3)
+        {
+            skipButton.interactable = false;
+            return;
+        }
+        
+        districtNumber++;
+        PlayerPrefs.SetInt("districtNumber", districtNumber);
+        PlayerPrefs.Save();
+        LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
+    }
 }

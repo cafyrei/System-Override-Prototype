@@ -8,14 +8,13 @@ public class DistrictProgress : MonoBehaviour
     private int totalObjectives;
     private int completedObjectives = -1;
     private float lerpSpeed = 5f;
-    Slider slider;
+    [SerializeField] Slider slider;
 
     [Header("Visual Text")]
     [SerializeField] TextMeshProUGUI progressText;
     void Start()
     {
         objectiveManager = FindAnyObjectByType<ObjectiveManager>();
-        slider = GetComponent<Slider>();
 
         if (objectiveManager != null)
         {
@@ -30,7 +29,7 @@ public class DistrictProgress : MonoBehaviour
     void Update()
     {
         int percent = Mathf.RoundToInt((slider.value / slider.maxValue) * 100f);
-        progressText.text = $"{percent}% Complete";
+        progressText.text = $"{percent}%";
     }
 
     public void AddIntegrityProgress()
@@ -41,6 +40,6 @@ public class DistrictProgress : MonoBehaviour
         // Issue with whole numbers since it would jump only
         // slider.value = Mathf.Lerp(slider.value, completedObjectives, lerpSpeed * Time.deltaTime);
 
-        // slider.value = completedObjectives;
+        slider.value = completedObjectives;
     }
 }

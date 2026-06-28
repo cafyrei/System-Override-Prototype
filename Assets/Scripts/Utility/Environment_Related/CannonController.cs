@@ -85,7 +85,7 @@ public class CannonController : MonoBehaviour, IInteractable
             return;
         }
 
-        exitLocked = false;
+        exitLocked = true;
 
         if (cannonViewPanel != null) cannonViewPanel.SetActive(true);
         currentPlayer.SetMovementState(false);
@@ -98,7 +98,7 @@ public class CannonController : MonoBehaviour, IInteractable
 
     public void ExitCannon()
     {
-        exitLocked = true;
+        exitLocked = false;
         isBeingUsed = false;
 
         if (cannonAimCamera != null)
