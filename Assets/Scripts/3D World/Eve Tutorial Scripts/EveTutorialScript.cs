@@ -45,25 +45,21 @@ public class EveTutorialScript : MonoBehaviour
         input = FindAnyObjectByType<PlayerInputHandler>();
 
         cinemachineCamera.Priority = 0;
-
-        SwitchImage();
     }
 
     void OnEnable()
     {
-        if (futuristicPistol != null)
-            futuristicPistol.OnShoot += HandleShoot;
+        futuristicPistol.OnShoot += HandleShoot;
     }
 
     void OnDisable()
     {
-        if (futuristicPistol != null)
-            futuristicPistol.OnShoot -= HandleShoot;
+        futuristicPistol.OnShoot -= HandleShoot;
     }
 
     void Update()
     {
-        if (dialogue != null && dialogue.activeInHierarchy)
+        if (dialogue.activeInHierarchy)
             return;
 
         LookAtPlayer();
@@ -76,46 +72,51 @@ public class EveTutorialScript : MonoBehaviour
 
         switch (index)
         {
-            // Move
+            // Move (WASD)
             case 0:
-                TryAdvanceStep();
+                if (stepCompleted)
+                    NextStep();
                 break;
 
             // Jump
             case 1:
-                TryAdvanceStep();
+                if (stepCompleted)
+                    NextStep();
                 break;
 
             // Aim and Shoot
             case 2:
                 if (Bullet.bullseyeHit >= 5)
                 {
+                    if (stepCompleted)
+                        NextStep();
+
                     PlayerMovement.canSprint = true;
-                    TryAdvanceStep();
                 }
                 break;
 
             // Sprint
             case 3:
-                TryAdvanceStep();
+                if (stepCompleted)
+                    NextStep();
                 break;
 
             // Open Skill UI
             case 4:
-                TryAdvanceStep();
+                if (stepCompleted)
+                    NextStep();
                 break;
 
             // Cast Skill
             case 5:
-                TryAdvanceStep();
+                if (stepCompleted)
+                    NextStep();
                 break;
 
             // Interact
             case 6:
-                if (input != null && input.InteractTap)
-                {
-                    CompleteStep();
-                }
+                if (input.InteractTap)
+                    NextStep();
                 break;
         }
     }
@@ -130,43 +131,12 @@ public class EveTutorialScript : MonoBehaviour
 
     public void CompleteStep()
     {
-        if (isShowingPoster)
-            return;
-
         Debug.Log("Step Completed");
 
-        stepCompleted = true;
+        // Reset this so TriggerPointsScript waits for the NEW poster focus
         doneShowingPoster = false;
 
-        TryAdvanceStep();
-    }
-
-    public void ForceCompleteStep()
-    {
-        if (isShowingPoster)
-            return;
-
-        Debug.Log("Step Force Completed");
-
         stepCompleted = true;
-        doneShowingPoster = false;
-
-        NextStep();
-    }
-
-    void TryAdvanceStep()
-    {
-        if (isShowingPoster)
-            return;
-
-        if (!stepCompleted)
-            return;
-
-        // Normal shooting objective still requires 5 hits
-        if (index == 2 && Bullet.bullseyeHit < 5)
-            return;
-
-        NextStep();
     }
 
     void NextStep()
@@ -174,23 +144,11 @@ public class EveTutorialScript : MonoBehaviour
         if (isShowingPoster)
             return;
 
-        int previousIndex = index;
-
         index++;
+
         stepCompleted = false;
 
         Debug.Log("Moving to Step " + index);
-
-        // If player skipped the shooting objective, still unlock sprint
-        if (previousIndex == 2)
-        {
-            PlayerMovement.canSprint = true;
-        }
-
-        if (ObjectiveManager.Instance != null)
-        {
-            ObjectiveManager.Instance.NextObjective();
-        }
 
         if (tutorialPoints.Length > index)
         {
@@ -202,10 +160,6 @@ public class EveTutorialScript : MonoBehaviour
         if (index < Images.Length)
         {
             StartCoroutine(FocusOnPoster());
-        }
-        else
-        {
-            doneShowingPoster = true;
         }
     }
 
