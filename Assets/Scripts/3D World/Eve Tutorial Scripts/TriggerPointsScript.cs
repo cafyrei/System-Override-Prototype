@@ -1,11 +1,13 @@
 using UnityEngine;
+using System.Collections;
 
 public class TriggerPointsScript : MonoBehaviour
 {
-   [SerializeField] GameObject player;
-   [SerializeField] PlayerMovement  playerMovement;
-   [SerializeField] FuturisticPistol  futuristicPistol;
-   EveTutorialScript eve;
+    [SerializeField] GameObject player;
+
+    private EveTutorialScript eve;
+    private bool hasTriggered = false;
+
     void Start()
     {
         eve = FindAnyObjectByType<EveTutorialScript>();
@@ -13,15 +15,22 @@ public class TriggerPointsScript : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (hasTriggered)
+            return;
+
         if (other.gameObject == player)
         {
-            playerMovement.SetMovementState(false);
-            futuristicPistol.SetAimState(false);
-
-            ObjectiveManager.Instance.NextObjective();
-
-            eve.CompleteStep();
-            gameObject.SetActive(false);
+            hasTriggered = true;
+            StartCoroutine(SkipStepThenDisable());
         }
+    }
+
+    IEnumerator SkipStepThenDisable()
+    {
+        eve.ForceCompleteStep();
+
+        yield return new WaitUntil(() => eve.doneShowingPoster);
+
+        gameObject.SetActive(false);
     }
 }

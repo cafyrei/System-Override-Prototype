@@ -34,6 +34,8 @@ public class EveTutorialScript : MonoBehaviour
     private bool firstStepDone = false;
     private bool isShowingPoster = false;
 
+    public bool doneShowingPoster = false;
+
     void Start()
     {
         Bullet.bullseyeHit = 0;
@@ -43,21 +45,25 @@ public class EveTutorialScript : MonoBehaviour
         input = FindAnyObjectByType<PlayerInputHandler>();
 
         cinemachineCamera.Priority = 0;
+
+        SwitchImage();
     }
 
     void OnEnable()
     {
-        futuristicPistol.OnShoot += HandleShoot;
+        if (futuristicPistol != null)
+            futuristicPistol.OnShoot += HandleShoot;
     }
 
     void OnDisable()
     {
-        futuristicPistol.OnShoot -= HandleShoot;
+        if (futuristicPistol != null)
+            futuristicPistol.OnShoot -= HandleShoot;
     }
 
     void Update()
     {
-        if (dialogue.activeInHierarchy)
+        if (dialogue != null && dialogue.activeInHierarchy)
             return;
 
         LookAtPlayer();
@@ -70,49 +76,46 @@ public class EveTutorialScript : MonoBehaviour
 
         switch (index)
         {
-            // Move (WASD)
+            // Move
             case 0:
-                    if (stepCompleted)
-                        NextStep();
-                    break;
+                TryAdvanceStep();
+                break;
 
             // Jump
             case 1:
-                if (stepCompleted)
-                    NextStep();
+                TryAdvanceStep();
                 break;
+
             // Aim and Shoot
             case 2:
                 if (Bullet.bullseyeHit >= 5)
                 {
-                    if (stepCompleted)
-                        NextStep();
-                        
                     PlayerMovement.canSprint = true;
+                    TryAdvanceStep();
                 }
                 break;
+
             // Sprint
             case 3:
-                if (stepCompleted)
-                    NextStep();
+                TryAdvanceStep();
                 break;
 
             // Open Skill UI
             case 4:
-                if (stepCompleted)
-                    NextStep();
+                TryAdvanceStep();
                 break;
 
             // Cast Skill
             case 5:
-                if (stepCompleted)
-                    NextStep();
+                TryAdvanceStep();
                 break;
 
             // Interact
             case 6:
-                if (input.InteractTap)
-                    NextStep();
+                if (input != null && input.InteractTap)
+                {
+                    CompleteStep();
+                }
                 break;
         }
     }
@@ -127,8 +130,43 @@ public class EveTutorialScript : MonoBehaviour
 
     public void CompleteStep()
     {
+        if (isShowingPoster)
+            return;
+
         Debug.Log("Step Completed");
+
         stepCompleted = true;
+        doneShowingPoster = false;
+
+        TryAdvanceStep();
+    }
+
+    public void ForceCompleteStep()
+    {
+        if (isShowingPoster)
+            return;
+
+        Debug.Log("Step Force Completed");
+
+        stepCompleted = true;
+        doneShowingPoster = false;
+
+        NextStep();
+    }
+
+    void TryAdvanceStep()
+    {
+        if (isShowingPoster)
+            return;
+
+        if (!stepCompleted)
+            return;
+
+        // Normal shooting objective still requires 5 hits
+        if (index == 2 && Bullet.bullseyeHit < 5)
+            return;
+
+        NextStep();
     }
 
     void NextStep()
@@ -136,22 +174,38 @@ public class EveTutorialScript : MonoBehaviour
         if (isShowingPoster)
             return;
 
-        index++;
+        int previousIndex = index;
 
+        index++;
         stepCompleted = false;
 
         Debug.Log("Moving to Step " + index);
+
+        // If player skipped the shooting objective, still unlock sprint
+        if (previousIndex == 2)
+        {
+            PlayerMovement.canSprint = true;
+        }
+
+        if (ObjectiveManager.Instance != null)
+        {
+            ObjectiveManager.Instance.NextObjective();
+        }
 
         if (tutorialPoints.Length > index)
         {
             agent.SetDestination(tutorialPoints[index].position);
         }
-        
+
         SwitchImage();
 
         if (index < Images.Length)
         {
             StartCoroutine(FocusOnPoster());
+        }
+        else
+        {
+            doneShowingPoster = true;
         }
     }
 
@@ -179,6 +233,7 @@ public class EveTutorialScript : MonoBehaviour
     IEnumerator FocusOnPoster(bool isFirstPoster = false)
     {
         isShowingPoster = true;
+        doneShowingPoster = false;
 
         if (!isFirstPoster)
         {
@@ -213,5 +268,6 @@ public class EveTutorialScript : MonoBehaviour
         canvas.gameObject.SetActive(true);
 
         isShowingPoster = false;
+        doneShowingPoster = true;
     }
 }
