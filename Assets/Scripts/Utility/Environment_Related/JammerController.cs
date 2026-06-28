@@ -8,6 +8,7 @@ public class JammerController : MonoBehaviour, IInteractable
     [SerializeField] private CinemachineCamera cannonAimCamera;
     [SerializeField] private GameObject overridePanel;
     [SerializeField] private GameObject interactPanel;
+    [SerializeField] private GameObject playerGameObject;
     [SerializeField] private GameObject lowPowerPanel;
     [SerializeField] private OverrideEmitter overrideEmitter;
     [SerializeField] private DataCorePlacement dataCore;
@@ -43,6 +44,9 @@ public class JammerController : MonoBehaviour, IInteractable
         if (isBeingUsed || exitLocked)
             return;
 
+        playerGameObject.SetActive(false);
+        
+
         GameObject player = GameObject.FindWithTag("Player");
 
         if (player != null)
@@ -72,6 +76,8 @@ public class JammerController : MonoBehaviour, IInteractable
     {
         isBeingUsed = false;
         exitLocked = false;
+
+        playerGameObject.SetActive(true);
 
         CanvasManager.Instance.SetCanvasState(true);
 
@@ -164,5 +170,11 @@ public class JammerController : MonoBehaviour, IInteractable
 
         if (interactPanel != null)
             interactPanel.SetActive(hasPower);
+    }
+
+    public void CloseOverridePanel()
+    {
+        if (overridePanel != null)
+            overridePanel.SetActive(false);
     }
 }

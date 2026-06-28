@@ -6,11 +6,13 @@ public class ChallengeTrigger : MonoBehaviour, IInteractable
     [Header("References")]
     [SerializeField] private GameObject cannon;
     [SerializeField] private GameObject interactPanel;
+    [SerializeField] private GameObject stagePanel;
     [SerializeField] private DroneStage firstStage;
     [SerializeField] private Animator firstQuizAnimator;
     [SerializeField] private CannonController cannonController;
     [SerializeField] private DroneStage droneStage;
     [SerializeField] private DirectionalDoor gateDoor;
+    [SerializeField] private HowToPlay tutorialPanel;
 
     [Header("Preparation")]
     [SerializeField] private float preparationTime = 10f;
@@ -42,19 +44,26 @@ public class ChallengeTrigger : MonoBehaviour, IInteractable
         if (cannon != null)
             cannon.SetActive(true);
 
-        // Show Timer UI
+        if (tutorialPanel != null)
+        {
+            tutorialPanel.gameObject.SetActive(true);
+            tutorialPanel.OnTutorialFinished = BeginPreparation;
+        }
+        else
+        {
+            BeginPreparation();
+        }
+    }
+
+    private void BeginPreparation()
+    {
         if (timerPanel != null)
             timerPanel.SetActive(true);
 
-        // Start Preparation Timer
         timer = preparationTime;
         preparationRunning = true;
 
         UpdateTimerUI();
-
-        // TODO:
-        // Play EVE dialogue here
-        // Spawn cannonball pickups if needed
     }
 
     private void Update()
@@ -81,6 +90,11 @@ public class ChallengeTrigger : MonoBehaviour, IInteractable
         preparationRunning = false;
 
         Debug.Log("Preparation finished!");
+
+        if (stagePanel != null)
+        {
+            stagePanel.SetActive(true);
+        }
 
         if (timerPanel != null)
             timerPanel.SetActive(false);
@@ -114,8 +128,8 @@ public class ChallengeTrigger : MonoBehaviour, IInteractable
     }
 
     public void CheckChallengeState()
-    {   
-        if(!challengeCompleted)
+    {
+        if (!challengeCompleted)
             return;
 
         if (cannonController.CurrentBullets <= 0 && !challengeCompleted)
@@ -126,14 +140,15 @@ public class ChallengeTrigger : MonoBehaviour, IInteractable
 
     private void FailChallenge()
     {
-        
+
         challengeCompleted = false;
         Debug.Log("Restart Challenge!");
 
-        // Exit cannon
-        // Reset stages
-        // Respawn cannonballs
-        // Reset timer if needed
+        if (stagePanel != null)
+        {
+            stagePanel.SetActive(false);
+        }
+
     }
 
     public void CorrectAnswer()

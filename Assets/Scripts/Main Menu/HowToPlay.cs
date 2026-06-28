@@ -1,27 +1,55 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
+using System;
 
 public class HowToPlay : MonoBehaviour
 {
     [Header("Images")]
-    [SerializeField] GameObject[] images;
-    int index;
+    [SerializeField] private GameObject[] images;
 
-    void Start()
+    private int index;
+
+    public Action OnTutorialFinished;
+
+    private void OnEnable()
     {
-        images[index].gameObject.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        ShowPage(0);
     }
 
-    public void NextPage()
+    private void ShowPage(int page)
     {
-        if (index == images.Length) index = 0;
+        index = page;
 
         for (int i = 0; i < images.Length; i++)
         {
             images[i].SetActive(i == index);
+            Cursor.lockState = CursorLockMode.None;
+        }
+    }
+
+    public void NextPage()
+    {
+        index++;
+
+        if (index >= images.Length)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+
+            gameObject.SetActive(false);
+            OnTutorialFinished?.Invoke();
+            return;
         }
 
-        index++;
+        ShowPage(index);
+    }
+    public void PreviousPage()
+    {
+        if (index <= 0)
+            return;
+
+        ShowPage(index - 1);
     }
 }

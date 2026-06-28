@@ -4,14 +4,13 @@ public class LookAtPlayerUI : MonoBehaviour
 {
     Transform target;
     Camera mainCamera;
-
-    float distanceThreshold = 5f;
-    float lerpSpeed = 5f;
-    Vector3 promptSize = new Vector3(0.03f, 0.03f, 0.03f);
-
     RectTransform rectTransform;
-
     InteractInterface interactScript;
+
+    [Header("Prompt Settings")]
+    [SerializeField] private float distanceThreshold = 5f;
+    [SerializeField] private float lerpSpeed = 5f;
+    [SerializeField] private Vector3 promptSize = new Vector3(0.03f, 0.03f, 0.03f);
 
     void Awake()
     {
@@ -22,9 +21,6 @@ public class LookAtPlayerUI : MonoBehaviour
     void Start()
     {
         target = FindAnyObjectByType<PlayerMovement>().transform;
-
-        mainCamera = Camera.main;
-
         interactScript = GetComponentInParent<InteractInterface>();
     }
 
@@ -33,7 +29,8 @@ public class LookAtPlayerUI : MonoBehaviour
         if (rectTransform == null || mainCamera == null || target == null)
             return;
 
-        if (interactScript != null && interactScript.hasInteractedWith &&
+        if (interactScript != null &&
+            interactScript.hasInteractedWith &&
             rectTransform.localScale == Vector3.zero)
             return;
 
@@ -41,12 +38,10 @@ public class LookAtPlayerUI : MonoBehaviour
 
         if (distance < distanceThreshold)
         {
-            // SoundManager.PlaySound(SoundType.INTERACT_PROMPT, 0.05f);
             rectTransform.localScale = Vector3.Lerp(
                 rectTransform.localScale,
                 promptSize,
-                lerpSpeed * Time.deltaTime
-            );
+                lerpSpeed * Time.deltaTime);
 
             Vector3 direction = transform.position - mainCamera.transform.position;
             transform.rotation = Quaternion.LookRotation(direction);
@@ -56,8 +51,7 @@ public class LookAtPlayerUI : MonoBehaviour
             rectTransform.localScale = Vector3.Lerp(
                 rectTransform.localScale,
                 Vector3.zero,
-                lerpSpeed * Time.deltaTime
-            );
+                lerpSpeed * Time.deltaTime);
         }
     }
 }

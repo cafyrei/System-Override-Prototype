@@ -14,6 +14,9 @@ public class OverrideEmitter : MonoBehaviour
     [Header("Signal")]
     [SerializeField] private SignalEmitter signalEmitter;
 
+    [Header("Jammer Reference")]
+    [SerializeField] private JammerController jammerController;
+
     public bool overrideSuccess = false;
 
     public void SubmitAnswers()
@@ -36,7 +39,7 @@ public class OverrideEmitter : MonoBehaviour
             overrideSuccess = true;
             signalEmitter.EnableSignal();
 
-            gameObject.SetActive(false);
+            jammerController.CloseOverridePanel();
         }
     }
 }
