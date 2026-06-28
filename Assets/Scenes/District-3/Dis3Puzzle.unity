@@ -1732,6 +1732,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 158814703}
+  - {fileID: 707308165}
   - {fileID: 40795368}
   - {fileID: 950863480}
   - {fileID: 1586912866}
@@ -8647,7 +8648,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4562247440529259416, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4990003677378575178, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12094,6 +12095,80 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 6d58037af810b4021ac921a71033e575, type: 3}
+--- !u!1001 &707308164
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 74323670}
+    m_Modifications:
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 104.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.72999954
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 17.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8810937
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 2.2546322e-19
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.47294194
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 2.6630992e-19
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -56.451
+      objectReference: {fileID: 0}
+    - target: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3306264946438163920, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_Name
+      value: First Gate Entry (Arrange) (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3306264946438163920, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_Layer
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 4270181906820626397, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: doorToOpenID
+      value: Gate3_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4270181906820626397, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: puzzleSceneName
+      value: Condition-Minigame BASE
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+--- !u!4 &707308165 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2786011690149713770, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+  m_PrefabInstance: {fileID: 707308164}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &707550337 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5971750518574024909, guid: 3ac639862a603c046958150ba8a99749, type: 3}
@@ -26143,7 +26218,7 @@ RectTransform:
   m_Father: {fileID: 767205032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -40549,7 +40624,7 @@ RectTransform:
   m_Father: {fileID: 516749880}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -41736,7 +41811,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!222 &1405259756904555657
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -43065,6 +43140,10 @@ PrefabInstance:
     - target: {fileID: 3306264946438163920, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
       propertyPath: m_Name
       value: First Gate Entry (Arrange)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3306264946438163920, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
+      propertyPath: m_Layer
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 4270181906820626397, guid: 3b2d29c70b200664d84c0d6b7b8619b1, type: 3}
       propertyPath: doorToOpenID

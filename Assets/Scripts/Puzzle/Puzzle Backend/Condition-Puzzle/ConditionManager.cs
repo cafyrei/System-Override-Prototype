@@ -1,56 +1,138 @@
 using UnityEngine;
+using TMPro;
 
 public class ConditionManager : MonoBehaviour
 {
-    public int setNumber = 0;
-    int correctAnswers = 0;
-    [SerializeField] GameObject[] questionSets;
-    
+    [Header("Question Sets")]
+    [SerializeField] private GameObject[] questionSets;
 
-    void Start ()
+    [Header("Timer")]
+    [SerializeField] private float timeLimit = 30f;
+    [SerializeField] private TextMeshProUGUI timerText;
+
+    [Header("Progress")]
+    [SerializeField] private float requiredRatio = 2f / 3f;
+    [SerializeField] TextMeshProUGUI answerText;
+
+    private int setNumber = 0;
+    private int correctAnswers = 0;
+    private float timerTime;
+    private bool isPuzzleFinished;
+
+    private SceneTransition transition;
+    private PlayerMovement player;
+
+    private void Start()
     {
-        foreach(GameObject question in questionSets)
+        transition = FindAnyObjectByType<SceneTransition>();
+        player = FindAnyObjectByType<PlayerMovement>();
+
+        RestartPuzzle();
+    }
+
+    private void Update()
+    {
+        if (isPuzzleFinished) return;
+
+        timerTime -= Time.deltaTime;
+        UpdateTimerText();
+
+        if (timerTime <= 0f)
         {
-            question.SetActive(false);
+            RestartPuzzle();
         }
-        questionSets[setNumber].SetActive(true);
     }
 
-
-public void ChangeQuestion(bool correctAnswer)
-{
-    int requiredCorrectAnswers = Mathf.CeilToInt(questionSets.Length * 2f / 3f);
-
-    if (correctAnswer)
+    public void ChangeQuestion(bool correctAnswer)
     {
-        correctAnswers++;
-    }
+        if (isPuzzleFinished) return;
 
-    Debug.Log($"{correctAnswers}/{questionSets.Length}");
+        int requiredCorrectAnswers = Mathf.CeilToInt(questionSets.Length * requiredRatio);
 
-    setNumber++;
-
-    if (setNumber >= questionSets.Length)
-    {
-        if (correctAnswers >= requiredCorrectAnswers)
+        if (correctAnswer)
         {
-            Debug.Log("Puzzle Complete");
-
-            // WIN Implementation
+            correctAnswers++;
         }
-        else
+
+        answerText.text = $"Correct Answers: {correctAnswers}/{questionSets.Length}";
+
+        setNumber++;
+
+        if (setNumber >= questionSets.Length)
         {
-            Debug.Log("Retry Puzzle");
+            if (correctAnswers >= requiredCorrectAnswers)
+            {
+                PuzzleComplete();
+            }
+            else
+            {
+                RestartPuzzle();
+            }
 
-            // RestartPuzzle();
+            return;
         }
 
-        return;
+        ShowCurrentQuestion();
     }
 
-    for (int i = 0; i < questionSets.Length; i++)
+    private void ShowCurrentQuestion()
     {
-        questionSets[i].SetActive(i == setNumber);
+        for (int i = 0; i < questionSets.Length; i++)
+        {
+            questionSets[i].SetActive(i == setNumber);
+        }
     }
-}
+
+    private void RestartPuzzle()
+    {
+        Debug.Log("Retry Puzzle");
+
+        setNumber = 0;
+        correctAnswers = 0;
+        timerTime = timeLimit;
+        isPuzzleFinished = false;
+
+        ShowCurrentQuestion();
+        UpdateTimerText();
+    }
+
+    private void PuzzleComplete()
+    {
+        isPuzzleFinished = true;
+
+        Debug.Log("Condition Puzzle Complete");
+
+        if (CanvasManager.Instance != null)
+        {
+            CanvasManager.Instance.SetCanvasState(true);
+        }
+
+        if (ObjectiveManager.Instance != null)
+        {
+            ObjectiveManager.Instance.NextObjective();
+        }
+
+        if (player != null)
+        {
+            player.SetMovementState(true);
+            player.isInPuzzle = false;
+        }
+
+        string sceneName = gameObject.scene.name;
+
+        if (transition != null)
+        {
+            transition.UnloadScene(sceneName);
+        }
+    }
+
+    private void UpdateTimerText()
+    {
+        if (timerText == null) return;
+
+        int seconds = Mathf.CeilToInt(timerTime);
+        seconds = Mathf.Max(seconds, 0);
+
+        timerText.text = "Time Left: " + seconds.ToString();
+    }
 }
