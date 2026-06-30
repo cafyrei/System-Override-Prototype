@@ -22,6 +22,12 @@ public class MainMenuScript : MonoBehaviour
 
     PlayerInputHandler input;
 
+    void Awake ()
+    {
+        PlayerPrefs.DeleteAll();
+        PlayerPrefs.Save();
+    }
+
     void Start ()
     {
         input = FindAnyObjectByType<PlayerInputHandler>();
