@@ -194,7 +194,7 @@ public class PauseMenu : MonoBehaviour
         objectiveUI.SetActive(false);
         progressBar.SetActive(false);
 
-        player.SetMovementState(false);
+        player.SetMovementState(false, 0f);
     }
 
     public void Resume()

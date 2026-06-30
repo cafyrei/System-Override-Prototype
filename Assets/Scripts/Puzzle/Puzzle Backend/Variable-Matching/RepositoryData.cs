@@ -5,35 +5,55 @@ public class RepositoryData : MonoBehaviour
     public string requiredData;
     public bool isCorrectData;
 
-    [SerializeField] GameObject defaultDisplayImage;
-    [SerializeField] GameObject errorImage;
+    [SerializeField] private GameObject defaultDisplayImage;
+    [SerializeField] private GameObject errorImage;
+    [SerializeField] private GameObject correctImage;
 
-    [SerializeField] FunctionQuizManager quizManager;
-    void Start()
+    [SerializeField] private FunctionQuizManager quizManager;
+
+    private void Start()
     {
         defaultDisplayImage.SetActive(true);
         errorImage.SetActive(false);
+        correctImage.SetActive(false);
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.GetComponent<BlockData>() == null) return;
+        BlockData blockData = other.GetComponent<BlockData>();
 
-        BlockData blockData = other.gameObject.GetComponent<BlockData>();
+        if (blockData == null) return;
 
         if (requiredData == blockData.dataType)
         {
             isCorrectData = true;
+
+            defaultDisplayImage.SetActive(false);
+            errorImage.SetActive(false);
+            correctImage.SetActive(true);
+
             quizManager.CheckCombination();
         }
         else
         {
+            isCorrectData = false;
+
+            defaultDisplayImage.SetActive(false);
+            correctImage.SetActive(false);
             errorImage.SetActive(true);
         }
     }
 
-    void OnTriggerExit (Collider other)
+    private void OnTriggerExit(Collider other)
     {
+        BlockData blockData = other.GetComponent<BlockData>();
+
+        if (blockData == null) return;
+
         isCorrectData = false;
+
+        defaultDisplayImage.SetActive(true);
+        errorImage.SetActive(false);
+        correctImage.SetActive(false);
     }
 }

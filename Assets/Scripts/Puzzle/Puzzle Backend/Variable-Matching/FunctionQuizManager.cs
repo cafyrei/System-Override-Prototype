@@ -22,5 +22,6 @@ public class FunctionQuizManager : MonoBehaviour
     {
         if (!completed) return;
         // Logic about winning here
+        ObjectiveManager.Instance.NextObjective();
     }
 }
