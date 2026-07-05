@@ -15,6 +15,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 
     GameObject currentQuestion;
     PlayerMovement player;
+    QuestionUI ui;
 
     public bool hasInteractedWith => isDone;
     public bool isDone;
@@ -41,7 +42,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     void OpenQuiz()
     {
         canAnswer = true;
-        player.SetMovementState(false);
+        player.SetMovementState(false, 0f);
         boothImage.SetActive(true);
     }
 
@@ -53,7 +54,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             
             currentQuestion = Instantiate(questionPrefabs[index]);
             
-            QuestionUI ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);
+            ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);
 
             // if (PlayerPrefs.GetInt("districtNumber") == 99)
             // {
@@ -84,16 +85,16 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             {
                 icon.SetActive(false);
             }
-            CloseQuiz();
+            ui.ShowWinPanel();
         }
         else
         {
             SoundManager.PlaySound(SoundType.INCORRECT_ANSWER);
-            CloseQuiz();
+            ui.ShowFailPanel();
         }
     }
 
-    void CloseQuiz()
+    public void CloseQuiz()
     {
         if (currentQuestion != null)
         {

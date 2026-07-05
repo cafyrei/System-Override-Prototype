@@ -1,11 +1,7 @@
-using Unity.VectorGraphics;
 using UnityEngine;
 
 public class Objective_Checker : MonoBehaviour
 {
-    // =====================
-    // WASTED HOUR: 2 Hours
-    // =====================
     public enum ObjectiveType
     {
         Gate,
@@ -16,6 +12,7 @@ public class Objective_Checker : MonoBehaviour
     [SerializeField] private ObjectiveType type;
     [SerializeField] private int index;
     [SerializeField] private MonoBehaviour building;
+    [SerializeField] private ObjectiveMarker objMarker;
 
     [Header("UI Panels (Relay Only)")]
     [SerializeField] private GameObject warningPanel;
@@ -44,15 +41,16 @@ public class Objective_Checker : MonoBehaviour
     {
         if (building != null)
             building.enabled = false;
-        if (relayAnimator != null) relayAnimator.SetBool("Working", true);
+
+        if (relayAnimator != null)
+            relayAnimator.SetBool("Working", true);
+
+        UpdateState();
     }
 
     private void HandleObjectiveChanged(ObjectiveData obj)
     {
-        if (type == ObjectiveType.Relay)
-            UpdateRelay();
-        else
-            UpdateState();
+        UpdateState();
     }
 
     private void UpdateState()
@@ -69,10 +67,11 @@ public class Objective_Checker : MonoBehaviour
                 break;
 
             case ObjectiveType.Relay:
-                UpdateRelay();
+                UpdateRelay(isCurrent);
                 break;
         }
     }
+
     private void UpdateGate(bool isCurrent)
     {
         if (building != null)
@@ -80,9 +79,21 @@ public class Objective_Checker : MonoBehaviour
 
         if (markingObject != null)
             markingObject.SetActive(isCurrent);
+
+        if (objMarker == null || markingObject == null)
+            return;
+
+        if (isCurrent)
+        {
+            objMarker.SetTarget(markingObject.transform);
+        }
+        else
+        {
+            objMarker.ClearTargetIfCurrent(markingObject.transform);
+        }
     }
 
-    private void UpdateRelay()
+    private void UpdateRelay(bool isCurrent)
     {
         int currentIndex = ObjectiveManager.Instance.CurrentIndex;
 
@@ -101,18 +112,34 @@ public class Objective_Checker : MonoBehaviour
             if (worldIcon != null) worldIcon.SetActive(false);
             if (minimapIcon != null) minimapIcon.SetActive(false);
             if (relayAnimator != null) relayAnimator.SetBool("Working", false);
-
             if (building != null) building.enabled = false;
+
+            ClearRelayMarkerIfCurrent();
         }
-        else if (index == currentIndex)
+        else if (isCurrent)
         {
             if (interactPanel != null) interactPanel.SetActive(true);
             if (building != null) building.enabled = true;
+
+            if (objMarker != null && building != null)
+            {
+                objMarker.SetTarget(building.transform);
+            }
         }
         else
         {
             if (warningPanel != null) warningPanel.SetActive(true);
             if (building != null) building.enabled = false;
+
+            ClearRelayMarkerIfCurrent();
+        }
+    }
+
+    private void ClearRelayMarkerIfCurrent()
+    {
+        if (objMarker != null && building != null)
+        {
+            objMarker.ClearTargetIfCurrent(building.transform);
         }
     }
 }

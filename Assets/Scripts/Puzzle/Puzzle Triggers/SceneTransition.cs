@@ -45,7 +45,7 @@ public class SceneTransition : MonoBehaviour
     {
         isTransitioning = true;
 
-        yield return Fade(1f);
+        yield return Fade(1f, true);
 
         SetWorldCanvasState(false);
 
@@ -56,7 +56,7 @@ public class SceneTransition : MonoBehaviour
             yield return loadOperation;
         }
 
-        yield return Fade(0f);
+        yield return Fade(0f, false);
 
         isTransitioning = false;
     }
@@ -65,7 +65,7 @@ public class SceneTransition : MonoBehaviour
     {
         isTransitioning = true;
 
-        yield return Fade(1f);
+        yield return Fade(1f, true);
 
         Scene scene = SceneManager.GetSceneByName(sceneName);
 
@@ -87,7 +87,7 @@ public class SceneTransition : MonoBehaviour
             camera.SetActive(true);
         }
 
-        yield return Fade(0f);
+        yield return Fade(0f, false);
 
         isTransitioning = false;
     }
@@ -98,7 +98,7 @@ public class SceneTransition : MonoBehaviour
 
         Time.timeScale = 1f;
 
-        yield return Fade(1f);
+        yield return Fade(1f, true);
 
         Scene scene = SceneManager.GetSceneByName(sceneName);
 
@@ -136,7 +136,7 @@ public class SceneTransition : MonoBehaviour
 
         // EventSystemReset();
 
-        yield return Fade(0f);
+        yield return Fade(0f, false);
 
         isTransitioning = false;
     }
@@ -171,7 +171,7 @@ public class SceneTransition : MonoBehaviour
         return false;
     }
 
-    private IEnumerator Fade(float targetAlpha)
+    private IEnumerator Fade(float targetAlpha, bool faded)
     {
         if (fadeImage == null)
             yield break;
@@ -188,7 +188,11 @@ public class SceneTransition : MonoBehaviour
             yield return null;
         }
 
-        SoundManager.PlaySound(SoundType.FADE_SFX);
+        if (faded)
+        {
+            SoundManager.PlaySound(SoundType.FADE_SFX);
+        }
+        
         SetAlpha(targetAlpha);
     }
 
