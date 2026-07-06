@@ -9,6 +9,8 @@ public class QuizManager : MonoBehaviour
     public TextMeshProUGUI timerText;
     private List<ItemSlot> activeSlots;
     public GameObject puzzlePanel;
+    public GameObject winPanel;
+    public GameObject losePanel;
     public GameObject player;
 
     private GameObject currentEnemy;
@@ -43,6 +45,14 @@ public class QuizManager : MonoBehaviour
         currentTime = timeLimit;
         currentEnemy = enemyObject;
         puzzlePanel = panel;
+
+        // Get the win and lose panels from the puzzle panel
+        winPanel = panel.transform.Find("winPanel").transform.gameObject;
+        losePanel = panel.transform.Find("losePanel").transform.gameObject;
+
+        // Immediately set them to false
+        winPanel.SetActive(false);
+        losePanel.SetActive(false);
 
         PuzzleInstance instance =
             panel.GetComponent<PuzzleInstance>();
@@ -98,42 +108,76 @@ public class QuizManager : MonoBehaviour
 
     private void HandleResult(bool success)
     {
-        Time.timeScale = 1f;
 
-        if (puzzlePanel != null)
-            puzzlePanel.SetActive(false);
+        // if (puzzlePanel != null)
+        //     puzzlePanel.SetActive(false);
+
+        // Handle Success
+
+        if (success)
+        {
+            winPanel.SetActive(true);
+            
+            UnityEngine.UI.Button proceedButton = winPanel.transform.Find("Proceed").GetComponent<UnityEngine.UI.Button>();
+
+            proceedButton.onClick.RemoveAllListeners();
+            proceedButton.onClick.AddListener(WinButton);
+        }
+        else
+        {
+            losePanel.SetActive(true);
+
+            UnityEngine.UI.Button retryButton = losePanel.transform.Find("Retry").GetComponent<UnityEngine.UI.Button>();
+            
+            retryButton.onClick.RemoveAllListeners();
+            retryButton.onClick.AddListener(LoseButton);
+        }
+    }
+
+    // Migrated the codes from HandleResult() into two buttons
+    public void WinButton()
+    {
+        // Resumes Time
+        Time.timeScale = 1f;
 
         PlayerMovement2D movement = player.GetComponent<PlayerMovement2D>();
 
         if (movement != null)
             movement.enabled = true;
 
-        if (!success)
-        {
-            string currentPuzzleSceneName = gameObject.scene.name;
-            Debug.Log($"[QuizManager] Player failed puzzle. Requesting safe reload for: {currentPuzzleSceneName}");
-
-            CanvasManager.Instance.SetCanvasState(false);
-
-            SceneTransition transition = FindAnyObjectByType<SceneTransition>();
-            if (transition != null)
-            {
-                Debug.Log("Proper Restart");
-                CanvasManager.Instance.SetCanvasState(false);
-                transition.RestartPuzzleScene(currentPuzzleSceneName);
-            }
-            else
-            {
-                SceneManager.LoadScene(currentPuzzleSceneName);
-            }
-
-            return;
-        }
         if (currentEnemy != null)
         {
             Destroy(currentEnemy);
         }
 
         currentEnemy = null;
+
+        winPanel.SetActive(false);
+        puzzlePanel.SetActive(false);
+    }
+
+    public void LoseButton()
+    {
+        // Resumes Time
+        Time.timeScale = 1f;
+
+        losePanel.SetActive(false);
+
+        string currentPuzzleSceneName = gameObject.scene.name;
+        Debug.Log($"[QuizManager] Player failed puzzle. Requesting safe reload for: {currentPuzzleSceneName}");
+
+        CanvasManager.Instance.SetCanvasState(false);
+
+        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+        if (transition != null)
+        {
+            Debug.Log("Proper Restart");
+            CanvasManager.Instance.SetCanvasState(false);
+            transition.RestartPuzzleScene(currentPuzzleSceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(currentPuzzleSceneName);
+        }
     }
 }

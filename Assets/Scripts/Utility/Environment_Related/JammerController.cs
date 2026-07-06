@@ -7,6 +7,7 @@ public class JammerController : MonoBehaviour, IInteractable
     [SerializeField] private Transform pivotPoint;
     [SerializeField] private CinemachineCamera cannonAimCamera;
     [SerializeField] private GameObject overridePanel;
+    [SerializeField] private GameObject instructionPanel;
     [SerializeField] private GameObject interactPanel;
     [SerializeField] private GameObject playerGameObject;
     [SerializeField] private GameObject lowPowerPanel;
@@ -30,6 +31,9 @@ public class JammerController : MonoBehaviour, IInteractable
     {
         if (overridePanel != null)
             overridePanel.SetActive(false);
+
+        if (instructionPanel != null)
+            instructionPanel.SetActive(false);
 
         UpdatePanels();
 
@@ -56,6 +60,7 @@ public class JammerController : MonoBehaviour, IInteractable
     private void EnterJammer(GameObject player)
     {
         CanvasManager.Instance.SetCanvasState(false);
+        instructionPanel.SetActive(true);
 
         currentPlayer = player.GetComponent<PlayerMovement>();
         currentPlayerInput = player.GetComponent<PlayerInputHandler>();
@@ -86,6 +91,11 @@ public class JammerController : MonoBehaviour, IInteractable
 
         if (overridePanel != null)
             overridePanel.SetActive(false);
+        
+        if (instructionPanel != null)
+        {
+            instructionPanel.SetActive(false);
+        }
 
         if (currentPlayer != null)
             currentPlayer.SetMovementState(true);
@@ -141,6 +151,7 @@ public class JammerController : MonoBehaviour, IInteractable
         if (currentPlayerInput.Ability1Tap && !overrideEmitter.overrideSuccess)
         {
             overridePanel.SetActive(true);
+            instructionPanel.SetActive(false);
         }
     }
 
@@ -176,5 +187,7 @@ public class JammerController : MonoBehaviour, IInteractable
     {
         if (overridePanel != null)
             overridePanel.SetActive(false);
+        if (instructionPanel != null)
+            instructionPanel.SetActive(true);
     }
 }

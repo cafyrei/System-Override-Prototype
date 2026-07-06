@@ -39,12 +39,14 @@ public class PlayerHealth : MonoBehaviour
 
     public bool hit;
     bool isDead;
+    PlayerMovement player;
 
     private float meleeHitCooldown = 0.8f;
     void Start()
     {
         displayedHealth = currentHealth;
         initialColor = healthText.color;
+        player = GetComponent<PlayerMovement>();
         
         defeatPanel.SetActive(false);
 
@@ -90,10 +92,11 @@ public class PlayerHealth : MonoBehaviour
 
         animator.SetBool("Death", true);
         SoundManager.PlaySound(SoundType.DEATH);
-
-        yield return new WaitForSeconds(3f);
-
+        player.SetMovementState(false);
         defeatPanel.SetActive(true);
+
+        yield return new WaitForSeconds(2f);
+
         LoadingScreen.Instance.SwitchToScene($"District-{PlayerPrefs.GetInt("districtNumber")}");
         // SceneManager.LoadScene(gameObject.scene.name);
     }

@@ -416,7 +416,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlotPuzzle1
   placeholderImage: {fileID: 0}
   answerEvaluationImage: {fileID: 0}
-  correctAnswer: any
+  correctAnswer: namePrint
   correctColor: {r: 0, g: 1, b: 0, a: 1}
   wrongColor: {r: 1, g: 0, b: 0, a: 1}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
@@ -1141,6 +1141,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArrangeInOrderManager
   timerText: {fileID: 5414686734968847300}
   puzzlePanel: {fileID: 676215460}
+  failPanel: {fileID: 0}
+  successPanel: {fileID: 0}
   timeLimit: 30
 --- !u!4 &1792564367
 Transform:
@@ -1209,7 +1211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4d8fccc84214ba46bc4027754591824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  value: initialization
+  value: any
   id: 0
 --- !u!114 &1893715830
 MonoBehaviour:
@@ -1612,7 +1614,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4d8fccc84214ba46bc4027754591824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  value: any
+  value: namePrint
   id: 0
 --- !u!224 &3712328530589236366
 RectTransform:
@@ -1647,7 +1649,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlotPuzzle1
   placeholderImage: {fileID: 0}
   answerEvaluationImage: {fileID: 0}
-  correctAnswer: initialization
+  correctAnswer: any
   correctColor: {r: 0, g: 1, b: 0, a: 1}
   wrongColor: {r: 1, g: 0, b: 0, a: 1}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}

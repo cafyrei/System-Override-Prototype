@@ -105,6 +105,7 @@ public class SceneTransition : MonoBehaviour
         if (scene.IsValid() && scene.isLoaded)
         {
             AsyncOperation unloadOperation = SceneManager.UnloadSceneAsync(sceneName);
+            CanvasManager.Instance.SetCanvasState(false);
 
             if (unloadOperation != null)
             {
@@ -117,6 +118,7 @@ public class SceneTransition : MonoBehaviour
         }
 
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+        CanvasManager.Instance.SetCanvasState(false);
 
         if (loadOperation != null)
         {

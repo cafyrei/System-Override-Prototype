@@ -10,9 +10,13 @@ public class ArrangeInOrderManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private GameObject puzzlePanel;
+    [SerializeField] private GameObject failPanel;
+    [SerializeField] private GameObject successPanel;
 
     [Header("Settings")]
     [SerializeField] private float timeLimit = 30f;
+    public static int attempts;
+    private int maxAttemptsBeforeReveal = 0;
     private PlayerMovement player;
 
     private string doorToOpenID;
@@ -84,6 +88,8 @@ public class ArrangeInOrderManager : MonoBehaviour
         Time.timeScale = 1f;
 
         puzzlePanel.SetActive(true);
+        successPanel.SetActive(false);
+        failPanel.SetActive(false);
 
         SetupSubmitButton();
         FetchSlots();
@@ -165,18 +171,30 @@ public class ArrangeInOrderManager : MonoBehaviour
     private IEnumerator EndPuzzleRoutine(bool success)
     {
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+        string sceneName = gameObject.scene.name;
+
         isRunning = false;
 
         if (!success)
         {
             Debug.Log("[ArrangeInOrderManager] Player failed puzzle.");
-            string sceneName = gameObject.scene.name;
+
+            attempts++;
 
             yield return new WaitForSecondsRealtime(1.2f);
 
             if (puzzlePanel != null)
             {
                 puzzlePanel.SetActive(false);
+            }
+
+            if (attempts > maxAttemptsBeforeReveal)
+            {
+                if (failPanel != null)
+                {
+                    failPanel.SetActive(true);
+                }
+                yield break;
             }
 
             if (transition != null)
@@ -187,8 +205,11 @@ public class ArrangeInOrderManager : MonoBehaviour
             {
                 SceneManager.LoadScene(sceneName);
             }
+        }
 
-            yield break;
+        if (successPanel != null)
+        {
+            successPanel.SetActive(true);
         }
 
         yield return new WaitForSecondsRealtime(0.8f);
@@ -200,7 +221,6 @@ public class ArrangeInOrderManager : MonoBehaviour
 
         if (transition != null)
         {
-            string sceneName = gameObject.scene.name;
             transition.UnloadScene(sceneName);
         }
 
@@ -220,10 +240,26 @@ public class ArrangeInOrderManager : MonoBehaviour
             if (player != null)
             {
                 player.SetMovementState(true);
+                attempts = 0;
                 player.isInPuzzle = false;
             }
         }
 
         PuzzleSession.isFinalPuzzle = false;
+    }
+
+    public void RetryButton()
+    {
+        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+        string sceneName = gameObject.scene.name;
+
+        if (transition != null)
+        {
+            transition.RestartPuzzleScene(sceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(sceneName);
+        }
     }
 }
