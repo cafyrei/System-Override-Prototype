@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 using Unity.Cinemachine;
+using System.Collections.Generic;
+
 
 public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 {
@@ -8,6 +10,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     [SerializeField] GameObject[] questionPrefabs;
     [SerializeField] CinemachineCamera cameraLocation;
     [SerializeField] GameObject[] icons;
+    static List<int> answeredQuizzes = new List<int>();
 
     // ADDED: Individual booths can now hold their own unique milestone audio clips!
     [Header("Milestone Audio (Optional)")]
@@ -20,6 +23,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     public bool hasInteractedWith => isDone;
     public bool isDone;
     bool canAnswer = true;
+    int index;
 
     void Start()
     {
@@ -50,22 +54,28 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     {
         if (currentQuestion == null)
         {
-            int index = Random.Range(0, questionPrefabs.Length);
-            
+            if (answeredQuizzes.Count >= questionPrefabs.Length)
+            {
+                CloseQuiz();
+                return;
+            }
+
+            index = Random.Range(0, questionPrefabs.Length);
+
+            while (answeredQuizzes.Contains(index))
+            {
+                index = Random.Range(0, questionPrefabs.Length);
+            }
+
             currentQuestion = Instantiate(questionPrefabs[index]);
-            
+
             ui = currentQuestion.GetComponentInChildren<QuestionUI>(true);
 
-            // if (PlayerPrefs.GetInt("districtNumber") == 99)
-            // {
-                if (ui != null)
-                {
-                    ui.Init(this, boothClips);
-                }
-            // }
-
+            if (ui != null)
+            {
+                ui.Init(this, boothClips);
+            }
         }
-
         currentQuestion.SetActive(true);
     }
 
@@ -85,6 +95,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
             {
                 icon.SetActive(false);
             }
+            answeredQuizzes.Add(index);
             ui.ShowWinPanel();
         }
         else

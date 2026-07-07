@@ -16,7 +16,7 @@ public class ArrangeInOrderManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float timeLimit = 30f;
     public static int attempts;
-    private int maxAttemptsBeforeReveal = 0;
+    private int maxAttemptsBeforeReveal = 3;
     private PlayerMovement player;
 
     private string doorToOpenID;
@@ -205,6 +205,7 @@ public class ArrangeInOrderManager : MonoBehaviour
             {
                 SceneManager.LoadScene(sceneName);
             }
+            yield break;
         }
 
         if (successPanel != null)
