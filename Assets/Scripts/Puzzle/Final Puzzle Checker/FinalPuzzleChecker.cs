@@ -12,7 +12,6 @@ public class FinalPuzzleChecker : MonoBehaviour
 
     [Header("Panel for Completing District")]
     [SerializeField] private GameObject panel;
-    // ADD CAMERA HERE
 
     private void OnEnable()
     {
@@ -75,8 +74,36 @@ public class FinalPuzzleChecker : MonoBehaviour
     {
         yield return new WaitForSeconds(1.5f);
 
+        // Cursor.lockState = CursorLockMode.None;
+        // Cursor.visible = true;
+
+        ShowPanel();
+
+        if (PlayerPrefs.GetInt("districtNumber") >= 3)
+        {
+            EndingCutscene cutscene = FindAnyObjectByType<EndingCutscene>();
+
+            if (cutscene != null)
+            {
+                cutscene.StartCutscene();
+            }
+            Time.timeScale = 1f;
+        }
+        else
+        {
+            Time.timeScale = 0f;
+        }
+
         int districtNumber = PlayerPrefs.GetInt("districtNumber");
-        PlayerPrefs.SetInt("districtNumber", districtNumber + 1);
+
+        if (districtNumber >= 3)
+        {
+            PlayerPrefs.SetInt("hasFinishedTheGame", 1);
+        }
+        else
+        {
+            PlayerPrefs.SetInt("districtNumber", districtNumber + 1);
+        }
         PlayerPrefs.Save();
 
         if (player != null)
@@ -84,12 +111,5 @@ public class FinalPuzzleChecker : MonoBehaviour
             player.SetMovementState(false);
             player.isInPuzzle = true;
         }
-
-        // Cursor.lockState = CursorLockMode.None;
-        // Cursor.visible = true;
-
-        ShowPanel();
-
-        Time.timeScale = 0f;
     }
 }

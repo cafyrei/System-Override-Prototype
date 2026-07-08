@@ -62,6 +62,7 @@ public class ChallengeTrigger : MonoBehaviour, IInteractable
 
         timer = preparationTime;
         preparationRunning = true;
+        CanvasManager.Instance.SetCanvasState(true);
 
         UpdateTimerUI();
     }

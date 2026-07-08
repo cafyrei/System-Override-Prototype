@@ -3,16 +3,15 @@ using System.Collections;
 using Unity.Cinemachine;
 using System.Collections.Generic;
 
-
 public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 {
     [SerializeField] GameObject boothImage;
     [SerializeField] GameObject[] questionPrefabs;
     [SerializeField] CinemachineCamera cameraLocation;
     [SerializeField] GameObject[] icons;
-    static List<int> answeredQuizzes = new List<int>();
 
-    // ADDED: Individual booths can now hold their own unique milestone audio clips!
+    static HashSet<int> answeredQuizzes = new HashSet<int>();
+
     [Header("Milestone Audio (Optional)")]
     [SerializeField] private AudioClip[] boothClips;
 
@@ -34,6 +33,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
     public void Interact()
     {
         if (isDone) return;
+
         SoundManager.PlaySound(SoundType.OPEN_QUIZ, 0.3f);
 
         cameraLocation.Priority = 5;
@@ -52,6 +52,7 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
 
     void ShowQuestion()
     {
+        Debug.Log(answeredQuizzes.Count);
         if (currentQuestion == null)
         {
             if (answeredQuizzes.Count >= questionPrefabs.Length)
@@ -76,34 +77,43 @@ public class QuestionPuzzle : MonoBehaviour, IInteractable, InteractInterface
                 ui.Init(this, boothClips);
             }
         }
-        currentQuestion.SetActive(true);
+
+        if (currentQuestion != null)
+        {
+            currentQuestion.SetActive(true);
+        }
     }
 
-    public void Answer(bool isCorrect)
+public void Answer(bool isCorrect)
+{
+
+    if (isCorrect)
     {
-        if (!canAnswer || isDone) return;
 
-        canAnswer = false;
+        isDone = true;
 
-        if (isCorrect)
+        answeredQuizzes.Add(index);
+
+        ObjectiveManager.Instance.AddPhoneBoothProgress(1);
+
+        SoundManager.PlaySound(SoundType.CORRECT_ANSWER);
+
+        foreach (var icon in icons)
         {
-            isDone = true;
-            ObjectiveManager.Instance.AddPhoneBoothProgress(1);
-            SoundManager.PlaySound(SoundType.CORRECT_ANSWER);
-
-            foreach (var icon in icons)
+            if (icon != null)
             {
                 icon.SetActive(false);
             }
-            answeredQuizzes.Add(index);
-            ui.ShowWinPanel();
         }
-        else
-        {
-            SoundManager.PlaySound(SoundType.INCORRECT_ANSWER);
-            ui.ShowFailPanel();
-        }
+        ui.ShowWinPanel();
     }
+    else
+    {
+        SoundManager.PlaySound(SoundType.INCORRECT_ANSWER);
+
+        ui.ShowFailPanel();
+    }
+}
 
     public void CloseQuiz()
     {

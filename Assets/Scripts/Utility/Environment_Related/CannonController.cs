@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.Cinemachine;
+using TMPro;
 
 public class CannonController : MonoBehaviour, IInteractable
 {
@@ -14,6 +15,7 @@ public class CannonController : MonoBehaviour, IInteractable
     [SerializeField] private GameObject playerPolySurface;
     [SerializeField] private LineRenderer trajectoryLine;
     [SerializeField] private ChallengeTrigger challengeTrigger;
+    [SerializeField] private TextMeshProUGUI bulletCountText;
 
 
     [Header("Movement")]
@@ -190,6 +192,11 @@ public class CannonController : MonoBehaviour, IInteractable
             {
                 Shoot();
             }
+        }
+
+        if (bulletCountText != null)
+        {
+            bulletCountText.text = $"Bullets Left: {bullets}";
         }
     }
 

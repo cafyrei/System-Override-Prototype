@@ -16,6 +16,8 @@ public class RestoreMachine : MonoBehaviour
     {
         chip.tag = "Restored";
         chip.SetActive(false);
+        chip.GetComponent<MeshRenderer>().material.color = Color.green;
+        
         yield return new WaitForSeconds(1.5f);
 
         chip.SetActive(true);

@@ -9,7 +9,7 @@ public class PuzzleInteract : MonoBehaviour, IInteractable, InteractInterface
     [SerializeField] private bool isFinalPuzzle;
 
     public bool hasInteractedWith => isDone;
-    public bool isDone; 
+    public bool isDone;
     public bool alreadyClicked = false;
 
     public void Interact()

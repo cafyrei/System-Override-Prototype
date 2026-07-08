@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class BrokenMachine : MonoBehaviour, IInteractable
@@ -6,6 +7,7 @@ public class BrokenMachine : MonoBehaviour, IInteractable
     [SerializeField] GameObject chip;
     [SerializeField] GameObject correspondingLight;
     [SerializeField] FinalMachine finalMachine;
+    [SerializeField] CinemachineCamera cinemachineCamera;
 
     BoxCollider boxCollider;
     Material material;
@@ -41,6 +43,23 @@ public class BrokenMachine : MonoBehaviour, IInteractable
         boxCollider.isTrigger = true;
     }
 
+    IEnumerator WaitForCameraSwitch()
+    {
+        cinemachineCamera.Priority = 50;
+        PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
+        player.SetMovementState(false);
+
+        yield return new WaitForSeconds(1f);
+
+        material.color = Color.green;
+        finalMachine.LightTurnedGreen(correspondingLight);
+
+        yield return new WaitForSeconds(1f);
+
+        cinemachineCamera.Priority = 0;
+        player.SetMovementState(true);
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (restored) return;
@@ -51,9 +70,7 @@ public class BrokenMachine : MonoBehaviour, IInteractable
 
             other.gameObject.SetActive(false);
 
-            material.color = Color.green;
-
-            finalMachine.LightTurnedGreen(correspondingLight);
+            StartCoroutine(WaitForCameraSwitch());
         }
     }
 }

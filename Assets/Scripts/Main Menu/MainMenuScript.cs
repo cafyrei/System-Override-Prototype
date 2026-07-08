@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 public enum MenuState
 {
-    MAINMENU, LEARN, OPTION, HOWTOPLAY, INSIDELEARN
+    MAINMENU, LEARN, OPTION, HOWTOPLAY, INSIDELEARN, STAGES
 }
 // THIS IS THE MAIN SCRIPT FOR MAIN MENU, THIS CONTAINS ALL THE BUTTON FUNCTIONS INSIDE THE MAIN MENU
 public class MainMenuScript : MonoBehaviour
@@ -13,10 +14,14 @@ public class MainMenuScript : MonoBehaviour
     [SerializeField] GameObject optionPanel;
     [SerializeField] GameObject howToPlayPanel;
     [SerializeField] GameObject learnPanel;
+    [SerializeField] GameObject stagesPanel;
 
     [Header("Learn Panels")]
     [SerializeField] GameObject fundamentalsPanel;
     [SerializeField] GameObject gameProgrammingPanel;
+
+    [Header("Stage Button")] 
+    [SerializeField] Button stageButton;
 
     MenuState currentState;
 
@@ -40,6 +45,11 @@ public class MainMenuScript : MonoBehaviour
             PlayerPrefs.SetInt("districtNumber", 0);
         }
 
+        if (PlayerPrefs.HasKey("hasFinishedTheGame")) {
+            PlayerPrefs.SetInt("hasFinishedTheGame", 0);
+        }
+
+
         currentState = MenuState.MAINMENU;
     }
 
@@ -50,6 +60,16 @@ public class MainMenuScript : MonoBehaviour
             HandleESCInput();
             input.PauseTap = false;
         }
+
+        if (PlayerPrefs.GetInt("hasFinishedTheGame") == 1)
+        {
+            stageButton.interactable = true;
+        }
+        else
+        {
+            stageButton.interactable = false;
+        }
+
     }
 
     public void StartGame()
@@ -81,6 +101,13 @@ public class MainMenuScript : MonoBehaviour
         currentState = MenuState.LEARN;
     }
 
+    public void Stages()
+    {
+        CloseAllPanels();
+        stagesPanel.SetActive(true);
+        currentState = MenuState.STAGES;
+    }
+
     public void Options()
     {
         CloseAllPanels();
@@ -100,6 +127,28 @@ public class MainMenuScript : MonoBehaviour
         Application.Quit();
     }
 
+    // LEVELS
+    public void PlayStage1()
+    {
+        PlayerPrefs.SetInt("districtNumber", 1);
+        PlayerPrefs.Save();
+        LoadingScreen.Instance.SwitchToScene("District-1"); return;
+    }
+
+    public void PlayStage2()
+    {
+        PlayerPrefs.SetInt("districtNumber", 2);
+        PlayerPrefs.Save();
+        LoadingScreen.Instance.SwitchToScene("District-2"); return;
+    }
+
+    public void PlayStage3()
+    {
+        PlayerPrefs.SetInt("districtNumber", 3);
+        PlayerPrefs.Save();
+        LoadingScreen.Instance.SwitchToScene("District-3"); return;
+    }
+
 #endregion
 
 #region ScriptFunctions
@@ -111,6 +160,7 @@ public class MainMenuScript : MonoBehaviour
         learnPanel.SetActive(false);
         fundamentalsPanel.SetActive(false);
         gameProgrammingPanel.SetActive(false);
+        stagesPanel.SetActive(false);
     }
 
     void HandleESCInput()
@@ -120,6 +170,7 @@ public class MainMenuScript : MonoBehaviour
             case MenuState.OPTION:
             case MenuState.HOWTOPLAY:
             case MenuState.LEARN:
+            case MenuState.STAGES:
                 OpenMainMenu();
                 break;
 
