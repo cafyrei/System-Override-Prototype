@@ -63,11 +63,11 @@ public class MainMenuScript : MonoBehaviour
 
         if (PlayerPrefs.GetInt("hasFinishedTheGame") == 1)
         {
-            stageButton.interactable = true;
+            stageButton.interactable = false;
         }
         else
         {
-            stageButton.interactable = false;
+            stageButton.interactable = true;
         }
 
     }
