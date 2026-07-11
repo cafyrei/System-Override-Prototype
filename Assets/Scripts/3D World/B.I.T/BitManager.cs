@@ -53,10 +53,27 @@ public class BitManager : MonoBehaviour
         {
             foreach (var passive in currentModule.passiveAbilities)
                 passive.Activate();
+
+            foreach (var module in modules)
+            {
+                foreach (var renderer in module.moduleRenderers)
+                {
+                    if (renderer == null) continue;
+
+                    var mat = renderer.material;
+
+                    if (module == currentModule)
+                    {
+                        // ACTIVE MODULE
+                        mat.SetColor("_BaseColor", module.moduleColor);
+
+                        mat.EnableKeyword("_EMISSION");
+                        mat.SetColor("_EmissionColor", module.moduleColor * 5f);
+                    }
+                }
+            }
         }
 
-        // Sets the UI for selected type
-    
         skillSelectorUI.SetModule(type);
     }
 }

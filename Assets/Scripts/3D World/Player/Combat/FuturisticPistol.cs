@@ -15,6 +15,7 @@ public class FuturisticPistol : MonoBehaviour
     [SerializeField] private PlayerMovement player;
     [SerializeField] private PlayerCombat combat;
     [SerializeField] private Animator animator;
+    [SerializeField] private Animator gunAnimator;
 
     private bool isAiming;
     private float nextFireTime;
@@ -65,7 +66,6 @@ public class FuturisticPistol : MonoBehaviour
     {
         inputHandler = GetComponentInParent<PlayerInputHandler>();
         combat = GetComponentInParent<PlayerCombat>();
-        animator = GetComponentInParent<Animator>();
         player = GetComponentInParent<PlayerMovement>();
 
         impulseSource = GetComponent<CinemachineCollisionImpulseSource>();
@@ -91,6 +91,7 @@ public class FuturisticPistol : MonoBehaviour
         isAiming = aimInput;
 
         animator.SetBool("Aim", aimInput);
+        gunAnimator.SetBool("isAiming", aimInput);
         aimRig.weight = aimInput ? 1f : 0f;
 
         if (!player.canAim)
