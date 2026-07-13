@@ -24,7 +24,7 @@ public class AudioVisualizer : MonoBehaviour
  
     void Update()
     {
-        audioSource.GetSpectrumData(spectrumData, 0, fftWindow);
+            audioSource.GetSpectrumData(spectrumData, 0, fftWindow);
         var blockSize = spectrumData.Length / bars.Length / (int)frequencyFocusWindow;
         for (int i = 0; i < bars.Length; ++i)
         {
