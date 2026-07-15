@@ -248,5 +248,10 @@ public class PlayerMovement : MonoBehaviour
         {
             cameraSwitcher.isAiming = false;
         }
+
+        if(cameraSwitcher != null)
+        {
+            cameraSwitcher.SetCameraControl(state);
+        }   
     }
 }
