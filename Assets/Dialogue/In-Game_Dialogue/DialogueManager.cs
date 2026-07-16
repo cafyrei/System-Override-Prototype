@@ -17,10 +17,11 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private Image speakerImage;
 
-    private Coroutine dialogueRoutine;
+    [Header("Typing Settings")]
+    [SerializeField] private float typingSpeed = 0.03f;
 
-    // Tracks the currently active cutscene camera
-    private CinemachineCamera currentCutsceneCamera;
+    private Coroutine dialogueRoutine;
+    private bool isTyping = false;
 
     private void Awake()
     {
@@ -43,21 +44,24 @@ public class DialogueManager : MonoBehaviour
 
         dialogueRoutine = StartCoroutine(AutoDialogue(dialogueData));
     }
+
     private IEnumerator AutoDialogue(DialogueData dialogueData)
     {
         dialoguePanel.SetActive(true);
 
         foreach (DialogueLine line in dialogueData.lines)
         {
+            // Camera switching
             if (!string.IsNullOrEmpty(line.cutsceneCameraID) && CutsceneCameraRegistry.Instance != null)
             {
                 CutsceneCameraRegistry.Instance.Activate(line.cutsceneCameraID);
             }
 
+            // UI setup
             speakerNameText.text = line.speakerName;
-            dialogueText.text = line.text;
             speakerImage.sprite = line.speakerImage;
 
+            // Play voice
             float waitTime = line.displayTime;
 
             if (line.voiceClip != null)
@@ -69,9 +73,19 @@ public class DialogueManager : MonoBehaviour
                 waitTime = Mathf.Max(waitTime, line.voiceClip.length);
             }
 
-            yield return new WaitForSeconds(waitTime);
+            StartCoroutine(TypeLine(line.text)); 
+
+            if (line.voiceClip != null)
+            {
+                yield return new WaitWhile(() => voiceSource.isPlaying);
+            }
+            else
+            {
+                yield return new WaitForSeconds(line.displayTime);
+            }
         }
 
+        // Cleanup
         voiceSource.Stop();
 
         if (CutsceneCameraRegistry.Instance != null)
@@ -81,5 +95,19 @@ public class DialogueManager : MonoBehaviour
 
         dialoguePanel.SetActive(false);
         dialogueRoutine = null;
+    }
+
+    private IEnumerator TypeLine(string text)
+    {
+        isTyping = true;
+        dialogueText.text = "";
+
+        foreach (char letter in text)
+        {
+            dialogueText.text += letter;
+            yield return new WaitForSeconds(typingSpeed);
+        }
+
+        isTyping = false;
     }
 }

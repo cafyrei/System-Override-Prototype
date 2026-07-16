@@ -9,6 +9,7 @@ public class DistrictOverview : MonoBehaviour
     PlayerMovement playerMovement;
     private bool isWindowActive = false;
     [SerializeField] GameObject districtOverviewWindow;
+    [SerializeField] GameObject districtDialogueWindow;
     void Start()
     {
         playerInputHandler = GetComponentInParent<PlayerInputHandler>();
@@ -40,6 +41,7 @@ public class DistrictOverview : MonoBehaviour
             if (playerInputHandler.Jump)
             {
                 CanvasManager.Instance.SetCanvasState(true);
+                districtDialogueWindow.SetActive(false);
                 playerMovement.SetMovementState(true);
                 gameObject.SetActive(false);
                 isWindowActive = false;
