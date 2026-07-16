@@ -192,7 +192,11 @@ public class PauseMenu : MonoBehaviour
 
         playerUI.SetActive(false);
         objectiveUI.SetActive(false);
-        progressBar.SetActive(false);
+
+        if (progressBar != null)
+        {
+            progressBar.SetActive(false);
+        }
 
         player.SetMovementState(false, 0f);
     }
@@ -209,7 +213,10 @@ public class PauseMenu : MonoBehaviour
 
         playerUI.SetActive(true);
         objectiveUI.SetActive(true);
-        progressBar.SetActive(true);
+        if (progressBar != null)
+        {
+            progressBar.SetActive(false);
+        }
 
         // SetCursor(false);
         player.SetMovementState(true);
@@ -313,7 +320,10 @@ public class PauseMenu : MonoBehaviour
 
         playerUI.SetActive(false);
         objectiveUI.SetActive(false);
-        progressBar.SetActive(false);
+        if (progressBar != null)
+        {
+            progressBar.SetActive(false);
+        }
 
         pauseCam.Priority = 100;
 
