@@ -13,13 +13,20 @@ public class IntroVideo : MonoBehaviour
 
     IEnumerator Start()
     {
-        skipButton.SetActive(false);
+        if (skipButton != null)
+        {
+           skipButton.SetActive(false); 
+        }
+        
 
         videoPlayer.loopPointReached += OnVideoFinished;
 
         yield return new WaitForSeconds(3f);
 
-        skipButton.SetActive(true);
+        if (skipButton != null)
+        {
+           skipButton.SetActive(true); 
+        }
     }
 
     void OnVideoFinished(VideoPlayer vp)

@@ -5,10 +5,16 @@ using System.Collections;
 public class CutsceneManager : MonoBehaviour
 {
     public static CutsceneManager Instance;
+    PlayerMovement player;
     [SerializeField] private float delayBeforeShowingPanel = 2.0f;
     private void Awake()
     {
         Instance = this;
+    }
+
+    void Start()
+    {
+        player = FindAnyObjectByType<PlayerMovement>();
     }
 
     public void PlayCutscene(ObjectiveData data)
@@ -22,6 +28,11 @@ public class CutsceneManager : MonoBehaviour
     private IEnumerator PlayRoutine(ObjectiveData data)
     {
         CanvasManager.Instance.SetCanvasState(false);
+
+        if (player != null)
+        {
+            player.SetMovementState(false);
+        }
 
         Debug.Log("CANVAS TURNED OFF");
         yield return new WaitForSeconds(1f);
@@ -57,5 +68,10 @@ public class CutsceneManager : MonoBehaviour
 
         ObjectiveManager.Instance.IsTransitioning = false;
         CanvasManager.Instance.SetCanvasState(true);
+
+        if (player != null)
+        {
+            player.SetMovementState(true);
+        }
     }
 }

@@ -29,6 +29,12 @@ public class SceneTransition : MonoBehaviour
         StartCoroutine(FadeAndLoad(sceneName));
     }
 
+    public void TransitionScene(string sceneName)
+    {
+        if (isTransitioning) return;
+        StartCoroutine(FadeAndSwitch(sceneName));
+    }
+
     public void UnloadScene(string sceneName)
     {
         if (isTransitioning) return;
@@ -59,6 +65,17 @@ public class SceneTransition : MonoBehaviour
         yield return Fade(0f, false);
 
         isTransitioning = false;
+    }
+
+      private IEnumerator FadeAndSwitch(string sceneName)
+    {
+        isTransitioning = true;
+
+        yield return Fade(1f, true);
+
+        SetWorldCanvasState(false);
+
+        SceneManager.LoadScene(sceneName);
     }
 
     private IEnumerator FadeAndUnload(string sceneName)

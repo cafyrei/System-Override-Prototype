@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class ArchonManager : MonoBehaviour, IInteractable
 {
@@ -18,6 +19,16 @@ public class ArchonManager : MonoBehaviour, IInteractable
     [SerializeField] private float recoveryTime = 5f;
     [SerializeField] private Slider staggerMeterSlider;
 
+    [Header("Shield")] 
+    [SerializeField] private GameObject shield;
+
+    [Header("HP BAR")] 
+    [SerializeField] private Image hpBar;
+    [SerializeField] Sprite[] phaseHPBar;
+
+    [Header("Interact Prompt")]
+    [SerializeField] GameObject prompt;
+
     Color red = Color.red;
     Color green = Color.green;
     Color blue = new Color(0.4431373f, 0.6941177f, 1f);
@@ -27,6 +38,8 @@ public class ArchonManager : MonoBehaviour, IInteractable
     private int currentPhase = 0;
 
     private GameObject currentQuiz;
+
+    [SerializeField] SceneTransition sceneTransition;
 
     [SerializeField] PlayerMovement playerMovement;
 
@@ -49,6 +62,8 @@ public class ArchonManager : MonoBehaviour, IInteractable
         StartAttack();
 
         currentQuiz = quizzes[currentPhase];
+
+        prompt.SetActive(false);
     }
 
     public void Interact()
@@ -65,7 +80,6 @@ public class ArchonManager : MonoBehaviour, IInteractable
 
     private void Update()
     {
-        Debug.Log(staggerMeter);
         switch (currentState)
         {
             case BossState.Attacking:
@@ -110,8 +124,10 @@ public class ArchonManager : MonoBehaviour, IInteractable
     private void StartAttack()
     {
         currentState = BossState.Attacking;
-
+        SoundManager.PlaySound(SoundType.ARCHON_ATTACK);
         staggerMeter = 0f;
+
+        shield.SetActive(true);
 
         attacks[currentPhase].SetActive(true);
 
@@ -120,16 +136,18 @@ public class ArchonManager : MonoBehaviour, IInteractable
         playerMovement.SetMovementState(true);
         CanvasManager.Instance.SetCanvasState(true);
 
-        Debug.Log($"Phase {currentPhase + 1} Attack Started");
+        prompt.SetActive(false);
     }
 
     private void BecomeVulnerable()
     {
         currentState = BossState.Vulnerable;
+        SoundManager.PlaySound(SoundType.ARCHON_DOWN);
 
         attacks[currentPhase].SetActive(false);
+        shield.SetActive(false);
 
-        Debug.Log("Archon Vulnerable!");
+        prompt.SetActive(true);
     }
 
     private void Recover()
@@ -151,10 +169,16 @@ public class ArchonManager : MonoBehaviour, IInteractable
             currentQuiz.SetActive(false);
         }
 
+        if (currentPhase >= 3)
+        {
+            sceneTransition.LoadScene("Ending_Cutscene");
+            return;
+        }
 
         currentPhase++;
 
         currentQuiz = quizzes[currentPhase];
+        hpBar.sprite = phaseHPBar[currentPhase];
 
         if (currentPhase >= attacks.Length)
         {

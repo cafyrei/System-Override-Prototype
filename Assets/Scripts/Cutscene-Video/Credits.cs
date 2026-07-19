@@ -1,0 +1,39 @@
+using UnityEngine;
+using System.Collections;
+
+public class Credits : MonoBehaviour
+{
+    public float distance = 10f;   // Total distance to move upward
+    public float duration = 5f;   // Time in seconds
+    [SerializeField] GameObject gameCompleted;
+
+    void Start()
+    {
+        StartCoroutine(MoveUpCoroutine());
+        gameCompleted.SetActive(false);
+    }
+
+    IEnumerator MoveUpCoroutine()
+    {
+        Vector3 startPos = transform.position;
+        Vector3 endPos = startPos + Vector3.up * distance;
+
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            transform.position = Vector3.Lerp(startPos, endPos, elapsed / duration);
+            yield return null;
+        }
+
+        transform.position = endPos;
+        gameCompleted.SetActive(true);
+    }
+
+    public void MainMenu()
+    {
+        LoadingScreen.Instance.SwitchToScene("Main_Menu");
+        // SceneManager.LoadScene("Main_Menu");
+    }
+}

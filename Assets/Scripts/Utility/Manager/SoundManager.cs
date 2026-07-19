@@ -20,7 +20,8 @@ public enum SoundType
     CANNON_SFX,
     TEXT_SHOW_SFX,
     FADE_SFX,
-    AYLIT_SHOOT
+    AYLIT_SHOOT,
+    ARCHON_DOWN, ARCHON_ATTACK
 }
 
 [RequireComponent(typeof(AudioSource))]

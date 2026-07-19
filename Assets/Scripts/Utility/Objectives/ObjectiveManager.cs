@@ -113,7 +113,10 @@ public class ObjectiveManager : MonoBehaviour
         if (CurrentObjective.objectiveType == ObjectiveType.CollectTips) AddCollectProgress(0);
         if (CurrentObjective.objectiveType == ObjectiveType.PhoneBooths) AddPhoneBoothProgress(0);
 
-        districtProgress.AddIntegrityProgress();
+        if (districtProgress != null)
+        {
+            districtProgress.AddIntegrityProgress();
+        }
 
         ActivateObjectiveContent(CurrentObjective);
 
