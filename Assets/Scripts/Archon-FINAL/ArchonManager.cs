@@ -13,6 +13,7 @@ public class ArchonManager : MonoBehaviour, IInteractable
     [Header("Boss Phases")]
     [SerializeField] private GameObject[] quizzes;
     [SerializeField] private GameObject[] attacks;
+    [SerializeField] private GameObject[] archonParts;
 
     [Header("Stagger")]
     [SerializeField] private float staggerTime = 15f;
@@ -29,6 +30,11 @@ public class ArchonManager : MonoBehaviour, IInteractable
     [Header("Interact Prompt")]
     [SerializeField] GameObject prompt;
 
+    [Header("Track Player")]
+    [SerializeField] Transform archonCore;
+    [SerializeField] Transform player;
+    [SerializeField] private float lookSpeed = 8f;
+
     Color red = Color.red;
     Color green = Color.green;
     Color blue = new Color(0.4431373f, 0.6941177f, 1f);
@@ -39,9 +45,12 @@ public class ArchonManager : MonoBehaviour, IInteractable
 
     private GameObject currentQuiz;
 
+    [Header("Miscellaneous")]
+
     [SerializeField] SceneTransition sceneTransition;
 
     [SerializeField] PlayerMovement playerMovement;
+    [SerializeField] Animator animator;
 
     // 0 = Empty, 1 = Full
     private float staggerMeter = 0f;
@@ -78,53 +87,56 @@ public class ArchonManager : MonoBehaviour, IInteractable
         CanvasManager.Instance.SetCanvasState(false);
     }
 
-    private void Update()
+   private void Update()
+{
+    switch (currentState)
     {
-        switch (currentState)
+        case BossState.Attacking:
+
+            TrackPlayer();
+
+            staggerMeter += Time.deltaTime / staggerTime;
+            staggerMeter = Mathf.Clamp01(staggerMeter);
+
+            if (staggerMeter >= 0.75f)
+                staggerMeterSlider.fillRect.GetComponent<Image>().color = orange;
+            else
+                staggerMeterSlider.fillRect.GetComponent<Image>().color = blue;
+
+            if (staggerMeter >= 1f)
+                BecomeVulnerable();
+
+            break;
+
+        case BossState.Vulnerable:
+
+        archonCore.localRotation = Quaternion.Slerp(
+            archonCore.localRotation,
+            Quaternion.identity,
+            lookSpeed * Time.deltaTime
+        );
+
+        staggerMeter -= Time.deltaTime / recoveryTime;
+        staggerMeter = Mathf.Clamp01(staggerMeter);
+
+        staggerMeterSlider.fillRect.GetComponent<Image>().color = red;
+
+        if (staggerMeter <= 0f)
         {
-            case BossState.Attacking:
-
-                // Fill meter over 15 seconds
-                staggerMeter += Time.deltaTime / staggerTime;
-                staggerMeter = Mathf.Clamp01(staggerMeter);
-
-                if (staggerMeter >= 0.75f)
-                {
-                    staggerMeterSlider.fillRect.GetComponent<Image>().color = orange;
-                }
-                else
-                {
-                    staggerMeterSlider.fillRect.GetComponent<Image>().color = blue;
-                }
-                if (staggerMeter >= 1f)
-                {
-                    BecomeVulnerable();
-                }
-
-                break;
-
-            case BossState.Vulnerable:
-
-                // Drain meter over 15 seconds
-                staggerMeter -= Time.deltaTime / recoveryTime;
-                staggerMeter = Mathf.Clamp01(staggerMeter);
-
-                staggerMeterSlider.fillRect.GetComponent<Image>().color = red;
-
-                if (staggerMeter <= 0f)
-                {
-                    Recover();
-                }
-                break;
+            Recover();
         }
 
-        staggerMeterSlider.value = staggerMeter;
+        break;
     }
+
+    staggerMeterSlider.value = staggerMeter;
+}
 
     private void StartAttack()
     {
         currentState = BossState.Attacking;
         SoundManager.PlaySound(SoundType.ARCHON_ATTACK);
+        animator.SetBool("Down", false);
         staggerMeter = 0f;
 
         shield.SetActive(true);
@@ -143,6 +155,7 @@ public class ArchonManager : MonoBehaviour, IInteractable
     {
         currentState = BossState.Vulnerable;
         SoundManager.PlaySound(SoundType.ARCHON_DOWN);
+        animator.SetBool("Down", true);
 
         attacks[currentPhase].SetActive(false);
         shield.SetActive(false);
@@ -171,8 +184,16 @@ public class ArchonManager : MonoBehaviour, IInteractable
 
         if (currentPhase >= 3)
         {
+            PlayerPrefs.SetInt("hasFinishedTheGame", 1);
+            PlayerPrefs.Save();
+
             sceneTransition.TransitionScene("Ending_Cutscene");
             return;
+        }
+
+        if (currentPhase < 3)
+        {
+            archonParts[currentPhase].SetActive(false);
         }
 
         currentPhase++;
@@ -195,8 +216,25 @@ public class ArchonManager : MonoBehaviour, IInteractable
         quizzes[currentPhase].SetActive(false);
     }
 
-    public float GetStaggerProgress()
+    private void TrackPlayer()
     {
-        return staggerMeter;
+        if (player == null || archonCore == null)
+            return;
+
+        Vector3 direction = player.position - archonCore.position;
+
+        // Optional: keep the eye level (don't look up/down)
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.001f)
+            return;
+
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+        archonCore.rotation = Quaternion.Slerp(
+            archonCore.rotation,
+            targetRotation,
+            lookSpeed * Time.deltaTime
+        );
     }
 }

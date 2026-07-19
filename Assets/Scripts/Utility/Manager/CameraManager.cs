@@ -30,7 +30,10 @@ public class CutsceneCameraRegistry : MonoBehaviour
     {
         foreach (var c in cameras)
         {
-            c.cam.Priority = (c.id == id) ? 4 : 0;
+            if (c != null)
+            {
+                c.cam.Priority = (c.id == id) ? 4 : 0;
+            }
         }
     }
     public void ResetToDefault()

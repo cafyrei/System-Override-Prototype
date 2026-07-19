@@ -77,33 +77,20 @@ public class FinalPuzzleChecker : MonoBehaviour
         // Cursor.lockState = CursorLockMode.None;
         // Cursor.visible = true;
 
-        ShowPanel();
-
         if (PlayerPrefs.GetInt("districtNumber") >= 3)
         {
-            EndingCutscene cutscene = FindAnyObjectByType<EndingCutscene>();
-
-            if (cutscene != null)
-            {
-                cutscene.StartCutscene();
-            }
-            Time.timeScale = 1f;
+            LoadingScreen.Instance.SwitchToScene("Laboratory");
         }
         else
         {
             Time.timeScale = 0f;
         }
 
+        ShowPanel();
+
         int districtNumber = PlayerPrefs.GetInt("districtNumber");
 
-        if (districtNumber >= 3)
-        {
-            PlayerPrefs.SetInt("hasFinishedTheGame", 1);
-        }
-        else
-        {
-            PlayerPrefs.SetInt("districtNumber", districtNumber + 1);
-        }
+        PlayerPrefs.SetInt("districtNumber", districtNumber + 1);
         PlayerPrefs.Save();
 
         if (player != null)

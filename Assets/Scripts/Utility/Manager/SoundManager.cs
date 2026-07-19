@@ -79,6 +79,10 @@ public class SoundManager : MonoBehaviour
     {
         masterVolume = PlayerPrefs.GetFloat("gameVolume", 1f);
 
+        // slider = GameObject.Find("VolSlider").GetComponent<Slider>();
+
+        // sliderText = GameObject.Find("VolText").GetComponent<TextMeshProUGUI>();
+
         if (slider != null)
             slider.value = masterVolume;
 
