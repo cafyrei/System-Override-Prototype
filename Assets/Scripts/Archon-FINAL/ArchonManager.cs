@@ -171,7 +171,7 @@ public class ArchonManager : MonoBehaviour, IInteractable
 
         if (currentPhase >= 3)
         {
-            sceneTransition.LoadScene("Ending_Cutscene");
+            sceneTransition.TransitionScene("Ending_Cutscene");
             return;
         }
 
