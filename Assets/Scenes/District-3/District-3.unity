@@ -6515,7 +6515,7 @@ MonoBehaviour:
     cutsceneAnimator: {fileID: 0}
     cutscenePanel: {fileID: 0}
     objectiveName: SYSTEM OVERRIDE
-    objectiveDescription: head towards the A.R.C.H.O.N building and override  A.R.C.H.O.N
+    objectiveDescription: Enter the A.R.C.H.O.N building
     objectiveType: 0
     targetProgress: 0
     hasObjectivePanel: 0
@@ -8873,7 +8873,7 @@ PrefabInstance:
       objectReference: {fileID: 1788303754}
     - target: {fileID: 585536360950688348, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 105
+      value: -32
       objectReference: {fileID: 0}
     - target: {fileID: 585536360950688348, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8881,7 +8881,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 585536360950688348, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -43.28
+      value: 40.7
       objectReference: {fileID: 0}
     - target: {fileID: 585536360950688348, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8957,11 +8957,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.0010985141
+      value: -0.0010985225
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.00017069698
+      value: 0.00017069827
       objectReference: {fileID: 0}
     - target: {fileID: 1381247043491288178, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_Layer
@@ -9241,15 +9241,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4990003677378575178, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.15354618
+      value: 0.15354617
       objectReference: {fileID: 0}
     - target: {fileID: 4990003677378575178, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.001098514
+      value: -0.0010985222
       objectReference: {fileID: 0}
     - target: {fileID: 4990003677378575178, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.00017069693
+      value: 0.00017069821
       objectReference: {fileID: 0}
     - target: {fileID: 5470537499548218369, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_IsActive
@@ -40436,6 +40436,10 @@ MonoBehaviour:
   - name: FADE_SFX
     sounds: []
   - name: AYLIT_SHOOT
+    sounds: []
+  - name: ARCHON_DOWN
+    sounds: []
+  - name: ARCHON_ATTACK
     sounds: []
   soundFXPrefab: {fileID: 1326559880769459719, guid: a17eb1dbcb0320f4aa85129b5b334ac8, type: 3}
   poolSize: 40

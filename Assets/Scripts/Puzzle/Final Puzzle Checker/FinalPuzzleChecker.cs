@@ -74,24 +74,20 @@ public class FinalPuzzleChecker : MonoBehaviour
     {
         yield return new WaitForSeconds(1.5f);
 
-        // Cursor.lockState = CursorLockMode.None;
-        // Cursor.visible = true;
-
-        if (PlayerPrefs.GetInt("districtNumber") >= 3)
-        {
-            LoadingScreen.Instance.SwitchToScene("Laboratory");
-        }
-        else
-        {
-            Time.timeScale = 0f;
-        }
-
-        ShowPanel();
-
         int districtNumber = PlayerPrefs.GetInt("districtNumber");
+        districtNumber++;
 
-        PlayerPrefs.SetInt("districtNumber", districtNumber + 1);
+        PlayerPrefs.SetInt("districtNumber", districtNumber);
         PlayerPrefs.Save();
+
+        if (districtNumber > 3)
+        {
+            SceneManager.LoadScene("Laboratory");
+            yield break;
+        }
+
+        Time.timeScale = 0f;
+        ShowPanel();
 
         if (player != null)
         {

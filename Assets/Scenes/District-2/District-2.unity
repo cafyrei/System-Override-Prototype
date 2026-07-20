@@ -11031,9 +11031,11 @@ MonoBehaviour:
     sounds:
     - {fileID: 8300000, guid: 79edece77d4bbc44b8ce63047e45e93c, type: 3}
   - name: CORRECT_ANSWER
-    sounds: []
+    sounds:
+    - {fileID: 8300000, guid: 60b46cdc23cd0c344b23ebdce45da238, type: 3}
   - name: INCORRECT_ANSWER
-    sounds: []
+    sounds:
+    - {fileID: 8300000, guid: 29f62a79b556af64098daa94bd1c5351, type: 3}
   - name: OBJECTIVE_CHANGE
     sounds: []
   - name: CANNON_SFX
@@ -11043,6 +11045,10 @@ MonoBehaviour:
   - name: FADE_SFX
     sounds: []
   - name: AYLIT_SHOOT
+    sounds: []
+  - name: ARCHON_DOWN
+    sounds: []
+  - name: ARCHON_ATTACK
     sounds: []
   soundFXPrefab: {fileID: 1326559880769459719, guid: a17eb1dbcb0320f4aa85129b5b334ac8, type: 3}
   poolSize: 40
@@ -13668,7 +13674,7 @@ PrefabInstance:
     - target: {fileID: 453018873332225451, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: objectiveUI
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 332600750}
     - target: {fileID: 453018873332225451, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: progressBar
       value: 
@@ -13739,31 +13745,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -7.887825
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.0814705
+      value: 14.094839
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.3380089
+      value: 81.6809
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9881409
+      value: 0.86819494
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.15354621
+      value: 0.03988408
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.0010980461
+      value: -0.49414855
       objectReference: {fileID: 0}
     - target: {fileID: 1371701515366716955, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.00017062423
+      value: 0.021543778
       objectReference: {fileID: 0}
     - target: {fileID: 1774203211208731074, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: skillSelectorUI
@@ -13999,19 +14005,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: field of view
-      value: 60.000004
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: far clip plane
-      value: 1000
+      value: 5000
       objectReference: {fileID: 0}
     - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: near clip plane
-      value: 0.3
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: orthographic size
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_CullingMask.m_Bits

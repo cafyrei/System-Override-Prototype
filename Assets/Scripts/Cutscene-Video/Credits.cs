@@ -29,6 +29,8 @@ public class Credits : MonoBehaviour
 
         transform.position = endPos;
         gameCompleted.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     public void MainMenu()
