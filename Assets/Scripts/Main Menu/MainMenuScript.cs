@@ -19,6 +19,7 @@ public class MainMenuScript : MonoBehaviour
     [Header("Learn Panels")]
     [SerializeField] GameObject fundamentalsPanel;
     [SerializeField] GameObject gameProgrammingPanel;
+    [SerializeField] GameObject learnButtons;
 
     [Header("Stage Button")] 
     [SerializeField] Button stageButton;
@@ -63,12 +64,14 @@ public class MainMenuScript : MonoBehaviour
 
         if (PlayerPrefs.GetInt("hasFinishedTheGame") == 1)
         {
-            stageButton.interactable = false;
+            stageButton.interactable = true;
         }
         else
         {
-            stageButton.interactable = true;
+            stageButton.interactable = false;
         }
+
+        Debug.Log(currentState);
 
     }
 
@@ -98,6 +101,7 @@ public class MainMenuScript : MonoBehaviour
     {
         CloseAllPanels();
         learnPanel.SetActive(true);
+        learnButtons.SetActive(true);
         currentState = MenuState.LEARN;
     }
 
@@ -161,6 +165,7 @@ public class MainMenuScript : MonoBehaviour
         fundamentalsPanel.SetActive(false);
         gameProgrammingPanel.SetActive(false);
         stagesPanel.SetActive(false);
+        learnButtons.SetActive(false);
     }
 
     void HandleESCInput()

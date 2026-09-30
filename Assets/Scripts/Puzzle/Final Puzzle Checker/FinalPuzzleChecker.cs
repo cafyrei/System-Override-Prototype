@@ -66,7 +66,7 @@ public class FinalPuzzleChecker : MonoBehaviour
 
     public void MainMenu()
     {
-        LoadingScreen.Instance.SwitchToScene("Main_Menu");
+        LoadingScreen.Instance.SwitchToScene("Main-Menu-Rework");
         // SceneManager.LoadScene("Main_Menu");
     }
 

@@ -168,7 +168,7 @@ public class PauseMenu : MonoBehaviour
             case PauseState.MainMenu:
                 {
                     // Currently doesnt work if game starts at stage 1, game should be started from main menu to work
-                    LoadingScreen.Instance.SwitchToScene("Main_Menu"); break;
+                    LoadingScreen.Instance.SwitchToScene("Main-Menu-Rework"); break;
                 }
             case PauseState.Quit:
                 {

@@ -84,7 +84,10 @@ public class SoundManager : MonoBehaviour
         // sliderText = GameObject.Find("VolText").GetComponent<TextMeshProUGUI>();
 
         if (slider != null)
+        {
             slider.value = masterVolume;
+            slider.onValueChanged.AddListener(OnVolumeSliderChanged);
+        }
 
         ApplyVolume();
         UpdateVolumeText();
@@ -125,7 +128,7 @@ public class SoundManager : MonoBehaviour
     // =========================
     public static void PlaySound(SoundType sound, float volumeScale = 1f)
     {
-        if (instance == null) return;
+        if (instance == null || instance.sfxMute) return;
 
         AudioClip clip = instance.GetRandomClip(sound);
         if (clip == null) return;
@@ -138,7 +141,7 @@ public class SoundManager : MonoBehaviour
     // =========================
     public static void Play3DSound(SoundType sound, Vector3 position, float volumeScale = 1f)
     {
-        if (instance == null) return;
+        if (instance == null || instance.sfxMute) return;
 
         // Efficient capping mechanism 
         if (instance.active3DSoundCount >= instance.maxSimultaneousSounds)
@@ -225,8 +228,12 @@ public class SoundManager : MonoBehaviour
     {
         if (slider == null) return;
 
-        masterVolume = slider.value;
+        OnVolumeSliderChanged(slider.value);
+    }
 
+    private void OnVolumeSliderChanged(float value)
+    {
+        masterVolume = value;
         ApplyVolume();
         UpdateVolumeText();
         Save();
