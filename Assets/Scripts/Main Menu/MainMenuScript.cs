@@ -30,6 +30,9 @@ public class MainMenuScript : MonoBehaviour
     [SerializeField] GameObject BTNPrefab;
     Animator BTNAnimator;
 
+    [Header("Game Logo")]
+    [SerializeField] GameObject gameLogo;
+
     void Start ()
     {
         input = FindAnyObjectByType<PlayerInputHandler>();
@@ -142,6 +145,7 @@ public class MainMenuScript : MonoBehaviour
     {
         CloseAllPanels();
         panel.SetActive(true);
+
         currentState = state;
     }
 
@@ -170,6 +174,7 @@ public class MainMenuScript : MonoBehaviour
     public void OpenMainMenu()
     {
         OpenPanel(mainMenuPanel, MenuState.MAINMENU);
+        gameLogo.SetActive(true);
     }
 #endregion
 
@@ -189,6 +194,7 @@ public class MainMenuScript : MonoBehaviour
         CloseAllPanels();
         learnPanel.SetActive(true);
         topicPanel.SetActive(true);
+        learnButtons.SetActive(true);
         currentState = MenuState.INSIDELEARN;
     }
 
