@@ -19,16 +19,21 @@ public class MainMenuScript : MonoBehaviour
     [SerializeField] GameObject gameProgrammingPanel;
     [SerializeField] GameObject learnButtons;
 
-    [Header("Stage Button")] 
+    [Header("Stage Button (LOCKED if player has not finished the game)")] 
     [SerializeField] Button stageButton;
 
     MenuState currentState;
 
     PlayerInputHandler input;
 
+    [Header("Animation")]
+    [SerializeField] GameObject BTNPrefab;
+    Animator BTNAnimator;
+
     void Start ()
     {
         input = FindAnyObjectByType<PlayerInputHandler>();
+        BTNAnimator = BTNPrefab.GetComponent<Animator>();
 
         if (!PlayerPrefs.HasKey("districtNumber"))
         {
