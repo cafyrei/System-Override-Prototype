@@ -12,10 +12,16 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public bool isHazed;
     public bool isDead;
 
+    [Header("Enemy Particles")]
+    [SerializeField] ParticleSystem hitParticle;
+    [SerializeField] ParticleSystem deathParticle;
+
     float chance = 1f;
 
     [Header("Health Point HUD")]
     [SerializeField] Image healthBar;
+    [SerializeField] float healthBarLerpSpeed = 5f;
+    float targetHealthFill;
 
     private Animator animator;
     private Coroutine hazedCoroutine;
@@ -25,9 +31,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     void Start()
     {
         currentHealth = maxHealth;
+        targetHealthFill = maxHealth;
+
         animator = GetComponent<Animator>();
         enemyAI = GetComponent<EnemyAI>();
-        material = GetComponentInChildren<Renderer>().material;
+        material = GetComponentInChildren<SkinnedMeshRenderer>().material;
 
         if (null == healthBar)
         {
@@ -49,7 +57,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             return;
         }
 
-        healthBar.fillAmount = currentHealth / maxHealth;
+        healthBar.fillAmount = Mathf.Lerp(healthBar.fillAmount, targetHealthFill, Time.deltaTime * healthBarLerpSpeed);
     }
 
     public void TakeDamage(float damage)
@@ -57,6 +65,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (isDead) return;
 
         currentHealth -= damage;
+        targetHealthFill = currentHealth / maxHealth;
+
+        Instantiate(hitParticle, transform.position + Vector3.up * 1.5f, Quaternion.identity);
+        SoundManager.PlaySound(SoundType.ENEMY_HIT, Random.Range(0.3f, 0.5f));
+
         StartCoroutine(EnemyHit());
     }
 
@@ -106,10 +119,12 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         animator.SetBool("Hazed", false);
         animator.SetTrigger("Death");
         enemyAI.HidePanel();
-
+        
         UnityEngine.AI.NavMeshAgent agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         if (agent != null) agent.enabled = false;
-
+        
+        Instantiate(deathParticle, transform.position + Vector3.up * 1.5f, Quaternion.identity);
+        SoundManager.PlaySound(SoundType.ENEMY_DEATH, 0.4f);
         StartCoroutine(DeathRoutine());
     }
 
@@ -121,8 +136,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     IEnumerator EnemyHit()
     {
-        material.SetColor("_BaseColor", Color.red);
+        material.SetColor("_BASE_COLOR", Color.darkRed);
         yield return new WaitForSeconds(0.2f);
-        material.SetColor("_BaseColor", Color.white);
+        material.SetColor("_BASE_COLOR", Color.white);
     }
 }

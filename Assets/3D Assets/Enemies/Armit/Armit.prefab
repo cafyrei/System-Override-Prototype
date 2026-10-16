@@ -4831,15 +4831,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 68.8
+      value: 77
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -14.9870405
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.2260685
+      value: -30.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4884,6 +4884,10 @@ PrefabInstance:
     - target: {fileID: -1590343021109344552, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_Layer
       value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -735374764587148454, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8.36
       objectReference: {fileID: 0}
     - target: {fileID: 577944293011459837, guid: 4bb5de968bab6404697ce7335ba10d27, type: 3}
       propertyPath: m_Layer
@@ -5073,7 +5077,10 @@ MonoBehaviour:
   currentHealth: 0
   isHazed: 0
   isDead: 0
+  hitParticle: {fileID: 198694502634222740, guid: b3d8264aa7d2d824a8a503e45291ddf4, type: 3}
+  deathParticle: {fileID: 198267365771992106, guid: 2dc5347a44240ea4597cafb2d1d7c160, type: 3}
   healthBar: {fileID: 3841054851689739087}
+  healthBarLerpSpeed: 5
 --- !u!195 &3103499460327266205
 NavMeshAgent:
   m_ObjectHideFlags: 0
