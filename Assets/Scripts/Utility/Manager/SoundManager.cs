@@ -156,12 +156,6 @@ public class SoundManager : MonoBehaviour
         }
 
         UpdateVolumeText();
-
-        Debug.Log(
-            $"SoundManager: UI bound in scene '{SceneManager.GetActiveScene().name}'. " +
-            $"Slider: {slider != null}, Text: {sliderText != null}, " +
-            $"SFX Toggle: {sfxToggle != null}, Music Toggle: {musicToggle != null}"
-        );
     }
 
     private T FindComponentByTag<T>(string targetTag) where T : Component
