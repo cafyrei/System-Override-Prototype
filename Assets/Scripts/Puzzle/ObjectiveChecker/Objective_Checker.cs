@@ -18,6 +18,7 @@ public class Objective_Checker : MonoBehaviour
     [SerializeField] private GameObject warningPanel;
     [SerializeField] private GameObject interactPanel;
     [SerializeField] private GameObject successPanel;
+    [SerializeField] private GameObject workingIcon;
     [SerializeField] private GameObject worldIcon;
     [SerializeField] private GameObject minimapIcon;
     [SerializeField] private Animator relayAnimator;
@@ -109,6 +110,7 @@ public class Objective_Checker : MonoBehaviour
         if (index < currentIndex)
         {
             if (successPanel != null) successPanel.SetActive(true);
+            if (workingIcon != null) workingIcon.SetActive(true);
             if (worldIcon != null) worldIcon.SetActive(false);
             if (minimapIcon != null) minimapIcon.SetActive(false);
             if (relayAnimator != null) relayAnimator.SetBool("Working", false);
