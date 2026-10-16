@@ -62599,6 +62599,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 256203437849793285, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_TagString
+      value: VolText
+      objectReference: {fileID: 0}
     - target: {fileID: 368716217176211743, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -62995,6 +62999,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3853901281013640331, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 24300002, guid: 047ef9f51e011f04bb041236f77fa5aa, type: 2}
     - target: {fileID: 4076050650629671184, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: field of view
       value: 40
@@ -63094,6 +63102,10 @@ PrefabInstance:
     - target: {fileID: 5650402340723303928, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5786211520356575691, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      propertyPath: m_TagString
+      value: VolSlider
       objectReference: {fileID: 0}
     - target: {fileID: 5883573507222369408, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       propertyPath: m_SizeDelta.x
@@ -63273,8 +63285,33 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6226766523715996038, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1525899554}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5684493928630184586, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1918262148}
+    - targetCorrespondingSourceObject: {fileID: 1023081999292779595, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1918262150}
+    - targetCorrespondingSourceObject: {fileID: 5002151218322921436, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1918262149}
+    - targetCorrespondingSourceObject: {fileID: 610906814047741444, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1703412681}
+    - targetCorrespondingSourceObject: {fileID: 7269522597913872362, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 785311087}
   m_SourcePrefab: {fileID: 100100000, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+--- !u!1 &514331544 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7269522597913872362, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+  m_PrefabInstance: {fileID: 514331543}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &514331545 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 610906814047741444, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+  m_PrefabInstance: {fileID: 514331543}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &514331546 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 420492049817323314, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
@@ -67638,7 +67675,7 @@ AudioSource:
   m_GameObject: {fileID: 667023136}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 6340425478678231484, guid: 047ef9f51e011f04bb041236f77fa5aa, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d78baf416891ca741a9df0945e11e097, type: 3}
   m_PlayOnAwake: 1
@@ -72011,6 +72048,51 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7353127917587522403, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
+--- !u!114 &785311087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514331544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1918262148}
+          m_TargetAssemblyTypeName: ButtonSFX, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1918262148}
+          m_TargetAssemblyTypeName: ButtonSFX, Assembly-CSharp
+          m_MethodName: PlayClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &785458640 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3776694382075332651, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -101864,7 +101946,7 @@ AudioSource:
   m_GameObject: {fileID: 1617246142}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 6340425478678231484, guid: 047ef9f51e011f04bb041236f77fa5aa, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: ad59b6911629c584e87871f44f144e4b, type: 3}
   m_PlayOnAwake: 1
@@ -104884,6 +104966,51 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5825667547152450496, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
+--- !u!114 &1703412681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514331545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1918262148}
+          m_TargetAssemblyTypeName: ButtonSFX, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1918262148}
+          m_TargetAssemblyTypeName: ButtonSFX, Assembly-CSharp
+          m_MethodName: PlayClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1705623572 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7864314569568784341, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
@@ -112188,6 +112315,123 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 648081394028086186, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
+--- !u!1 &1918262145 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5002151218322921436, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+  m_PrefabInstance: {fileID: 514331543}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1918262146 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1023081999292779595, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+  m_PrefabInstance: {fileID: 514331543}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1918262147 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5684493928630184586, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+  m_PrefabInstance: {fileID: 514331543}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1918262148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918262147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc959efa1a842d147b475077b481d1a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSFX
+--- !u!114 &1918262149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918262145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1918262148}
+          m_TargetAssemblyTypeName: ButtonSFX, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1918262148}
+          m_TargetAssemblyTypeName: ButtonSFX, Assembly-CSharp
+          m_MethodName: PlayClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &1918262150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918262146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1918262148}
+          m_TargetAssemblyTypeName: ButtonSFX, Assembly-CSharp
+          m_MethodName: PlayHoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1918262148}
+          m_TargetAssemblyTypeName: ButtonSFX, Assembly-CSharp
+          m_MethodName: PlayClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1920031725 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6715184383506715184, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}
