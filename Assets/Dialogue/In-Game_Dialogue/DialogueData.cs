@@ -16,7 +16,7 @@ public class DialogueLine
     [TextArea(2, 5)]
     public string text;
 
-    public float displayTime = 3f;
+    // public float displayTime = 3f;
 
     public AudioClip voiceClip;
 

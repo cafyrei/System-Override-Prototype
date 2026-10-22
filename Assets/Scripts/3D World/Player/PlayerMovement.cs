@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] CameraSwitcher cameraSwitcher;
     [SerializeField] Transform cameraTransform;
     [SerializeField] Transform yawTarget;
+    [SerializeField] CinemachineCamera TPSCamera;
     [SerializeField] CinemachineInputAxisController inputAxisController;
 
     [Header("Movement")]
@@ -22,6 +23,9 @@ public class PlayerMovement : MonoBehaviour
     public static bool canSprint = true;
     public bool canAim = true;
 
+    // [Header("Running-Related")]
+    // [SerializeField] Transform particlePlacement;
+    // [SerializeField] ParticleSystem dustParticle;
     [Header("Gravity and Jump")]
     [SerializeField] private float gravity = -30f;
     [SerializeField] private float jumpHeight = 1.5f;
@@ -166,10 +170,13 @@ public class PlayerMovement : MonoBehaviour
         {
             targetSpeed = input.Sprint ? walkSpeed * sprintMultiplier : walkSpeed;
             animator.SetBool("Run", input.Sprint && !direction.Equals(Vector3.zero));
+            // Instantiate(dustParticle, particlePlacement.position, Quaternion.identity);
+            SetFOV();
         }
         else
         {
             targetSpeed = walkSpeed;
+            SetFOV();
         }
 
         if (isMovingBackward)
@@ -254,4 +261,6 @@ public class PlayerMovement : MonoBehaviour
             cameraSwitcher.SetCameraControl(state);
         }   
     }
+
+    public void SetFOV () => TPSCamera.Lens.FieldOfView = Mathf.Lerp(TPSCamera.Lens.FieldOfView, input.Sprint ? 80f : 60f, Time.deltaTime * 3f);
 }

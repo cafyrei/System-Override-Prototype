@@ -16,6 +16,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] Image healthBarGhost;
     [SerializeField] TextMeshProUGUI healthText;
     [SerializeField] VolumeProfile volumeProfile;
+    [SerializeField] Volume volume;
     [SerializeField] GameObject defeatPanel;
     Vignette vignette;
     Color initialColor;
@@ -119,8 +120,12 @@ public class PlayerHealth : MonoBehaviour
 
     IEnumerator HitOverlay()
     {
+        volume.priority = 2;
         vignette.intensity.Override(0.4f);
+
         yield return new WaitForSeconds(0.2f);
+
+        volume.priority = 0;
         vignette.intensity.Override(0f);
     }
 }

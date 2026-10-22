@@ -19,6 +19,7 @@ public class DialogueManager : MonoBehaviour
 
     [Header("Typing Settings")]
     [SerializeField] private float typingSpeed = 0.03f;
+    [SerializeField] private float readingDelay = 1.25f;
 
     private Coroutine dialogueRoutine;
     private bool isTyping = false;
@@ -45,57 +46,54 @@ public class DialogueManager : MonoBehaviour
         dialogueRoutine = StartCoroutine(AutoDialogue(dialogueData));
     }
 
-    private IEnumerator AutoDialogue(DialogueData dialogueData)
+private IEnumerator AutoDialogue(DialogueData dialogueData)
+{
+    dialoguePanel.SetActive(true);
+
+    foreach (DialogueLine line in dialogueData.lines)
     {
-        dialoguePanel.SetActive(true);
-
-        foreach (DialogueLine line in dialogueData.lines)
+        // Camera switching
+        if (!string.IsNullOrEmpty(line.cutsceneCameraID) &&
+            CutsceneCameraRegistry.Instance != null)
         {
-            // Camera switching
-            if (!string.IsNullOrEmpty(line.cutsceneCameraID) && CutsceneCameraRegistry.Instance != null)
-            {
-                CutsceneCameraRegistry.Instance.Activate(line.cutsceneCameraID);
-            }
-
-            // UI setup
-            speakerNameText.text = line.speakerName;
-            speakerImage.sprite = line.speakerImage;
-
-            // Play voice
-            float waitTime = line.displayTime;
-
-            if (line.voiceClip != null)
-            {
-                voiceSource.Stop();
-                voiceSource.clip = line.voiceClip;
-                voiceSource.Play();
-
-                waitTime = Mathf.Max(waitTime, line.voiceClip.length);
-            }
-
-            StartCoroutine(TypeLine(line.text)); 
-
-            if (line.voiceClip != null)
-            {
-                yield return new WaitWhile(() => voiceSource.isPlaying);
-            }
-            else
-            {
-                yield return new WaitForSeconds(line.displayTime);
-            }
+            CutsceneCameraRegistry.Instance.Activate(line.cutsceneCameraID);
         }
 
-        // Cleanup
+        // UI setup
+        speakerNameText.text = line.speakerName;
+        speakerImage.sprite = line.speakerImage;
+
+        // Play and loop voice audio
+        if (line.voiceClip != null)
+        {
+            voiceSource.Stop();
+            voiceSource.clip = line.voiceClip;
+            voiceSource.loop = true;
+            voiceSource.Play();
+        }
+
+        // Type text and wait until finished
+        yield return StartCoroutine(TypeLine(line.text));
+
+        // Stop audio when typing finishes
         voiceSource.Stop();
+        voiceSource.loop = false;
 
-        if (CutsceneCameraRegistry.Instance != null)
-        {
-            CutsceneCameraRegistry.Instance.ResetToDefault();
-        }
-
-        dialoguePanel.SetActive(false);
-        dialogueRoutine = null;
+        yield return new WaitForSeconds(readingDelay);
     }
+
+    // Cleanup
+    voiceSource.Stop();
+    voiceSource.loop = false;
+
+    if (CutsceneCameraRegistry.Instance != null)
+    {
+        CutsceneCameraRegistry.Instance.ResetToDefault();
+    }
+
+    dialoguePanel.SetActive(false);
+    dialogueRoutine = null;
+}
 
     private IEnumerator TypeLine(string text)
     {
