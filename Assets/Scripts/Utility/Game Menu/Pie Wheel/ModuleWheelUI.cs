@@ -11,6 +11,7 @@ public class ModuleWheelSelector : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private GameObject wheelPanel;
+    [SerializeField] private GameObject[] existingUI;
     [SerializeField] private RectTransform selector;
 
     [Header("Slices")]
@@ -85,6 +86,7 @@ public class ModuleWheelSelector : MonoBehaviour
         if (wheelOpen) return;
 
         wheelOpen = true;
+        CanvasManager.Instance.SetCanvasState(false);
         wheelPanel.SetActive(true);
 
         Time.timeScale = slowTimeScale;
@@ -103,6 +105,7 @@ public class ModuleWheelSelector : MonoBehaviour
         if (!wheelOpen) return;
 
         wheelOpen = false;
+        CanvasManager.Instance.SetCanvasState(true);
         wheelPanel.SetActive(false);
         Time.timeScale = 1f;
 

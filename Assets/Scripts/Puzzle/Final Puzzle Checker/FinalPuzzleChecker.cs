@@ -13,6 +13,9 @@ public class FinalPuzzleChecker : MonoBehaviour
     [Header("Panel for Completing District")]
     [SerializeField] private GameObject panel;
 
+    [Header("Leaderboard Manager")]
+    [SerializeField] private LeaderboardsManager leaderboardManager;
+
     private void OnEnable()
     {
         done += HandlePuzzleDone;
@@ -49,6 +52,7 @@ public class FinalPuzzleChecker : MonoBehaviour
         {
             CanvasManager.Instance.SetCanvasState(false);
             panel.SetActive(true);
+            _ = leaderboardManager.SubmitPlayerScore();
         }
     }
 
@@ -80,12 +84,6 @@ public class FinalPuzzleChecker : MonoBehaviour
         PlayerPrefs.SetInt("districtNumber", districtNumber);
         PlayerPrefs.Save();
 
-        if (districtNumber > 3)
-        {
-            SceneManager.LoadScene("Laboratory");
-            yield break;
-        }
-
         Time.timeScale = 0f;
         ShowPanel();
 
@@ -93,6 +91,12 @@ public class FinalPuzzleChecker : MonoBehaviour
         {
             player.SetMovementState(false);
             player.isInPuzzle = true;
+        }
+        
+        if (districtNumber > 3)
+        {
+            SceneManager.LoadScene("Laboratory");
+            yield break;
         }
     }
 }
