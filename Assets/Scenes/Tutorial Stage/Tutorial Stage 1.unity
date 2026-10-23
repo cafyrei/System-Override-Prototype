@@ -667,6 +667,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2331311792092324079, guid: faab092662270904996facc9b60f01c9, type: 3}
+      propertyPath: panel
+      value: 
+      objectReference: {fileID: 26103141}
+    - target: {fileID: 2331311792092324079, guid: faab092662270904996facc9b60f01c9, type: 3}
+      propertyPath: enemyHealth
+      value: 
+      objectReference: {fileID: 2042049417}
     - target: {fileID: 6038289350370511859, guid: faab092662270904996facc9b60f01c9, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.5
@@ -4216,7 +4224,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 804814404}
@@ -5022,19 +5030,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.699751, y: 2.8723383, z: 0.8785577}
   m_Center: {x: 0, y: 0.000000059604645, z: 0}
---- !u!114 &725913288
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 725913282}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79e201d200f9f324e99c0f3a52042785, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DummyHealth
-  maxHealth: 30
 --- !u!4 &725913292 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6656072163979325117, guid: a8b3116f8e778354aacc9da01b514f51, type: 3}
@@ -9730,8 +9725,8 @@ Transform:
   m_GameObject: {fileID: 1177837528}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.013, y: 0, z: -0.014}
-  m_LocalScale: {x: 1, y: 1.5, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 725913292}
@@ -11172,7 +11167,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1804748002}
@@ -11714,7 +11709,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 1.3100014, y: 15.040001}
+  m_AnchoredPosition: {x: 0.83000183, y: 15.040001}
   m_SizeDelta: {x: 0, y: 0.8000002}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1466768023
@@ -15139,11 +15134,8 @@ PrefabInstance:
       addedObject: {fileID: 1177837529}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6274867722831148039, guid: a8b3116f8e778354aacc9da01b514f51, type: 3}
-      insertIndex: -1
+      insertIndex: 4
       addedObject: {fileID: 725913283}
-    - targetCorrespondingSourceObject: {fileID: 6274867722831148039, guid: a8b3116f8e778354aacc9da01b514f51, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 725913288}
   m_SourcePrefab: {fileID: 100100000, guid: a8b3116f8e778354aacc9da01b514f51, type: 3}
 --- !u!1 &1864235485 stripped
 GameObject:
@@ -17346,6 +17338,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6379208687011729737, guid: faab092662270904996facc9b60f01c9, type: 3}
   m_PrefabInstance: {fileID: 85122778}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2042049417 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6304307474800008000, guid: faab092662270904996facc9b60f01c9, type: 3}
+  m_PrefabInstance: {fileID: 85122778}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042049412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26dfec57a324ab64d9d24ed527969a02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
 --- !u!1 &2050426912 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7288616100918522817, guid: 59d46236b15d0f14c955178aea95c13b, type: 3}

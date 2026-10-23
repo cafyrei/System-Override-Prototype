@@ -52,7 +52,12 @@ public class FinalPuzzleChecker : MonoBehaviour
         {
             CanvasManager.Instance.SetCanvasState(false);
             panel.SetActive(true);
-            _ = leaderboardManager.SubmitPlayerScore();
+
+            if (leaderboardManager != null)
+            {
+                _ = leaderboardManager.SubmitPlayerScore();
+            }
+            
         }
     }
 

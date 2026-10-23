@@ -33,6 +33,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float externalDecay = 5f;
     [SerializeField] private float maxExternalSpeed = 20f;
 
+    private string jumpActionName;
+
     [Header("Audio Settings")]
     private bool wasGrounded;
     private bool hasJumped;
@@ -132,7 +134,9 @@ public class PlayerMovement : MonoBehaviour
 
             SoundManager.PlaySound(SoundType.JUMP, Random.Range(0.5f, 1f));
 
-            animator.SetTrigger("Jump");
+            jumpActionName = input.Sprint && !direction.Equals(Vector3.zero) ? "Jump Over" : "Jump";
+
+            animator.SetTrigger(jumpActionName);
         }
 
         bool justLanded = !wasGrounded && controller.isGrounded;
@@ -170,13 +174,14 @@ public class PlayerMovement : MonoBehaviour
         {
             targetSpeed = input.Sprint ? walkSpeed * sprintMultiplier : walkSpeed;
             animator.SetBool("Run", input.Sprint && !direction.Equals(Vector3.zero));
+            SetFOV(direction);
             // Instantiate(dustParticle, particlePlacement.position, Quaternion.identity);
-            SetFOV();
+            
         }
         else
         {
             targetSpeed = walkSpeed;
-            SetFOV();
+            SetFOV(direction);
         }
 
         if (isMovingBackward)
@@ -262,5 +267,5 @@ public class PlayerMovement : MonoBehaviour
         }   
     }
 
-    public void SetFOV () => TPSCamera.Lens.FieldOfView = Mathf.Lerp(TPSCamera.Lens.FieldOfView, input.Sprint ? 80f : 60f, Time.deltaTime * 3f);
+    public void SetFOV (Vector3 direction) => TPSCamera.Lens.FieldOfView = Mathf.Lerp(TPSCamera.Lens.FieldOfView, input.Sprint && !direction.Equals(Vector3.zero) ? 80f : 60f, Time.deltaTime * 3f);
 }

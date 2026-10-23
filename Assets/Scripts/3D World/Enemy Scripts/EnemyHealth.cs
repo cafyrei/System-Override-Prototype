@@ -79,7 +79,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         {
             // Enemy has 40% chance of being overriden by player 
 
-            ObjectiveManager.Instance.AddEnemyProgress(1);
+            // ObjectiveManager.Instance.AddEnemyProgress(1);
             if (Random.value <= chance) EnterHazedState();
             else Die();
         }
@@ -136,7 +136,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     IEnumerator EnemyHit()
     {
-        material.SetColor("_BASE_COLOR", Color.darkRed);
+        material.SetColor("_BASE_COLOR", Color.red);
         yield return new WaitForSeconds(0.2f);
         material.SetColor("_BASE_COLOR", Color.white);
     }

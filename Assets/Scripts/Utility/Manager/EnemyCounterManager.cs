@@ -34,8 +34,6 @@ public class EnemyCounterManager : MonoBehaviour
     {
         remainingDummies--;
 
-        Debug.Log("Remaining Dummies: " + remainingDummies);
-
         if (remainingDummies <= 0)
         {
             EnemyAI.isActive = true;
@@ -48,8 +46,6 @@ public class EnemyCounterManager : MonoBehaviour
     {
         remainingIgor--;
 
-        Debug.Log("Remaining Igor: " + remainingIgor);
-
         if (remainingIgor <= 0)
         {
             if (isDone) return;
@@ -57,9 +53,9 @@ public class EnemyCounterManager : MonoBehaviour
             cinemachineCamera.Priority = 20;
             CanvasManager.Instance.SetCanvasState(false);
 
-            ObjectiveManager.Instance.AddEnemyProgress(1);
+            // ObjectiveManager.Instance.AddEnemyProgress(1);
 
-            ObjectiveManager.Instance.CurrentIndex = 0;
+            // ObjectiveManager.Instance.CurrentIndex = 0;
 
             isDone = true;
             // SceneManager.LoadScene("District-1");

@@ -14,6 +14,7 @@ public class IgorAI : EnemyAI
     [SerializeField] private float smashDamage = 25f;
     [SerializeField] private LayerMask damageableLayers;
 
+
     private bool isSpecialOnCooldown;
     private bool isLeaping;
     protected override void Awake()
@@ -173,6 +174,8 @@ public class IgorAI : EnemyAI
             }
         }
     }
+
+
 
     private void OnDrawGizmosSelected()
     {
