@@ -191,7 +191,11 @@ public class PauseMenu : MonoBehaviour
         pausePanel.SetActive(true);
 
         playerUI.SetActive(false);
-        objectiveUI.SetActive(false);
+
+        if (objectiveUI != null)
+        {
+            objectiveUI.SetActive(false);
+        }
 
         if (progressBar != null)
         {
@@ -212,7 +216,11 @@ public class PauseMenu : MonoBehaviour
         HideAllPanels();
 
         playerUI.SetActive(true);
-        objectiveUI.SetActive(true);
+
+        if (objectiveUI != null)
+        {
+            objectiveUI.SetActive(true);
+        }
         if (progressBar != null)
         {
             progressBar.SetActive(false);
@@ -319,7 +327,11 @@ public class PauseMenu : MonoBehaviour
         isPaused = true;
 
         playerUI.SetActive(false);
-        objectiveUI.SetActive(false);
+        
+        if (objectiveUI != null)
+        {
+            objectiveUI.SetActive(false);
+        }
         if (progressBar != null)
         {
             progressBar.SetActive(false);

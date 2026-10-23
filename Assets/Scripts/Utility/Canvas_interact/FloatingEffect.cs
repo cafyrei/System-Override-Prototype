@@ -3,7 +3,7 @@ using UnityEngine;
 public class FloatingEffect : MonoBehaviour
 {
     private float speed = 2f;
-    private float height = 0.5f;
+    [SerializeField] private float height = 0.5f;
     private Vector3 startPos;
     void Start()
     {
