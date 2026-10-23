@@ -108,12 +108,6 @@ public class QuizManager : MonoBehaviour
 
     private void HandleResult(bool success)
     {
-
-        // if (puzzlePanel != null)
-        //     puzzlePanel.SetActive(false);
-
-        // Handle Success
-
         if (success)
         {
             winPanel.SetActive(true);
