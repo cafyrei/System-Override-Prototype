@@ -15,6 +15,7 @@ public class LeaderboardsManager : MonoBehaviour
     [SerializeField] private GameObject leaderboardParent;
     [SerializeField] private Transform leaderboardContentParent;
     [SerializeField] private Transform leaderboardItemPrefab;
+    [SerializeField] int rank = 1;
 
     private bool isRefreshing;
     private bool isInitialized;
@@ -133,6 +134,9 @@ public class LeaderboardsManager : MonoBehaviour
 
                 item.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text =
                     entry.Score.ToString();
+
+                item.GetChild(0).GetChild(2).GetComponent<TextMeshProUGUI>().text =
+                    $"#{rank++}";
             }
         }
         catch (System.Exception e)
