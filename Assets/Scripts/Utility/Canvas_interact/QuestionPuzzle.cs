@@ -94,6 +94,12 @@ public void Answer(bool isCorrect)
 
         answeredQuizzes.Add(index);
 
+        PlayerScoreManager playerScoreManager = FindAnyObjectByType<PlayerScoreManager>();
+        if (playerScoreManager != null)
+        {
+            playerScoreManager.AddScore();
+        }
+
         ObjectiveManager.Instance.AddPhoneBoothProgress(1);
 
         SoundManager.PlaySound(SoundType.CORRECT_ANSWER);
@@ -110,6 +116,12 @@ public void Answer(bool isCorrect)
     else
     {
         SoundManager.PlaySound(SoundType.INCORRECT_ANSWER);
+
+        PlayerScoreManager playerScoreManager = FindAnyObjectByType<PlayerScoreManager>();
+        if (playerScoreManager != null)
+        {
+            playerScoreManager.SubtractScore();
+        }
 
         ui.ShowFailPanel();
     }
