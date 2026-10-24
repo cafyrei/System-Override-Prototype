@@ -60,17 +60,19 @@ public class LeaderboardsManager : MonoBehaviour
 
         try
         {
-            // int finalScore = playerScript.playerScore;
-            int finalScore = 5;
+            if (playerScript.stopTimer)
+            {
+                int finalScore = playerScript.playerScore;
 
-            await LeaderboardsService.Instance.AddPlayerScoreAsync(
+                await LeaderboardsService.Instance.AddPlayerScoreAsync(
                 leaderboardID,
                 finalScore
-            );
+                );
             
-            await UpdateLeaderboard();
+                await UpdateLeaderboard();
 
-            Debug.Log($"Score uploaded successfully: {finalScore}");
+                Debug.Log($"Score uploaded successfully: {finalScore}");
+            }
         }
         catch (System.Exception e)
         {

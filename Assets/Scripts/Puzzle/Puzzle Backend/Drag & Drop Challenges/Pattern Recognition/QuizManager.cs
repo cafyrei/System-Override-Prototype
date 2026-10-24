@@ -117,6 +117,12 @@ public class QuizManager : MonoBehaviour
         if (success)
         {
             winPanel.SetActive(true);
+
+            PlayerScoreManager playerScoreManager = FindAnyObjectByType<PlayerScoreManager>();
+            if (playerScoreManager != null)
+            {
+                playerScoreManager.AddScore();
+            }
             
             UnityEngine.UI.Button proceedButton = winPanel.transform.Find("Proceed").GetComponent<UnityEngine.UI.Button>();
 
@@ -126,6 +132,12 @@ public class QuizManager : MonoBehaviour
         else
         {
             losePanel.SetActive(true);
+
+            PlayerScoreManager playerScoreManager = FindAnyObjectByType<PlayerScoreManager>();
+            if (playerScoreManager != null)
+            {
+                playerScoreManager.SubtractScore();
+            }
 
             UnityEngine.UI.Button retryButton = losePanel.transform.Find("Retry").GetComponent<UnityEngine.UI.Button>();
             

@@ -145,6 +145,13 @@ public class ArrangeInOrderManager : MonoBehaviour
             }
 
             GameResultBus.Win();
+
+            PlayerScoreManager playerScoreManager = FindAnyObjectByType<PlayerScoreManager>();
+            if (playerScoreManager != null)
+            {
+                playerScoreManager.AddScore();
+            }
+
             CanvasManager.Instance.SetCanvasState(true);
         }
 
@@ -178,6 +185,12 @@ public class ArrangeInOrderManager : MonoBehaviour
         if (!success)
         {
             Debug.Log("[ArrangeInOrderManager] Player failed puzzle.");
+
+            PlayerScoreManager playerScoreManager = FindAnyObjectByType<PlayerScoreManager>();
+            if (playerScoreManager != null)
+            {
+                playerScoreManager.SubtractScore();
+            }
 
             attempts++;
 
