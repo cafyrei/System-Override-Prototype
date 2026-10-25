@@ -5,6 +5,7 @@ using Unity.Services.Leaderboards;
 using Unity.Services.Leaderboards.Models;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class LeaderboardsManager : MonoBehaviour
 {
@@ -127,6 +128,11 @@ public class LeaderboardsManager : MonoBehaviour
                     leaderboardContentParent
                 );
 
+                if (entry.PlayerId == AuthenticationService.Instance.PlayerId)
+                {
+                    HighlightPlayerEntry(item);
+                }
+
                 item.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>().text =
                     string.IsNullOrEmpty(entry.PlayerName)
                         ? "Anonymous Programmer"
@@ -147,5 +153,11 @@ public class LeaderboardsManager : MonoBehaviour
         {
             isRefreshing = false;
         }
+    }
+
+    void HighlightPlayerEntry(Transform item)
+    {
+        // Change the background color of the player's entry to highlight it
+        item.GetChild(0).GetComponent<Image>().color = Color.green;
     }
 }
