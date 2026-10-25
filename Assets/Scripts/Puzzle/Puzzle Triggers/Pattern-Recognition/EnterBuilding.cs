@@ -107,7 +107,7 @@ public class EnterBuilding : MonoBehaviour, InteractInterface
 
         if (transition != null)
         {
-            transition.SetWorldCanvasState(true);
+            CanvasManager.Instance.SetCanvasState(true);
         }
     }
 

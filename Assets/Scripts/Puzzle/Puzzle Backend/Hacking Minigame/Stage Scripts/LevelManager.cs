@@ -69,4 +69,13 @@ public class LevelManager : MonoBehaviour
             }
         }
     }
+
+    public void DestroyCurrentLayout()
+    {
+        if (currentLayout != null)
+        {
+            Destroy(currentLayout);
+            currentLayout = null;
+        }
+    }
 }

@@ -5,16 +5,11 @@ using System.Collections;
 public class CutsceneManager : MonoBehaviour
 {
     public static CutsceneManager Instance;
-    PlayerMovement player;
+    [SerializeField] PlayerInputHandler inputHandler;
     [SerializeField] private float delayBeforeShowingPanel = 2.0f;
     private void Awake()
     {
         Instance = this;
-    }
-
-    void Start()
-    {
-        player = FindAnyObjectByType<PlayerMovement>();
     }
 
     public void PlayCutscene(ObjectiveData data)
@@ -26,52 +21,69 @@ public class CutsceneManager : MonoBehaviour
     }
 
     private IEnumerator PlayRoutine(ObjectiveData data)
-    {
+{
+
+    if (CanvasManager.Instance != null)
         CanvasManager.Instance.SetCanvasState(false);
 
-        if (player != null)
-        {
-            player.SetMovementState(false);
-        }
+    if (inputHandler != null)
+    {
+        inputHandler.DisableGameplayInput();
+    }
+    else
+    {
+        Debug.LogWarning(
+            "[Cutscene] InputHandler reference is missing."
+        );
+    }
 
-        Debug.Log("CANVAS TURNED OFF");
-        yield return new WaitForSeconds(1f);
+    Debug.Log("[Cutscene] Canvas turned off. Waiting 1 second.");
 
-        ObjectiveManager.Instance.IsTransitioning = true;
+    yield return new WaitForSecondsRealtime(1f);
 
-        if (data.cutsceneCamera != null)
-            data.cutsceneCamera.Priority = 20;
+    ObjectiveManager.Instance.IsTransitioning = true;
 
-        if (data.cutsceneAnimator != null)
-            data.cutsceneAnimator.SetTrigger("PlayCutscene");
+    if (data.cutsceneCamera != null)
+        data.cutsceneCamera.Priority = 20;
 
-        yield return new WaitForSeconds(data.delayBeforeShowingPanel);
+    if (data.cutsceneAnimator != null)
+        data.cutsceneAnimator.SetTrigger("PlayCutscene");
 
-        if (data.cutscenePanel != null)
-        {
-            data.cutscenePanel.SetActive(true);
-            SoundManager.PlaySound(SoundType.TEXT_SHOW_SFX);
-        }
+    Debug.Log("[Cutscene] Camera and animation triggered.");
 
-        yield return new WaitForSeconds(data.cutsceneDuration);
+    yield return new WaitForSecondsRealtime(
+        data.delayBeforeShowingPanel
+    );
 
-        if (data.cutsceneCamera != null)
-            data.cutsceneCamera.Priority = 0;
+    if (data.cutscenePanel != null)
+    {
+        data.cutscenePanel.SetActive(true);
+        SoundManager.PlaySound(SoundType.TEXT_SHOW_SFX);
+    }
 
-        if (data.cutscenePanel != null)
-            data.cutscenePanel.SetActive(false);
+    Debug.Log("[Cutscene] Panel displayed.");
 
-        if (data.hasObjectivePanel && data.objectivePanel != null)
-        {
-            data.objectivePanel.SetActive(true);
-        }
+    yield return new WaitForSecondsRealtime(
+        data.cutsceneDuration
+    );
 
-        ObjectiveManager.Instance.IsTransitioning = false;
+    if (data.cutsceneCamera != null)
+        data.cutsceneCamera.Priority = 0;
+
+    if (data.cutscenePanel != null)
+        data.cutscenePanel.SetActive(false);
+
+    if (data.hasObjectivePanel && data.objectivePanel != null)
+        data.objectivePanel.SetActive(true);
+
+    ObjectiveManager.Instance.IsTransitioning = false;
+
+    if (CanvasManager.Instance != null)
         CanvasManager.Instance.SetCanvasState(true);
 
-        if (player != null)
-        {
-            player.SetMovementState(true);
-        }
-    }
+    if (inputHandler != null)
+        inputHandler.EnableGameplayInput();
+
+    Debug.Log("[Cutscene] Routine completed.");
+}
 }

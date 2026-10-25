@@ -23,6 +23,7 @@ public class HackGameManager : MonoBehaviour
     private bool gameEnded;
     private int totalCores;
     private int destroyedCores;
+    private LevelManager levelManager;
 
     private void Awake()
     {
@@ -32,6 +33,7 @@ public class HackGameManager : MonoBehaviour
     void Start()
     {
         player = FindAnyObjectByType<PlayerMovement>();
+        levelManager = FindAnyObjectByType<LevelManager>();
 
         GameObject found = null;
         try { found = GameObject.FindWithTag("LevelLayout"); } catch { found = null; }
@@ -88,6 +90,10 @@ public class HackGameManager : MonoBehaviour
         {
             Destroy(GameLayout);
         }
+        else
+        {
+            Debug.LogWarning("GameLayout is not assigned in HackGameManager.");
+        }
 
         player.isInPuzzle = false;
         Time.timeScale = 1f;
@@ -103,6 +109,15 @@ public class HackGameManager : MonoBehaviour
 
         Time.timeScale = 1f;
         GameResultBus.Lose();
+
+        if (levelManager != null)
+        {
+            levelManager.DestroyCurrentLayout();
+        }
+        else
+        {
+            Debug.LogWarning("LevelManager is not found in HackGameManager.");
+        }
 
         Invoke(nameof(UnloadCurrentScene), 1f);
     }

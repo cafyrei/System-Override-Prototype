@@ -415,6 +415,52 @@ public class PlayerInputHandler : MonoBehaviour
         escapeAction.Disable();
     }
 
+    public void DisableGameplayInput()
+    {
+        moveAction.Disable();
+        lookAction.Disable();
+        jumpAction.Disable();
+        sprintAction.Disable();
+        attackAction.Disable();
+        interactAction.Disable();
+        leftClickAction.Disable();
+        aimAction.Disable();
+
+        ability1Action.Disable();
+        ability2Action.Disable();
+        extraAbilityAction.Disable();
+
+        menuAction.Disable();
+        pauseAction.Disable();
+        enterAction.Disable();
+        mapAction.Disable();
+        codexAction.Disable();
+        escapeAction.Disable();
+    }
+
+    public void EnableGameplayInput()
+    {
+        moveAction.Enable();
+        lookAction.Enable();
+        jumpAction.Enable();
+        sprintAction.Enable();
+        attackAction.Enable();
+        interactAction.Enable();
+        leftClickAction.Enable();
+        aimAction.Enable();
+
+        ability1Action.Enable();
+        ability2Action.Enable();
+        extraAbilityAction.Enable();
+
+        menuAction.Enable();
+        pauseAction.Enable();
+        enterAction.Enable();
+        mapAction.Enable();
+        codexAction.Enable();
+        escapeAction.Enable();
+    }
+
     private bool ShouldBlockCommands()
     {
         return IsTypingInTextBox() || blockGameplayUIInput;

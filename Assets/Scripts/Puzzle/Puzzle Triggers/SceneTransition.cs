@@ -9,9 +9,6 @@ public class SceneTransition : MonoBehaviour
     [SerializeField] private Image fadeImage;
     [SerializeField] private float fadeDuration = 0.5f;
 
-    [Header("Canvas to Disable during puzzle")]
-    [SerializeField] private GameObject[] canvas;
-
     [SerializeField] private GameObject camera;
 
     private bool isTransitioning;
@@ -53,7 +50,7 @@ public class SceneTransition : MonoBehaviour
 
         yield return Fade(1f, true);
 
-        SetWorldCanvasState(false);
+        CanvasManager.Instance.SetCanvasState(false);
 
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
 
@@ -73,7 +70,7 @@ public class SceneTransition : MonoBehaviour
 
         yield return Fade(1f, true);
 
-        SetWorldCanvasState(false);
+        CanvasManager.Instance.SetCanvasState(false);
 
         SceneManager.LoadScene(sceneName);
     }
@@ -96,7 +93,6 @@ public class SceneTransition : MonoBehaviour
             }
         }
 
-        SetWorldCanvasState(true);
         CanvasManager.Instance.SetCanvasState(true);
 
         if (!camera.activeInHierarchy)
@@ -158,22 +154,6 @@ public class SceneTransition : MonoBehaviour
         yield return Fade(0f, false);
 
         isTransitioning = false;
-    }
-
-    public void SetWorldCanvasState(bool state)
-    {
-        foreach (GameObject c in canvas)
-        {
-            if (c == null) continue;
-
-            if (WouldDisableThisTransition(c))
-            {
-                Debug.LogWarning("Skipped disabling a canvas because it contains the SceneTransition or fade image. Do not put the fade/transition canvas in the canvas array.");
-                continue;
-            }
-
-            c.SetActive(state);
-        }
     }
 
     private bool WouldDisableThisTransition(GameObject target)

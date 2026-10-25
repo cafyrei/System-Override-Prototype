@@ -13,9 +13,11 @@ public class ModuleWheelSelector : MonoBehaviour
     [SerializeField] private GameObject wheelPanel;
     [SerializeField] private GameObject[] existingUI;
     [SerializeField] private RectTransform selector;
+    // GameObject instantiatedWheelPanel;
 
     [Header("Slices")]
     [SerializeField] private Image[] sliceImages;
+    // [SerializeField] string[] sliceImagesNames = {"Defense Module", "Distruption Module", "Support Module"};
 
     [Header("Preview")]
     [SerializeField] private TMP_Text previewText;
@@ -79,6 +81,22 @@ public class ModuleWheelSelector : MonoBehaviour
         {
             Debug.LogError("[ModuleWheelSelector] Array lengths do not match!");
         }
+
+        // selector = wheelPanel.transform.GetChild(0).transform.Find("Selector").GetComponent<RectTransform>();
+        // previewText = wheelPanel.transform.GetChild(0).transform.Find("Selected Name").GetComponent<TMP_Text>();
+        // previewImage = wheelPanel.transform.GetChild(0).transform.Find("Selected Icon").GetComponent<Image>();
+
+        // sliceImages = new Image[sliceImagesNames.Length];
+
+        // for (int i = 0; i < sliceImagesNames.Length; i++)
+        // {
+        //     sliceImages[i] = wheelPanel.transform.GetChild(0).transform.Find(sliceImagesNames[i]).GetComponent<Image>();
+
+        //     if (sliceImages[i] == null)
+        //     {
+        //         Debug.LogError($"[ModuleWheelSelector] Slice image '{sliceImagesNames[i]}' not found in the wheel panel.");
+        //     }
+        // }
     }
 
     private void OpenWheel()
