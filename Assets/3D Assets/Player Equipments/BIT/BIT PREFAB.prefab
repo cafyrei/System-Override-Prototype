@@ -98,6 +98,8 @@ MonoBehaviour:
   cooldown: 0
   moduleType: 2
   dashForce: 10
+  dashSound: {fileID: 0}
+  animator: {fileID: 0}
 --- !u!1 &4315111081186179522
 GameObject:
   m_ObjectHideFlags: 0
@@ -146,9 +148,9 @@ MonoBehaviour:
   moduleType: 0
   radius: 5
   coneAngle: 45
-  enemyLayer:
+  carriableLayer:
     serializedVersion: 2
-    m_Bits: 32768
+    m_Bits: 0
   holdDistance: 3
   holdHeight: 1.5
   followSpeed: 5
@@ -305,9 +307,12 @@ MonoBehaviour:
   radius: 5
   force: 10
   delay: 0.5
-  enemyLayer:
+  pullDuration: 0.3
+  stunDuration: 1.5
+  pullLayer:
     serializedVersion: 2
-    m_Bits: 32768
+    m_Bits: 0
+  scanInterval: 0.05
 --- !u!1001 &6980779622939327893
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -358,7 +363,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 66e60cbc76018cf49b225160ae2b49ab, type: 3}
       propertyPath: m_Name
-      value: BIT (1)
+      value: BIT PREFAB
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 66e60cbc76018cf49b225160ae2b49ab, type: 3}
       propertyPath: m_Layer
@@ -435,19 +440,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BitManager
   modules:
   - type: 0
-    activeAbilities: []
+    moduleRenderers:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    moduleColor: {r: 1, g: 0, b: 0, a: 1}
+    activeAbilities:
+    - {fileID: 3156961182447154346}
+    - {fileID: 3535599154773585275}
+    - {fileID: 3640334326987968656}
     passiveAbilities: []
   - type: 1
+    moduleRenderers:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    moduleColor: {r: 0, g: 0, b: 1, a: 1}
     activeAbilities: []
-    passiveAbilities: []
+    passiveAbilities:
+    - {fileID: 8302745649874666809}
   - type: 2
-    activeAbilities: []
-    passiveAbilities: []
+    moduleRenderers:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    moduleColor: {r: 0, g: 1, b: 0, a: 1}
+    activeAbilities:
+    - {fileID: 2874513845543794437}
+    passiveAbilities:
+    - {fileID: 7171820658177845874}
   currentModule:
     type: 0
+    moduleRenderers: []
+    moduleColor: {r: 0, g: 0, b: 0, a: 0}
     activeAbilities: []
     passiveAbilities: []
   debugModule: 0
+  skillSelectorUI: {fileID: 0}
 --- !u!114 &6122213327219233335
 MonoBehaviour:
   m_ObjectHideFlags: 0

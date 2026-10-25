@@ -9,6 +9,12 @@ public class Highlightable : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private float revealDistance = 10f;
 
+    [Header("Prompt")]
+
+    [SerializeField] GameObject promptPrefab;
+    GameObject promptInstance;
+    bool isPromptActive = false;
+
     void Awake()
     {
         r = GetComponentInChildren<Renderer>();
@@ -46,7 +52,13 @@ public class Highlightable : MonoBehaviour
 
         isAbilityHighlighted = true;
         r.material.EnableKeyword("_EMISSION");
-        r.material.SetColor("_EmissionColor", color * 2f);
+        r.material.SetColor("_EmissionColor", Color.red);
+
+        if (!isPromptActive && promptPrefab != null)
+        {
+            promptInstance = Instantiate(promptPrefab, transform.position, Quaternion.identity);
+            isPromptActive = true;
+        }
     }
 
     public void RemoveHighlight()
@@ -55,5 +67,7 @@ public class Highlightable : MonoBehaviour
 
         isAbilityHighlighted = false;
         r.material.SetColor("_EmissionColor", originalEmission);
+        Destroy(promptInstance);
+        isPromptActive = false;
     }
 }
