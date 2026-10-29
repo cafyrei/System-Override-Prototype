@@ -17,7 +17,7 @@ public class DragDrop : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         canvas = GetComponentInParent<Canvas>();
 
         if(canvas == null)
-            Debug.LogError("Canvas not found in parent hierarchy.");
+            Debug.LogError("Canvas not found in parent hierarchy of " + gameObject.name);
 
         if (canvasGroup == null)
             canvasGroup = gameObject.AddComponent<CanvasGroup>();

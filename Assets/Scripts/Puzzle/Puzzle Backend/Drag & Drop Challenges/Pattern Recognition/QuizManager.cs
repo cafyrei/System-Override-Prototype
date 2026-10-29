@@ -12,7 +12,7 @@ public class QuizManager : MonoBehaviour
     public GameObject winPanel;
     public GameObject losePanel;
     public GameObject player;
-
+    public GameObject[] Canvases;
     private GameObject currentEnemy;
 
     [Header("Settings")]
@@ -23,8 +23,30 @@ public class QuizManager : MonoBehaviour
     private bool isGameOver = false;
     private bool timerStarted = false;
 
+    [Header("Count of Keys")]
+    public int numberOfKey;
+    public int limitOfKey;
+
+    [SerializeField] GameObject goalZone;
+
+    void Start()
+    {
+        numberOfKey = 0;
+        
+        if(goalZone != null) 
+            goalZone.SetActive(false);
+    }
+
     void Update()
     {
+        Debug.Log(numberOfKey + "||" + limitOfKey);
+
+        if (goalZone != null && numberOfKey >= limitOfKey)
+        {
+            goalZone.SetActive(true);
+            Debug.Log("Goal Active");
+        }
+
         if (!timerStarted || isGameOver) return;
 
         if (currentTime > 0)
@@ -45,6 +67,11 @@ public class QuizManager : MonoBehaviour
         currentTime = timeLimit;
         currentEnemy = enemyObject;
         puzzlePanel = panel;
+
+        foreach (GameObject canvas in Canvases)
+        {
+            canvas.SetActive(false);
+        }
 
         // Get the win and lose panels from the puzzle panel
         winPanel = panel.transform.Find("winPanel").transform.gameObject;
@@ -160,6 +187,11 @@ public class QuizManager : MonoBehaviour
 
         winPanel.SetActive(false);
         puzzlePanel.SetActive(false);
+
+        foreach (GameObject canvas in Canvases)
+        {
+            canvas.SetActive(true);
+        }
     }
 
     public void LoseButton()
