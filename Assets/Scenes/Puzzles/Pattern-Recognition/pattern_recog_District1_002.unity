@@ -507,6 +507,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuizManager
   timerText: {fileID: 0}
   puzzlePanel: {fileID: 0}
+  winPanel: {fileID: 0}
+  losePanel: {fileID: 0}
   player: {fileID: 1033871073}
   timeLimit: 30
 --- !u!4 &341753376
@@ -1006,7 +1008,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
   fadeImage: {fileID: 1300298155}
   fadeDuration: 0.5
-  canvas: []
   camera: {fileID: 0}
 --- !u!4 &912693949
 Transform:
@@ -3450,8 +3451,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 203844589}
   - {fileID: 1543135510}
-  - {fileID: 1699372909}
   - {fileID: 323762527}
+  - {fileID: 1699372909}
   - {fileID: 1382403432}
   - {fileID: 1033871075}
   - {fileID: 341753376}

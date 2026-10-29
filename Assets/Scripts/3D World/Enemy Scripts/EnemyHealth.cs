@@ -67,7 +67,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         currentHealth -= damage;
         targetHealthFill = currentHealth / maxHealth;
 
-        Instantiate(hitParticle, transform.position + Vector3.up * 1.5f, Quaternion.identity);
+        ParticleSystem hitParticleGO = Instantiate(hitParticle, transform.position + Vector3.up * 1.5f, Quaternion.identity);
+        Destroy(hitParticleGO.gameObject, 3f);
         SoundManager.PlaySound(SoundType.ENEMY_HIT, Random.Range(0.3f, 0.5f));
 
         StartCoroutine(EnemyHit());
@@ -129,7 +130,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         UnityEngine.AI.NavMeshAgent agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         if (agent != null) agent.enabled = false;
         
-        Instantiate(deathParticle, transform.position + Vector3.up * 1.5f, Quaternion.identity);
+        ParticleSystem deathParticleGO = Instantiate(deathParticle, transform.position + Vector3.up * 1.5f, Quaternion.identity);
+        Destroy(deathParticleGO.gameObject, 3f);
         SoundManager.PlaySound(SoundType.ENEMY_DEATH, 0.4f);
         StartCoroutine(DeathRoutine());
     }
