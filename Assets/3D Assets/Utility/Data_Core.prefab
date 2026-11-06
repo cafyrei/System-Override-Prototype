@@ -116,6 +116,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc93b5d25e3651b4da0a06a4f1979d61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LookAtPlayerUI
+  distanceThreshold: 5
+  lerpSpeed: 5
+  promptSize: {x: 0.03, y: 0.03, z: 0.03}
+  promptPrefab: {fileID: 414304936926129558, guid: a23d943094eea894f825bc30e4c4a977, type: 3}
 --- !u!1 &8434168962120258110
 GameObject:
   m_ObjectHideFlags: 0
@@ -397,3 +401,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DataCore
   CoreID: datacore_001
+  Value: 0

@@ -102,13 +102,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1713462553565381407}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.08693992, y: -0.17536294, z: 0.01554871, w: 0.9805343}
-  m_LocalPosition: {x: 1.6839972, y: 3.087, z: -5.037001}
+  m_LocalRotation: {x: 0.04470847, y: -0.18676603, z: 0.007485098, w: 0.98135805}
+  m_LocalPosition: {x: 2.15, y: 2.2, z: -4.57}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6434565186680846282}
-  m_LocalEulerAnglesHint: {x: 10.134, y: -20.28, z: 0}
+  m_LocalEulerAnglesHint: {x: 5.195, y: -21.556, z: -0.116}
 --- !u!114 &2758270109809270241
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,8 +122,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
-    m_Value: 0
+    Enabled: 1
+    m_Value: 50
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -365,7 +365,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 100}
+  m_AnchoredPosition: {x: 0, y: 104.4}
   m_SizeDelta: {x: 100, y: 20}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &3951307951427490756
@@ -472,7 +472,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.89
+      value: -8.720001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -480,11 +480,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.15
+      value: 5.1500015
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9462446
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalRotation.x
@@ -492,7 +492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.323452
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalRotation.z
@@ -504,7 +504,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -37.744
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -671,6 +671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Highlightable
   player: {fileID: 0}
   revealDistance: 10
+  promptPrefab: {fileID: 414304936926129558, guid: bd07a49abe0807341ad430d43119a1b6, type: 3}
 --- !u!4 &6434565186680846282 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5adf06ed8a89538448d7c27f50d4999a, type: 3}

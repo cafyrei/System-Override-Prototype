@@ -4,6 +4,7 @@ public class FunctionQuizManager : MonoBehaviour
 {
     [SerializeField] RepositoryData[] repositoryData;
     bool allCorrect;
+    bool isFinished = false;
 
     public void CheckCombination ()
     {
@@ -21,6 +22,8 @@ public class FunctionQuizManager : MonoBehaviour
     public void HandlePuzzleWin(bool completed)
     {
         if (!completed) return;
+        if (isFinished) return;
+        isFinished = true;
         // Logic about winning here
         ObjectiveManager.Instance.NextObjective();
     }

@@ -63,6 +63,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public void TakeDamage(float damage)
     {
         if (isDead) return;
+        if (enemyAI.isOverridden) return;
 
         currentHealth -= damage;
         targetHealthFill = currentHealth / maxHealth;

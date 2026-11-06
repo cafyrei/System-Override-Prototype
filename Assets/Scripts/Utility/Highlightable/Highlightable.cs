@@ -18,10 +18,6 @@ public class Highlightable : MonoBehaviour
     void Awake()
     {
         r = GetComponentInChildren<Renderer>();
-        if (r != null)
-        {
-            originalEmission = r.material.GetColor("_EmissionColor");
-        }
 
         if (player == null)
         {

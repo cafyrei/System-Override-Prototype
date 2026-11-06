@@ -11,6 +11,10 @@ public class LookAtPlayerUI : MonoBehaviour
     [SerializeField] private float distanceThreshold = 5f;
     [SerializeField] private float lerpSpeed = 5f;
     [SerializeField] private Vector3 promptSize = new Vector3(0.03f, 0.03f, 0.03f);
+    [SerializeField] private GameObject promptPrefab;
+    private bool isPromptActive = false;
+
+    private GameObject promptInstance;
 
     void Awake()
     {
@@ -26,7 +30,7 @@ public class LookAtPlayerUI : MonoBehaviour
 
     void LateUpdate()
     {
-        if (rectTransform == null || mainCamera == null || target == null)
+        if (rectTransform == null || mainCamera == null || target == null || promptPrefab == null) 
             return;
 
         if (interactScript != null &&
@@ -45,6 +49,14 @@ public class LookAtPlayerUI : MonoBehaviour
 
             Vector3 direction = transform.position - mainCamera.transform.position;
             transform.rotation = Quaternion.LookRotation(direction);
+
+        if (isPromptActive) return;
+        if (!promptInstance)
+        {
+            promptInstance = Instantiate(promptPrefab, transform.position, transform.rotation);
+            isPromptActive = true;
+        }
+            
         }
         else
         {
@@ -52,6 +64,12 @@ public class LookAtPlayerUI : MonoBehaviour
                 rectTransform.localScale,
                 Vector3.zero,
                 lerpSpeed * Time.deltaTime);
+
+                if (promptInstance)
+            {
+                Destroy(promptInstance);
+                isPromptActive = false;
+            }
         }
     }
 }
