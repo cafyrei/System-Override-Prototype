@@ -7,6 +7,7 @@ using Unity.Cinemachine;
 public class EnemyAI : MonoBehaviour
 {
     #region Variable Declarations
+    // this is a comment for commit
 
     [Header("References")]
     public Transform playerTransform;
