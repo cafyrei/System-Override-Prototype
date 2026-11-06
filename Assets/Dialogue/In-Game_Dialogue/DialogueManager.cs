@@ -16,6 +16,7 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI speakerNameText;
     [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private Image speakerImage;
+    [SerializeField] private ModuleWheelSelector moduleWheelUI;
 
     [Header("Typing Settings")]
     [SerializeField] private float typingSpeed = 0.03f;
@@ -23,6 +24,7 @@ public class DialogueManager : MonoBehaviour
 
     private Coroutine dialogueRoutine;
     private bool isTyping = false;
+    public bool IsDialogueRunning { get; private set; }
 
     private void Awake()
     {
@@ -49,6 +51,7 @@ public class DialogueManager : MonoBehaviour
 private IEnumerator AutoDialogue(DialogueData dialogueData)
 {
     dialoguePanel.SetActive(true);
+    IsDialogueRunning = true;
 
     foreach (DialogueLine line in dialogueData.lines)
     {
@@ -92,6 +95,7 @@ private IEnumerator AutoDialogue(DialogueData dialogueData)
     }
 
     dialoguePanel.SetActive(false);
+    IsDialogueRunning = false;
     dialogueRoutine = null;
 }
 

@@ -69276,6 +69276,7 @@ MonoBehaviour:
   speakerNameText: {fileID: 498343767}
   dialogueText: {fileID: 715067488}
   speakerImage: {fileID: 833012217}
+  moduleWheelUI: {fileID: 2027476448}
   typingSpeed: 0.05
   readingDelay: 1.25
 --- !u!1 &691295041 stripped
@@ -113075,7 +113076,6 @@ MonoBehaviour:
   - {fileID: 514331546}
   - {fileID: 1834406847}
   - {fileID: 273745685}
-  - {fileID: 1606066532}
 --- !u!224 &1926396903 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3658534844151115106, guid: d9f9261b004bafa49bbc2162221b0e32, type: 3}
@@ -116489,6 +116489,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99a68470a84f8fd49939617206c749e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputHandler
+--- !u!114 &2027476448 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2357601378205855099, guid: 210b367de7967d84c880e28eb84fefd9, type: 3}
+  m_PrefabInstance: {fileID: 514331543}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49c588436a58de24791a583021ea4f55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModuleWheelSelector
 --- !u!1 &2027783954 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4822654610756738614, guid: bc46e2f85d08afb488212131ed0f5f25, type: 3}

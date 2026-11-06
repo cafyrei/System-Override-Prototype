@@ -40,7 +40,7 @@ public class ModuleWheelSelector : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private AudioClip skillSound;
 
-    private bool wheelOpen;
+    public bool wheelOpen;
     private Vector2 wheelDirection;
     private int currentIndex;
 

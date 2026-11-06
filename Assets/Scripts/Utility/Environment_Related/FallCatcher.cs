@@ -13,10 +13,5 @@ public class FallCatcher : MonoBehaviour
                 enemy.Die();
             }
         }
-
-        if (other.CompareTag("Player"))
-        {
-            Debug.Log("Player fell! Resetting...");
-        }
     }
 }

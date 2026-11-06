@@ -119,12 +119,23 @@ public class MainMenuScript : MonoBehaviour
 
     public void PlayStage3() => PlayStage(3);
 
-    void PlayStage(int districtNumber)
+void PlayStage(int districtNumber)
+{
+    Debug.Log("PlayStage called: " + districtNumber);
+
+    PlayerPrefs.SetInt("districtNumber", districtNumber);
+    PlayerPrefs.Save();
+
+    Debug.Log("LoadingScreen: " + LoadingScreen.Instance);
+
+    if (LoadingScreen.Instance == null)
     {
-        PlayerPrefs.SetInt("districtNumber", districtNumber);
-        PlayerPrefs.Save();
-        LoadingScreen.Instance.SwitchToScene($"District-{districtNumber}");
+        Debug.LogError("LoadingScreen Singleton is NULL!");
+        return;
     }
+
+    LoadingScreen.Instance.SwitchToScene($"District-{districtNumber}");
+}
 
 #endregion
 
