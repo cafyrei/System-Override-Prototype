@@ -151,7 +151,7 @@ public class MainMenuScript : MonoBehaviour
 
     void RefreshStageButton()
     {
-        stageButton.interactable = PlayerPrefs.GetInt("hasFinishedTheGame") == 1;
+        stageButton.interactable = PlayerPrefs.GetInt("hasFinishedTheGame") == 0; // FOR DEMO ONLY, THIS SHOULD BE SET TO ON (1)
     }
 
     void HandleESCInput()
