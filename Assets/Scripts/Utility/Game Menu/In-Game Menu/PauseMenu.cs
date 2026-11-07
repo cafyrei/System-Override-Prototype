@@ -2,6 +2,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public enum PauseState
 {
@@ -168,7 +169,8 @@ public class PauseMenu : MonoBehaviour
             case PauseState.MainMenu:
                 {
                     // Currently doesnt work if game starts at stage 1, game should be started from main menu to work
-                    LoadingScreen.Instance.SwitchToScene("Main-Menu-Rework"); break;
+                    //LoadingScreen.Instance.SwitchToScene("Main-Menu-Rework"); break; // Use for actual game
+                    SceneManager.LoadScene("Main-Menu-Rework"); break; // Use for testing
                 }
             case PauseState.Quit:
                 {
