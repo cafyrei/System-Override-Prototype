@@ -86,6 +86,11 @@ public class DirectionalDoor : MonoBehaviour
     IEnumerator MoveDoor()
     {
         isMoving = true;
+
+        if (doorID == "000000133255")
+        {
+            ObjectiveManager.Instance.NextObjective();
+        }
         
         Vector3 start = transform.position;
         Vector3 end = isOpen ? closedPosition : targetPosition;
