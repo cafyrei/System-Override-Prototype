@@ -2,74 +2,71 @@ using UnityEngine;
 
 public class LookAtPlayerUI : MonoBehaviour
 {
-    Transform target;
-    Camera mainCamera;
-    RectTransform rectTransform;
-    InteractInterface interactScript;
+    private Transform target;
+    private Camera mainCamera;
+    private RectTransform rectTransform;
+    private InteractInterface interactScript;
+    private GameObject promptInstance;
+    private bool wasVisible;
 
     [Header("Prompt Settings")]
     [SerializeField] private float distanceThreshold = 5f;
     [SerializeField] private float lerpSpeed = 5f;
-    [SerializeField] private Vector3 promptSize = new Vector3(0.03f, 0.03f, 0.03f);
+    [SerializeField] private Vector3 promptSize = new(0.03f, 0.03f, 0.03f);
     [SerializeField] private GameObject promptPrefab;
-    private bool isPromptActive = false;
 
-    private GameObject promptInstance;
-
-    void Awake()
+    private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         mainCamera = Camera.main;
     }
 
-    void Start()
+    private void Start()
     {
-        target = FindAnyObjectByType<PlayerMovement>().transform;
+        var player = FindAnyObjectByType<PlayerMovement>();
+        if (player != null)
+            target = player.transform;
+
         interactScript = GetComponentInParent<InteractInterface>();
     }
 
-    void LateUpdate()
+    private void LateUpdate()
     {
-        if (rectTransform == null || mainCamera == null || target == null || promptPrefab == null) 
+        if (rectTransform == null || mainCamera == null || target == null)
             return;
 
-        if (interactScript != null &&
-            interactScript.hasInteractedWith &&
-            rectTransform.localScale == Vector3.zero)
-            return;
+        bool hasInteracted = interactScript != null && interactScript.hasInteractedWith;
+        Debug.Log(interactScript);
+        bool shouldShow = !hasInteracted &&
+                          Vector3.Distance(target.position, transform.position) < distanceThreshold;
 
-        float distance = Vector3.Distance(target.position, transform.position);
+        rectTransform.localScale = Vector3.Lerp(
+            rectTransform.localScale,
+            shouldShow ? promptSize : Vector3.zero,
+            lerpSpeed * Time.deltaTime);
 
-        if (distance < distanceThreshold)
+        if (shouldShow)
         {
-            rectTransform.localScale = Vector3.Lerp(
-                rectTransform.localScale,
-                promptSize,
-                lerpSpeed * Time.deltaTime);
-
             Vector3 direction = transform.position - mainCamera.transform.position;
-            transform.rotation = Quaternion.LookRotation(direction);
-
-        if (isPromptActive) return;
-        if (!promptInstance)
-        {
-            promptInstance = Instantiate(promptPrefab, transform.position, transform.rotation);
-            isPromptActive = true;
+            if (direction.sqrMagnitude > 0.001f)
+                transform.rotation = Quaternion.LookRotation(direction);
         }
-            
-        }
-        else
-        {
-            rectTransform.localScale = Vector3.Lerp(
-                rectTransform.localScale,
-                Vector3.zero,
-                lerpSpeed * Time.deltaTime);
 
-                if (promptInstance)
-            {
+        // Spawn or remove the extra prompt only when visibility changes.
+        if (shouldShow != wasVisible)
+        {
+            if (shouldShow && promptPrefab != null)
+                promptInstance = Instantiate(promptPrefab, transform.position, transform.rotation);
+            else if (promptInstance != null)
                 Destroy(promptInstance);
-                isPromptActive = false;
-            }
+
+            wasVisible = shouldShow;
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (promptInstance != null)
+            Destroy(promptInstance);
     }
 }
