@@ -27,6 +27,7 @@ public class ArchonAttack2 : MonoBehaviour
         foreach (var bulletLocation in bulletLocations)
         {
             GameObject bullet = Instantiate(bulletPrefab, bulletLocation.position, bulletLocation.rotation);
+            SoundManager.PlaySound(SoundType.ARCHON_SHOOT);
         }
     }
 }

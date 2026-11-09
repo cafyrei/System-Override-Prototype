@@ -8,6 +8,9 @@ public class BrokenMachine : MonoBehaviour, IInteractable
     [SerializeField] GameObject correspondingLight;
     [SerializeField] FinalMachine finalMachine;
     [SerializeField] CinemachineCamera cinemachineCamera;
+    [SerializeField] GameObject brokenStatus;
+    [SerializeField] GameObject restoredStatus;
+    [SerializeField] GameObject interactionPrompt;
 
     BoxCollider boxCollider;
     Material material;
@@ -21,6 +24,10 @@ public class BrokenMachine : MonoBehaviour, IInteractable
         boxCollider.isTrigger = false;
 
         material = correspondingLight.GetComponent<MeshRenderer>().material;
+
+        brokenStatus.SetActive(true);
+        interactionPrompt.SetActive(true);
+        restoredStatus.SetActive(false);
     }
 
     public void Interact()
@@ -69,6 +76,9 @@ public class BrokenMachine : MonoBehaviour, IInteractable
             restored = true;
 
             other.gameObject.SetActive(false);
+            brokenStatus.SetActive(false);
+            restoredStatus.SetActive(true);
+            interactionPrompt.SetActive(false);
 
             StartCoroutine(WaitForCameraSwitch());
         }

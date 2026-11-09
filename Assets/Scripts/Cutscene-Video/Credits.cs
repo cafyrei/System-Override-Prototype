@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class Credits : MonoBehaviour
 {
@@ -35,7 +36,14 @@ public class Credits : MonoBehaviour
 
     public void MainMenu()
     {
-        LoadingScreen.Instance.SwitchToScene("Main-Menu-Rework");
+        try
+        {
+            LoadingScreen.Instance.SwitchToScene("Main-Menu-Rework");
+        }
+        catch
+        {
+            SceneManager.LoadScene("Main-Menu-Rework");
+        }
         // SceneManager.LoadScene("Main_Menu");
     }
 }

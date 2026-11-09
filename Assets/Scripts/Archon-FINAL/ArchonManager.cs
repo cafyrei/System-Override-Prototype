@@ -135,7 +135,8 @@ public class ArchonManager : MonoBehaviour, IInteractable
     private void StartAttack()
     {
         currentState = BossState.Attacking;
-        SoundManager.PlaySound(SoundType.ARCHON_ATTACK);
+        SoundManager.PlaySound(SoundType.SYSTEM_UP);
+        SoundManager.PlaySound(SoundType.ARCHON_LASER);
         animator.SetBool("Down", false);
         staggerMeter = 0f;
 
@@ -154,7 +155,7 @@ public class ArchonManager : MonoBehaviour, IInteractable
     private void BecomeVulnerable()
     {
         currentState = BossState.Vulnerable;
-        SoundManager.PlaySound(SoundType.ARCHON_DOWN);
+        SoundManager.PlaySound(SoundType.SYSTEM_DOWN);
         animator.SetBool("Down", true);
 
         attacks[currentPhase].SetActive(false);
@@ -180,6 +181,8 @@ public class ArchonManager : MonoBehaviour, IInteractable
         if (currentQuiz != null)
         {
             currentQuiz.SetActive(false);
+            SoundManager.PlaySound(SoundType.ARCHON_CORRECT);
+            SoundManager.PlaySound(SoundType.ARCHON_HIT);
         }
 
         if (currentPhase >= 3)
@@ -214,6 +217,7 @@ public class ArchonManager : MonoBehaviour, IInteractable
     {
         Recover();
         quizzes[currentPhase].SetActive(false);
+        SoundManager.PlaySound(SoundType.ARCHON_WRONG);
     }
 
     private void TrackPlayer()

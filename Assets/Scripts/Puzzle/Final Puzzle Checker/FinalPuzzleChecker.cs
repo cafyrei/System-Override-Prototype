@@ -50,20 +50,20 @@ public class FinalPuzzleChecker : MonoBehaviour
     {
         if (panel != null)
         {
-            CanvasManager.Instance.SetCanvasState(false);
             panel.SetActive(true);
+        }
 
-            PlayerScoreManager playerScoreManager = FindAnyObjectByType<PlayerScoreManager>();
-            if (playerScoreManager != null)
-            {
-                playerScoreManager.StopTimer();
-            }
+        CanvasManager.Instance.SetCanvasState(false);
 
-            if (leaderboardManager != null)
-            {
-                _ = leaderboardManager.SubmitPlayerScore();
-            }
-            
+        PlayerScoreManager playerScoreManager = FindAnyObjectByType<PlayerScoreManager>();
+        if (playerScoreManager != null)
+        {
+            playerScoreManager.StopTimer();
+        }
+
+        if (leaderboardManager != null)
+        {
+            _ = leaderboardManager.SubmitPlayerScore();
         }
     }
 
